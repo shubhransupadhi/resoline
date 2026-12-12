@@ -6,7 +6,8 @@
   "scripts": {
     "start": "powershell -ExecutionPolicy Bypass -File ./server.ps1 -Port 8080",
     "security:audit": "npm audit",
-    "test": "echo \"Ready for Phase 3 Playwright tests\" && exit 0"
+    "dev": "node scripts/dev-server.js 8080",
+    "test": "node --test tests/lead-api.test.js"
   },
   "keywords": [
     "industrial-automation",

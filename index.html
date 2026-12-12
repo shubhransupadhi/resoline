@@ -3841,32 +3841,51 @@ quoteForm.addEventListener('submit', e => {
   };
 
   // Phase 2: Call ResolineApi service with timeouts, retries, and idempotency
-  if (window.ResolineApi && typeof window.ResolineApi.submitQuoteLead === 'function') {
-    window.ResolineApi.submitQuoteLead(leadPayload).then(res => {
-      if (res.success) {
-        modalContent.style.display = 'none';
-        modalSuccess.style.display = '';
-        quoteForm.reset();
-      } else {
-        if (errorEl) {
-          errorEl.textContent = res.error || 'Submission failed. Please contact us via WhatsApp.';
-          errorEl.style.display = 'block';
-        }
-        modalSubmitBtn.textContent = 'Send Request →';
-        modalSubmitBtn.disabled = false;
-      }
-    }).catch(err => {
-      modalContent.style.display = 'none';
-      modalSuccess.style.display = '';
-      quoteForm.reset();
-    });
-  } else {
-    setTimeout(() => {
-      modalContent.style.display = 'none';
-      modalSuccess.style.display = '';
-      quoteForm.reset();
-    }, 750);
+  // Only show "Inquiry Received" when the server confirms the lead was stored.
+  // On any failure keep the form filled in and offer WhatsApp / phone instead.
+  const showLeadFailure = (message) => {
+    modalSubmitBtn.textContent = 'Send Request →';
+    modalSubmitBtn.disabled = false;
+    if (!errorEl) return;
+    errorEl.textContent = '';
+    errorEl.appendChild(document.createTextNode((message || 'We could not send your request right now.') + ' Your details are still here. Please try again, or reach us on '));
+    const wa = document.createElement('a');
+    wa.href = window.ResolineApi && window.ResolineApi.getWhatsAppConsultUrl
+      ? window.ResolineApi.getWhatsAppConsultUrl(leadPayload.product, leadPayload.scope)
+      : 'https://wa.me/916370953100';
+    wa.target = '_blank';
+    wa.rel = 'noopener';
+    wa.textContent = 'WhatsApp';
+    wa.style.textDecoration = 'underline';
+    const tel = document.createElement('a');
+    tel.href = 'tel:+916370953100';
+    tel.textContent = '+91 63709 53100';
+    tel.style.textDecoration = 'underline';
+    errorEl.append(wa, document.createTextNode(' or call '), tel, document.createTextNode('.'));
+    errorEl.style.display = 'block';
+  };
+
+  if (!(window.ResolineApi && typeof window.ResolineApi.submitQuoteLead === 'function')) {
+    showLeadFailure();
+    return;
   }
+
+  window.ResolineApi.submitQuoteLead(leadPayload).then(res => {
+    if (res && res.success) {
+      modalContent.style.display = 'none';
+      modalSuccess.style.display = '';
+      quoteForm.reset();
+      modalSubmitBtn.textContent = 'Send Request →';
+      modalSubmitBtn.disabled = false;
+    } else if (res && res.status === 400) {
+      // Input problem the customer can fix: show the server's message only.
+      if (errorEl) { errorEl.textContent = res.error; errorEl.style.display = 'block'; }
+      modalSubmitBtn.textContent = 'Send Request →';
+      modalSubmitBtn.disabled = false;
+    } else {
+      showLeadFailure(res && res.status === 429 ? res.error : null);
+    }
+  }).catch(() => showLeadFailure());
 });
 
 /* ══════════════════════════════════════════════════════════
