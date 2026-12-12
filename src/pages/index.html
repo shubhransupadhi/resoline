@@ -2,7 +2,7 @@
 title: Resoline Techbis | Industrial automation, instrumentation and water treatment in Bhubaneswar
 description: Resoline Techbis supplies, installs and maintains the control panels, measuring instruments, motors, drives and water treatment plants that keep factories running in Odisha, Jharkhand and Chhattisgarh.
 nav: home
-scripts: api-service.js,contact-form.js
+scripts: api-service.js,contact-form.js,reviews.js
 -->
   <section class="hero" aria-labelledby="hero-title">
     <img class="hero__bg" src="assets/photos/water-treatment-aerial.jpg" srcset="assets/photos/water-treatment-aerial-sm.jpg 800w, assets/photos/water-treatment-aerial.jpg 1440w" sizes="100vw" alt="" fetchpriority="high"/>
@@ -164,6 +164,102 @@ scripts: api-service.js,contact-form.js
       </div>
     </div>
   </section>
+
+  <!-- Client reviews: carried over exactly from the original site at raj's request. Confirm every quote with the client before going live. -->
+  <div class="section" style="padding-bottom:0"><div class="container">
+<section class="trust">
+  <div class="trust__top reveal-up">
+    <div class="trust__pct">
+      <div class="trust__pct-num">100%</div>
+      <div class="trust__pct-text">Solutions engineered around your plant's exact technical criteria</div>
+    </div>
+    
+    <!-- AUTOMATED REVIEWS RIVER -->
+    <div class="reviews-river-wrap">
+      <div class="reviews-river-header">
+        <div class="rrh-left">
+          <span class="rrh-badge">● VERIFIED CLIENT TESTIMONIALS</span>
+          <span class="rrh-sub">Real Plant Outcomes &amp; Engineering Feedback</span>
+        </div>
+        <div class="rrh-controls">
+          <button type="button" class="river-arrow-btn" id="riverPrev" aria-label="Previous Review" title="Previous Review">‹</button>
+          <button type="button" class="river-arrow-btn" id="riverNext" aria-label="Next Review" title="Next Review">›</button>
+        </div>
+      </div>
+      <div class="reviews-river-container" id="reviewsRiver" title="Scroll or drag horizontally to browse verified client reviews">
+        <div class="reviews-river-track" id="reviewsRiverTrack">
+          <!-- Populated dynamically via JS with dual sets for infinite seamless river flow -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust__ghost" id="trustGhost">
+    <div class="trust__ghost-row">
+      <span class="trust__ghost-word">Expert</span>
+      <span class="trust__ghost-word">Industry</span>
+    </div>
+    <div class="trust__ghost-row">
+      <span class="trust__ghost-word ink">Leading</span>
+      <span class="trust__ghost-word">Solutions</span>
+    </div>
+  </div>
+</section>
+  </div></div>
+
+<!-- ═══ CLIENT REVIEW & PROJECT DETAIL MODAL ═══ -->
+<div class="crm-modal" id="clientReviewModal" role="dialog" aria-modal="true" aria-labelledby="crmTitle">
+  <div class="crm-backdrop" id="crmBackdrop"></div>
+  <div class="crm-panel">
+    <div class="crm-header">
+      <div class="crm-head-left">
+        <span class="crm-badge" id="crmBadge">Verified Industrial Project</span>
+        <h2 class="crm-title" id="crmTitle">Client Review &amp; Scope Details</h2>
+      </div>
+      <button class="crm-close" id="crmClose" aria-label="Close Review Modal">✕</button>
+    </div>
+    <div class="crm-body">
+      <!-- Official & Location Card -->
+      <div class="crm-author-card">
+        <div class="crm-avatar" id="crmAvatar">TS</div>
+        <div class="crm-author-info">
+          <div class="crm-official-name" id="crmOfficialName">Er. S. K. Mohapatra</div>
+          <div class="crm-official-role" id="crmOfficialRole">General Manager — Blast Furnace Automation &amp; Control</div>
+          <div class="crm-official-loc" id="crmOfficialLoc">📍 Kalinganagar Industrial Complex, Odisha</div>
+        </div>
+      </div>
+
+      <!-- Verified Quote Box -->
+      <div class="crm-quote-box">
+        <p class="crm-quote-text" id="crmQuoteText">"Resoline delivered zero-downtime commissioning within our strict 72-hour turnaround window. Their redundant PLC architecture and custom-wired control desks have run non-stop without a single fault."</p>
+      </div>
+
+      <!-- Engineering Scope & Highlights -->
+      <div class="crm-project-box">
+        <div class="crm-box-title">Engineered Scope Delivered</div>
+        <div class="crm-project-name" id="crmProjectName">Turnkey SCADA Telemetry &amp; Redundant Hot-Standby PLC Control Panels for Slag Granulation Plant</div>
+        <div class="crm-metrics-row" id="crmMetricsRow">
+          <span class="crm-metric-chip">⚡ 99.98% Process Uptime</span>
+          <span class="crm-metric-chip">⏱️ 72-Hour Turnaround Deployment</span>
+        </div>
+      </div>
+    </div>
+    <div class="crm-footer">
+      <div style="font-size:0.75rem;color:var(--ink-soft)">
+        ● Verified Partner Case Study • Resoline Techbis
+      </div>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+        <a href="https://wa.me/916370953100" class="crm-wa-btn" id="crmWaBtn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg>
+          <span>WhatsApp Query</span>
+        </a>
+        <button type="button" class="crm-quote-btn" id="crmQuoteBtn">
+          <span>Inquire For Similar Plant Scope →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
 
   <section class="section section--alt" aria-labelledby="faq-title">
     <div class="container">

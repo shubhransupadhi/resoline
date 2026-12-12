@@ -41,6 +41,7 @@ Get-ChildItem "$Root\src\pages\*.html" | ForEach-Object {
   $scripts = @($meta['scripts'] -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
   $needsModal = $scripts | Where-Object { $_ -match 'modal' }
   $extraCss = if ($needsModal) { "`n<link rel=`"stylesheet`" href=`"modal.css`"/>" } else { '' }
+  if ($scripts -contains 'reviews.js') { $extraCss += "`n<link rel=`"stylesheet`" href=`"reviews.css`"/>" }
   $robots = if ($meta['robots']) { "`n<meta name=`"robots`" content=`"$($meta['robots'])`"/>" } else { '' }
 
   $h = $head.Replace('{{title}}', $meta['title']).Replace('{{description}}', $meta['description']).Replace('{{slug}}', $slug).Replace('{{extra_css}}', $extraCss + $robots)
