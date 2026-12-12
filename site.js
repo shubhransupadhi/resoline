@@ -3,11 +3,14 @@
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Failsafe: if the hero entrance has not played within 1.8 s (slow phone, background tab), show it as is.
+  setTimeout(function () { document.documentElement.classList.add('motion-done'); }, 1800);
+
   // Mobile menu: full height panel, links rise in one after another (60 ms steps, 400 ms cap).
   var toggle = document.querySelector('.nav__toggle');
   var menu = document.getElementById('mobileMenu');
   if (toggle && menu) {
-    var links = menu.querySelectorAll('.mobile-menu__link');
+    var links = menu.querySelectorAll('.mobile-menu__link, .mobile-menu__sub');
     links.forEach(function (a, i) { a.style.transitionDelay = Math.min(i * 60, 400) + 'ms'; });
     var setOpen = function (open) {
       menu.classList.toggle('is-open', open);
@@ -19,6 +22,36 @@
     toggle.addEventListener('click', function () { setOpen(!menu.classList.contains('is-open')); });
     menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  }
+
+  // Header: turns solid navy once the page scrolls, or at once on pages without a dark top.
+  var header = document.getElementById('siteHeader');
+  if (header) {
+    var first = document.querySelector('main > *:not(script)');
+    var darkTop = first && (first.classList.contains('hero') || first.classList.contains('page-banner'));
+    var onScroll = function () { header.classList.toggle('is-solid', !darkTop || window.scrollY > 24); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Dropdowns open on hover with a mouse, and on tap or Enter for touch and keyboard.
+    var drops = header.querySelectorAll('.rh__drop');
+    var closeAll = function (except) {
+      drops.forEach(function (d) {
+        if (d !== except) { d.classList.remove('open'); d.querySelector('.rh__btn').setAttribute('aria-expanded', 'false'); }
+      });
+    };
+    drops.forEach(function (d) {
+      var btn = d.querySelector('.rh__btn');
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = !d.classList.contains('open');
+        closeAll(d);
+        d.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.rh__drop')) closeAll(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
   }
 
   // Client strip: duplicate the list so the marquee loops without a gap.

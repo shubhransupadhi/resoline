@@ -23,35 +23,88 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header>
-  <nav class="nav" aria-label="Main">
-    <a href="index.html" class="nav__brand" aria-label="Resoline Techbis home"><img src="assets/logo-resoline.png" alt="Resoline Techbis" width="115" height="32"/></a>
-    <ul class="nav__links">
-      <li><a href="what-we-do.html">What we do</a></li>
-      <li><a href="environmental-solutions.html">Water treatment</a></li>
-      <li><a href="products.html" aria-current="page">Products</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <div class="nav__actions">
-      <a href="RESOLINE CATALOGUE.pdf" class="btn btn-secondary btn-sm" download>Catalogue</a>
-      <a href="contact.html#quote" class="btn btn-primary btn-sm">Request a quote</a>
-      <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+<header class="rh" id="siteHeader">
+  <a href="index.html" class="rh__brand" aria-label="Resoline Techbis home"><span class="rh__pill"><img src="assets/logo-resoline.png" alt="Resoline Techbis" width="115" height="32"/></span></a>
+
+  <nav class="rh__center" aria-label="Main">
+    <div class="rh__group">
+      <div class="rh__drop">
+        <button class="rh__btn" type="button" aria-expanded="false">What We Do <span class="rh__caret" aria-hidden="true">▾</span></button>
+        <div class="rh__panel">
+          <div class="rh__title">What We Do</div>
+          <a href="automation.html" class="rh__link">Automation <small>PLC, HMI, VFD, SCADA</small></a>
+          <a href="instrumentation.html" class="rh__link">Instrumentation <small>Flow, level, pressure</small></a>
+          <a href="electrical-utilities.html" class="rh__link">Electrical and Utilities <small>Motors, drives, panels</small></a>
+          <a href="utility-systems.html" class="rh__link">Utility Systems <small>Pumps, fans, air</small></a>
+          <a href="environmental-solutions.html" class="rh__link">Water and Environment <small>RO, DM, ETP, STP</small></a>
+          <a href="consultation.html" class="rh__link">Audits and AMC <small>Checkups, maintenance</small></a>
+          <a href="what-we-do.html" class="rh__foot"><span class="rh__dot"></span>See all our work</a>
+        </div>
+      </div>
+      <div class="rh__drop">
+        <button class="rh__btn" type="button" aria-expanded="false" aria-current="page">Products <span class="rh__caret" aria-hidden="true">▾</span></button>
+        <div class="rh__panel">
+          <div class="rh__title">Products</div>
+          <a href="products.html" class="rh__link">PLC and SCADA control panels</a>
+          <a href="products.html" class="rh__link">Variable frequency drives (VFD)</a>
+          <a href="products.html" class="rh__link">Soft starters and electric motors</a>
+          <a href="products.html" class="rh__link">Flow and level transmitters</a>
+          <a href="products.html" class="rh__link">Pressure and temperature sensors</a>
+          <a href="RESOLINE CATALOGUE.pdf" class="rh__foot" download><span class="rh__dot"></span>Download the catalogue (PDF)</a>
+        </div>
+      </div>
+      <div class="rh__drop">
+        <button class="rh__btn" type="button" aria-expanded="false">Industries <span class="rh__caret" aria-hidden="true">▾</span></button>
+        <div class="rh__panel">
+          <div class="rh__title">Industries</div>
+          <a href="index.html#industries" class="rh__link">Steel, mining and metals</a>
+          <a href="index.html#industries" class="rh__link">Power and utilities</a>
+          <a href="index.html#industries" class="rh__link">Food, dairy and beverages</a>
+          <a href="environmental-solutions.html" class="rh__link">Water and wastewater</a>
+          <a href="index.html#industries" class="rh__link">Hotels, hospitals and campuses</a>
+          <a href="index.html#industries" class="rh__foot"><span class="rh__dot"></span>15+ industries served</a>
+        </div>
+      </div>
+      <div class="rh__drop">
+        <button class="rh__btn" type="button" aria-expanded="false">Company <span class="rh__caret" aria-hidden="true">▾</span></button>
+        <div class="rh__panel">
+          <div class="rh__title">Company</div>
+          <a href="about.html" class="rh__link">About Resoline</a>
+          <a href="consultation.html" class="rh__link">Energy audits</a>
+          <a href="consultation.html" class="rh__link">Testing and commissioning</a>
+          <a href="consultation.html" class="rh__link">Annual maintenance (AMC)</a>
+          <a href="contact.html" class="rh__link">Contact us</a>
+          <a href="contact.html" class="rh__foot"><span class="rh__dot"></span>Gandamunda, Bhubaneswar</a>
+        </div>
+      </div>
     </div>
   </nav>
-  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-    <a class="mobile-menu__link" href="index.html">Home</a>
-    <a class="mobile-menu__link" href="what-we-do.html">What we do</a>
-    <a class="mobile-menu__link" href="environmental-solutions.html">Water treatment</a>
-    <a class="mobile-menu__link" href="products.html">Products</a>
-    <a class="mobile-menu__link" href="about.html">About</a>
-    <a class="mobile-menu__link" href="contact.html">Contact</a>
-    <div class="mobile-menu__foot">
-      <a href="contact.html#quote" class="btn btn-primary btn-lg">Request a quote</a>
-      <a href="tel:+916370953100" class="btn btn-secondary btn-lg">Call +91 6370953100</a>
-    </div>
+
+  <div class="rh__right">
+    <a href="RESOLINE CATALOGUE.pdf" download class="rh__cat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>Catalogue</span>
+    </a>
+    <a href="contact.html#quote" class="rh__cta">Contact us</a>
+    <button class="rh__burger nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
   </div>
 </header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <a class="mobile-menu__link" href="index.html">Home</a>
+  <a class="mobile-menu__link" href="what-we-do.html">What We Do</a>
+  <div class="mobile-menu__sub">
+    <a href="automation.html">Automation</a><a href="instrumentation.html">Instrumentation</a><a href="electrical-utilities.html">Electrical</a><a href="utility-systems.html">Utilities</a><a href="environmental-solutions.html">Water</a><a href="consultation.html">Audits and AMC</a>
+  </div>
+  <a class="mobile-menu__link" href="products.html">Products</a>
+  <a class="mobile-menu__link" href="index.html#industries">Industries</a>
+  <a class="mobile-menu__link" href="about.html">About</a>
+  <a class="mobile-menu__link" href="contact.html">Contact</a>
+  <div class="mobile-menu__foot">
+    <a href="contact.html#quote" class="btn btn-green btn-lg">Request a quote</a>
+    <a href="tel:+916370953100" class="btn btn-ghost-light btn-lg">Call +91 6370953100</a>
+  </div>
+</div>
 
 <main id="main">
 <section class="page-banner">
