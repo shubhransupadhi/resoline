@@ -44,7 +44,7 @@
   }
 
   function resetButton() {
-    submitBtn.textContent = 'Send Request →';
+    submitBtn.textContent = 'Request a quote';
     submitBtn.disabled = false;
   }
 
@@ -74,7 +74,7 @@
 
     if (!window.ResolineApi) { showError('We could not send your request right now.', true); return; }
 
-    submitBtn.textContent = 'Sending...';
+    submitBtn.textContent = 'Sending your request';
     submitBtn.disabled = true;
 
     window.ResolineApi.submitQuoteLead(lead).then(function (res) {
