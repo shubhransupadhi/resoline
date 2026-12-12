@@ -30,6 +30,18 @@ jobs:
       - name: Lead API unit tests
         run: node --test tests/lead-api.test.js
 
+      - name: Every sitemap URL and internal link has a page
+        run: |
+          fail=0
+          for slug in $(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed -E 's#<loc>https://resoline.in/?##; s#</loc>##'); do
+            f="${slug:-index}.html"
+            [ -f "$f" ] || { echo "Sitemap page missing: $f"; fail=1; }
+          done
+          for f in $(grep -oh 'href="[a-z0-9-]*\.html' *.html | sed 's/href="//' | sort -u); do
+            [ -f "$f" ] || { echo "Broken internal link: $f"; fail=1; }
+          done
+          exit $fail
+
       - name: Validate Critical Production Files
         run: |
           test -f index.html || exit 1

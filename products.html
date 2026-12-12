@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Products &amp; Hardware Catalogue | Resoline Techbis</title>
+<meta name="description" content="PLC, HMI, SCADA, VFD, servo, flow meters, level and pressure instruments, motors, SMPS and UPS supplied and serviced by Resoline Techbis, Bhubaneswar."/>
+<link rel="canonical" href="https://resoline.in/products"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- ═══ SHARED FULLSCREEN MENU OVERLAY ═══ -->
+<div class="fs-menu" id="fsMenu">
+  <div class="fs-menu__backdrop" id="fsBackdrop"></div>
+  <div class="fs-menu__panel" id="fsPanel">
+    <div class="fs-menu__top">
+      <a href="index.html" class="fs-menu__brand" aria-label="Resoline Techbis">
+        <span class="brand-pill">
+          <img src="assets/logo-resoline.png" alt="Resoline Techbis" class="brand-logo-img"/>
+        </span>
+      </a>
+      <button class="fs-menu__close" id="fsClose" aria-label="Close Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="fs-menu__split">
+      <nav class="fs-menu__nav">
+        <a href="index.html" class="fs-menu__link"><span>Home</span><span class="menu-arrow">→</span></a>
+        <a href="what-we-do.html" class="fs-menu__link"><span>What We Do</span><span class="menu-arrow">→</span></a>
+        <a href="products.html" class="fs-menu__link"><span>Products &amp; Hardware</span><span class="menu-arrow">→</span></a>
+        <a href="about.html" class="fs-menu__link"><span>About Us</span><span class="menu-arrow">→</span></a>
+        <a href="contact.html" class="fs-menu__link"><span>Contact Desk</span><span class="menu-arrow">→</span></a>
+      </nav>
+
+      <div class="fs-menu__context">
+        <div class="menu-feat">
+          <div class="menu-feat-badge">ENGINEERING HEADQUARTERS</div>
+          <div class="menu-feat-title">Resoline Techbis Private Limited</div>
+          <div class="menu-feat-desc">Full-lifecycle turnkey industrial automation, process instrumentation, electrical systems, and industrial environmental engineering based in Bhubaneswar, Odisha.</div>
+        </div>
+
+        <div class="menu-contact-info">
+          <div><strong>Engineering Desk:</strong> Plot No 122/A, Rasulgarh Industrial Estate, Bhubaneswar, Odisha</div>
+          <div><strong>Direct Hotline:</strong> <a href="tel:+91637053100">+91 637053100</a></div>
+          <div><strong>Support Desk:</strong> <a href="mailto:info@resoline.in">info@resoline.in</a></div>
+          <div><strong>Turnaround:</strong> 24/7 Field Support &amp; Turnkey AMC</div>
+        </div>
+
+        <a href="contact.html" class="fs-menu__cta-quote">Request Engineering Quote →</a>
+      </div>
+    </div>
+
+    <div class="fs-menu__bottom">
+      <div style="font-size:0.75rem;color:rgba(255,255,255,0.6)">© 2026 Resoline Techbis. Bhubaneswar, Odisha. Managing Director: Subhashree Sahoo.</div>
+      <div class="fs-menu__socials">
+        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://wa.me/91637053100" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:info@resoline.in">Email Desk</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FLOATING HEADER ═══ -->
+<header class="header">
+  <a href="index.html" class="header__brand" aria-label="Resoline Techbis Home">
+    <span class="brand-pill">
+      <img src="assets/logo-resoline.png" alt="Resoline Techbis — Precision In Every Solution" class="brand-logo-img"/>
+    </span>
+  </a>
+
+  <div class="header__center">
+    <div class="nav-mega-group" id="navMegaGroup">
+      <a href="index.html" class="nav-link">Home</a>
+
+      <!-- Direct Automation Dropdown -->
+      <div class="nav-dropdown-item">
+        <button class="nav-mega-btn" id="navAutoDropdownBtn" type="button" aria-haspopup="true">
+          <span>Automation</span> <span class="nav-caret">▾</span>
+        </button>
+        <div class="nav-sub-dropdown" id="navAutoDropdown">
+          <button type="button" class="auto-drop-item" data-open-auto="plc">
+            <span class="auto-drop-icon">⚡</span>
+            <div class="auto-drop-text">
+              <strong>PLC</strong>
+              <span>Programmable Logic Controllers &amp; Panels</span>
+            </div>
+          </button>
+          <button type="button" class="auto-drop-item" data-open-auto="hmi">
+            <span class="auto-drop-icon">🖥️</span>
+            <div class="auto-drop-text">
+              <strong>HMI</strong>
+              <span>Touchscreen Operator Interfaces</span>
+            </div>
+          </button>
+          <button type="button" class="auto-drop-item" data-open-auto="vfd">
+            <span class="auto-drop-icon">⚙️</span>
+            <div class="auto-drop-text">
+              <strong>VFD</strong>
+              <span>Variable Frequency Drives &amp; Panels</span>
+            </div>
+          </button>
+          <button type="button" class="auto-drop-item" data-open-auto="scada">
+            <span class="auto-drop-icon">📊</span>
+            <div class="auto-drop-text">
+              <strong>SCADA</strong>
+              <span>Supervisory Telemetry &amp; Central Control</span>
+            </div>
+          </button>
+          <button type="button" class="auto-drop-item" data-open-auto="servo">
+            <span class="auto-drop-icon">🎯</span>
+            <div class="auto-drop-text">
+              <strong>SERVO METER</strong>
+              <span>High-Precision Servo Drives &amp; Motion</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <a href="what-we-do.html" class="nav-link">What We Do <span class="nav-caret">▾</span></a>
+      <a href="products.html" class="nav-link active">Products</a>
+      <a href="about.html" class="nav-link">About Us</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+
+      <!-- 4-Column Mega Dropdown -->
+      <div class="mega-dropdown" id="megaDropdown">
+        <div class="mega-grid">
+          <div class="mega-col">
+            <div class="mega-col__title">What We Do</div>
+            <div class="mega-col__list">
+              <a href="automation.html" class="mega-col__link" data-open-auto="plc">1. Automation (PLC, HMI, VFD, SCADA, Servo)</a>
+              <a href="instrumentation.html" class="mega-col__link">2. Instrumentation</a>
+              <a href="electrical-utilities.html" class="mega-col__link">3. Electrical and Utilities</a>
+              <a href="utility-systems.html" class="mega-col__link">4. Utility System</a>
+              <a href="environmental-solutions.html" class="mega-col__link">5. Environmental Solution</a>
+              <a href="consultation.html" class="mega-col__link">6. Consultation</a>
+            </div>
+          </div>
+
+          <div class="mega-col">
+            <div class="mega-col__title">Products</div>
+            <div class="mega-col__list">
+              <a href="products.html" class="mega-col__link">Variable Frequency Drives (VFD)</a>
+              <a href="products.html" class="mega-col__link">PLC &amp; SCADA Panels</a>
+              <a href="products.html" class="mega-col__link">Coriolis &amp; Mag Flow Meters</a>
+              <a href="products.html" class="mega-col__link">Ultrasonic Level Transmitters</a>
+              <a href="products.html" class="mega-col__link">Smart Pressure Sensors</a>
+            </div>
+          </div>
+
+          <div class="mega-col">
+            <div class="mega-col__title">Industries</div>
+            <div class="mega-col__list">
+              <a href="about.html#industries" class="mega-col__link">Water &amp; Wastewater</a>
+              <a href="about.html#industries" class="mega-col__link">Power &amp; Utilities</a>
+              <a href="about.html#industries" class="mega-col__link">Manufacturing &amp; Process</a>
+              <a href="about.html#industries" class="mega-col__link">Mining &amp; Metals</a>
+              <a href="about.html#industries" class="mega-col__link">HVAC &amp; Infrastructure</a>
+            </div>
+          </div>
+
+          <div class="mega-col">
+            <div class="mega-col__title">Consultation</div>
+            <div class="mega-col__list">
+              <a href="consultation.html" class="mega-col__link">Plant Energy Audits</a>
+              <a href="consultation.html" class="mega-col__link">Testing &amp; Commissioning</a>
+              <a href="consultation.html" class="mega-col__link">Annual Maintenance (AMC)</a>
+              <a href="consultation.html" class="mega-col__link">VFD Retrofitting</a>
+              <a href="contact.html" class="mega-col__link">24/7 Technical Desk</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mega-bottom">
+          <div><span style="color:var(--brand-green);margin-right:0.4rem">●</span> Dedicated Engineering &amp; Commissioning Partner — Bhubaneswar, Odisha</div>
+          <a href="contact.html">Consult an Application Engineer →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="header__right">
+    <a href="RESOLINE CATALOGUE.pdf" download class="header__cat-btn" title="Download Product Catalogue">
+      <span>↓ Catalogue</span>
+    </a>
+    <a href="contact.html" class="header__quote-btn">CONTACT US</a>
+    <button class="burger" id="burgerBtn" aria-label="Toggle Menu" title="Toggle Navigation Menu">
+      <div class="burger__inner">
+        <span class="burger__bar"></span>
+        <span class="burger__bar"></span>
+      </div>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="page-hero__badge">Hardware Catalogue</div>
+    <h1 class="page-hero__title">Products &amp; Hardware</h1>
+    <p class="page-hero__desc">
+      Automation, instrumentation, drives and power equipment we supply, install and service. Ask for a quote on any item, or download the full catalogue.
+    </p>
+    <div class="auto-chips-row" style="margin-top:1.6rem">
+      <a href="RESOLINE CATALOGUE.pdf" download class="btn-auto-launch"><span>&#8595; Download PDF Catalogue</span></a>
+      <a href="environmental-solutions.html" class="btn-auto-launch"><span>&#128167; Water Treatment Plants</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="catalog-tabs" id="catalogTabs">
+    <button class="cat-tab active" data-cat="all">All Equipment (22)</button>
+    <button class="cat-tab" data-cat="automation">Automation &amp; Panels</button>
+    <button class="cat-tab" data-cat="flow">Flow Measurement</button>
+    <button class="cat-tab" data-cat="level">Level Sensing</button>
+    <button class="cat-tab" data-cat="pressure-temp">Pressure &amp; Temperature</button>
+    <button class="cat-tab" data-cat="power">Power, Drives &amp; Motors</button>
+    </div>
+    <div class="catalog-grid" id="catalogGrid">
+    <!-- 1: PLC -->
+    <div class="prod-card" data-cat="automation">
+      <div class="prod-card__img-wrap">
+        <img src="plc.jpg" loading="lazy" decoding="async" alt="Programmable Logic Controller (PLC)" class="prod-card__img"/>
+      </div>
+      <div>
+        <span class="prod-card__tag">Automation &amp; Control</span>
+        <h3 class="prod-card__title">Modular Programmable Logic Controller</h3>
+        <p class="prod-card__desc">High-speed industrial CPU with expandable digital/analog I/O and multi-protocol fieldbus communication for machine sequencing.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Protocols:</span><strong>RS-485 / Modbus RTU / Ethernet</strong></div>
+          <div class="prod-spec-row"><span>Mounting:</span><strong>Standard 35mm DIN-Rail</strong></div>
+        </div>
+      </div>
+      <div class="prod-card__actions">
+        <a class="btn-inquire" href="contact.html?product=Programmable%20Logic%20Controller%20(PLC)#quote">Inquire / Quote →</a>
+      </div>
+    </div>
+
+    <!-- 2: PLC Panel -->
+    <div class="prod-card" data-cat="automation">
+      <div class="prod-card__img-wrap">
+        <img src="plc pannel.jpg" loading="lazy" decoding="async" alt="PLC Automation Control Panel" class="prod-card__img"/>
+      </div>
+      <div>
+        <span class="prod-card__tag">Automation &amp; Control</span>
+        <h3 class="prod-card__title">Industrial PLC Automation Control Panel</h3>
+        <p class="prod-card__desc">Factory-wired, fully tested control cabinets with integrated isolation barriers, surge protection, and numbered ferruled wiring.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Enclosure:</span><strong>IP54 / IP55 Powder Coated</strong></div>
+          <div class="prod-spec-row"><span>Testing:</span><strong>100% Factory Simulated</strong></div>
+        </div>
+      </div>
+      <div class="prod-card__actions">
+        <a class="btn-inquire" href="contact.html?product=Industrial%20PLC%20Automation%20Control%20Panel#quote">Inquire / Quote →</a>
+      </div>
+    </div>
+
+    <!-- 3: HMI -->
+    <div class="prod-card" data-cat="automation">
+      <div class="prod-card__img-wrap">
+        <img src="hmi.jpg" loading="lazy" decoding="async" alt="Touchscreen HMI Console" class="prod-card__img"/>
+      </div>
+      <div>
+        <span class="prod-card__tag">Automation &amp; Control</span>
+        <h3 class="prod-card__title">Touchscreen Human-Machine Interface</h3>
+        <p class="prod-card__desc">Industrial operator display terminal providing real-time graphic process mimics, setpoint entries, historical trends, and alarms.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Display:</span><strong>7" / 10" / 15" High-Res TFT</strong></div>
+          <div class="prod-spec-row"><span>Ingress:</span><strong>IP65 Dust &amp; Water Resistant</strong></div>
+        </div>
+      </div>
+      <div class="prod-card__actions">
+        <a class="btn-inquire" href="contact.html?product=Touchscreen%20HMI%20Console#quote">Inquire / Quote →</a>
+      </div>
+    </div>
+
+    <!-- 4: SCADA -->
+    <div class="prod-card" data-cat="automation">
+      <div class="prod-card__img-wrap">
+        <img src="sccada.jpg" loading="lazy" decoding="async" alt="SCADA Supervisory Workstation" class="prod-card__img"/>
+      </div>
+      <div>
+        <span class="prod-card__tag">Automation &amp; Control</span>
+        <h3 class="prod-card__title">Central SCADA Software &amp; Workstation</h3>
+        <p class="prod-card__desc">Plant-wide supervisory control architecture featuring dynamic plant synoptics, automated SQL shift logs, and cloud telemetry transmission.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Architecture:</span><strong>Client-Server Redundant</strong></div>
+          <div class="prod-spec-row"><span>Telemetry:</span><strong>CPCB / SPCB Cloud Telemetry</strong></div>
+        </div>
+      </div>
+      <div class="prod-card__actions">
+        <a class="btn-inquire" href="contact.html?product=Central%20SCADA%20Supervisory%20Workstation#quote">Inquire / Quote →</a>
+      </div>
+    </div>
+
+    <!-- 5: Coriolis Mass Flow Meter -->
+    <div class="prod-card" data-cat="flow">
+      <div class="prod-card__img-wrap">
+        <img src="coriolis mass flow meter.jpg" loading="lazy" decoding="async" alt="Coriolis Mass Flow Meter" class="prod-card__img"/>
+      </div>
+      <div>
+        <span class="prod-card__tag">Flow Measurement</span>
+        <h3 class="prod-card__title">Coriolis Mass Flow Meter</h3>
+        <p class="prod-card__desc">Direct mass, density, and temperature measurement unaffected by fluid viscosity, velocity profile, or temperature variations.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Accuracy:</span><strong>±0.1% Measured Rate</strong></div>
+          <div class="prod-spec-row"><span>Sensor MOC:</span><strong>SS316L / Hastelloy C-22</strong></div>
+        </div>
+      </div>
+      <div class="prod-card__actions">
+        <a class="btn-inquire" href="contact.html?product=Coriolis%20Mass%20Flow%20Meter#quote">Inquire / Quote →</a>
+      </div>
+    </div>
+
+    <!-- 6: Electromagnetic Flow Meter -->
+    <div class="prod-card" data-cat="flow">
+      <div class="prod-card__img-wrap">
+        <img src="e.m flow meter.jpg" loading="lazy" decoding="async" alt="Electromagnetic Flow Meter" class="prod-card__img"/>
+      </div>
+      <div>
+        <span class="prod-card__tag">Flow Measurement</span>
+        <h3 class="prod-card__title">Electromagnetic Flow Meter (Magmeter)</h3>
+        <p class="prod-card__desc">Obstructionless full-bore flow meter for conductive liquids, effluent, acids, and water lines with zero pressure drop across the pipe.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Accuracy:</span><strong>±0.5% Full Scale</strong></div>
+          <div class="prod-spec-row"><span>Size Range:</span><strong>DN15 to DN1200 Flanged</strong></div>
+        </div>
+      </div>
+      <div class="prod-card__actions">
+        <a class="btn-inquire" href="contact.html?product=Electromagnetic%20Flow%20Meter#quote">Inquire / Quote →</a>
+      </div>
+    </div>
+
+    <!-- 7: Ultrasonic Flow Meter -->
+    <div class="prod-card" data-cat="flow">
+      <div class="prod-card__img-wrap">
+        <img src="ultra sonic flow meter.jpg" loading="lazy" decoding="async" alt="Non-Invasive Ultrasonic Flow Meter" class="prod-card__img"/>
+      </div>
+      <div>
+        <span class="prod-card__tag">Flow Measurement</span>
+        <h3 class="prod-card__title">Non-Invasive Ultrasonic Flow Meter</h3>
+        <p class="prod-card__desc">Transit-time acoustic flow measurement utilizing clamp-on or insertion transducers without requiring pipe shutdown.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Installation:</span><strong>Clamp-On / Hot-Tap</strong></div>
+          <div class="prod-spec-row"><span>Pipe Range:</span><strong>25mm to 3000mm OD</strong></div>
+        </div>
+      </div>
+      <div class="prod-card__actions">
+        <a class="btn-inquire" href="contact.html?product=Non-Invasive%20Ultrasonic%20Flow%20Meter#quote">Inquire / Quote →</a>
+      </div>
+    </div>
+
+    <!-- 8: Vortex Flow Meter -->
+    <div class="prod-card" data-cat="flow">
+      <div class="prod-card__img-wrap">
+        <img src="vertex flow meter.jpg" loading="lazy" decoding="async" alt="Vortex Shedding Flow Meter" class="prod-card__img"/>
+      </div>
+      <div>
+        <span class="prod-card__tag">Flow Measurement</span>
+        <h3 class="prod-card__title">Vortex Shedding Flow Meter</h3>
+        <p class="prod-card__desc">Engineered for steam mass calculation, compressed gas lines, and clean fluids with built-in temperature &amp; pressure sensors.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Medium:</span><strong>Steam &amp; Compressed Gas</strong></div>
+          <div class="prod-spec-row"><span>Temperature:</span><strong>Up to +350°C Continuous</strong></div>
+        </div>
+      </div>
+      <div class="prod-card__actions">
+        <a class="btn-inquire" href="contact.html?product=Vortex%20Shedding%20Flow%20Meter#quote">Inquire / Quote →</a>
+      </div>
+    </div>
+
+    <!-- 9: Ultrasonic Level Transmitter -->
+    <div class="prod-card" data-cat="level">
+      <div class="prod-card__img-wrap">
+        <img src="ultrasonic level transmitter.jpg" loading="lazy" decoding="async" alt="Ultrasonic Level Transmitter" class="prod-card__img"/>
+      </div>
+      <div>
+        <span class="prod-card__tag">Level Sensing</span>
+        <h3 class="prod-card__title">Non-Contact Ultrasonic Level Transmitter</h3>
+        <p class="prod-card__desc">Continuous level transmitter for liquid storage tanks, sumps, and open channels with narrow focused acoustic beam.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Measuring Range:</span><strong>0.4m to 15m Liquid Level</strong></div>
+          <div class="prod-spec-row"><span>Signal Output:</span><strong>4-20mA 2-Wire with HART</strong></div>
+        </div>
+      </div>
+      <div class="prod-card__actions">
+        <a class="btn-inquire" href="contact.html?product=Non-Contact%20Ultrasonic%20Level%20Transmitter#quote">Inquire / Quote →</a>
+      </div>
+    </div>
+
+    <!-- 10: Capacitance Level Transmitter -->
+    <div class="prod-card" data-cat="level">
+      <div class="prod-card__img-wrap">
+        <img src="capacitance level transmitter.jpg" loading="lazy" decoding="async" alt="Capacitance Level Transmitter" class="prod-card__img"/>
+      </div>
+      <div>
+        <span class="prod-card__tag">Level Sensing</span>
+        <h3 class="prod-card__title">Continuous Capacitance Level Transmitter</h3>
+        <p class="prod-card__desc">Immersion probe for aggressive chemicals, boiler feed drums, and viscous fluids with heavy turbulence or high pressure.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Probe Type:</span><strong>PTFE Insulated Rod / Rope</strong></div>
+          <div class="prod-spec-row"><span>Pressure:</span><strong>Up to 40 Bar High Pressure</strong></div>
+        </div>
+      </div>
+      <div class="prod-card__actions">
+        <a class="btn-inquire" href="contact.html?product=Capacitance%20Level%20Transmitter#quote">Inquire / Quote →</a>
+      </div>
+    </div>
+
+    <!-- 11: Level Indicator Gauge -->
+    <div class="prod-card" data-cat="level">
+      <div class="prod-card__img-wrap">
+        <img src="level indicator.jpg" loading="lazy" decoding="async" alt="Magnetic Bypass Level Indicator Gauge" class="prod-card__img"/>
+      </div>
+      <div>
+        <span class="prod-card__tag">Level Sensing</span>
+        <h3 class="prod-card__title">Magnetic Bypass Level Indicator Gauge</h3>
+        <p class="prod-card__desc">Direct visual level indicator utilizing hermetically sealed magnetic flappers. Eliminates glass breakage risk in toxic tanks.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Display:</span><strong>Bicolor Magnetic Flappers</strong></div>
+          <div class="prod-spec-row"><span>Chamber:</span><strong>SS304 / SS316 / Polypropylene</strong></div>
+        </div>
+      </div>
+      <div class="prod-card__actions">
+        <a class="btn-inquire" href="contact.html?product=Magnetic%20Bypass%20Level%20Indicator%20Gauge#quote">Inquire / Quote →</a>
+      </div>
+    </div>
+
+    <!-- 12: Pressure Transmitter -->
+    <div class="prod-card" data-cat="pressure-temp">
+      <div class="prod-card__img-wrap">
+        <img src="pressure transmitter.jpg" loading="lazy" decoding="async" alt="Smart Pressure Transmitter" class="prod-card__img"/>
+      </div>
+      <div>
+        <span class="prod-card__tag">Pressure &amp; Temperature</span>
+        <h3 class="prod-card__title">Smart Industrial Pressure Transmitter</h3>
+        <p class="prod-card__desc">Microprocessor-controlled pressure sensor for gauge, absolute, and differential measurements with local backlit LCD readout.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Accuracy:</span><strong>±0.075% Calibrated Span</strong></div>
+          <div class="prod-spec-row"><span>Output:</span><strong>4-20mA DC with HART</strong></div>
+        </div>
+      </div>
+      <div class="prod-card__actions">
+        <a class="btn-inquire" href="contact.html?product=Smart%20Pressure%20Transmitter#quote">Inquire / Quote →</a>
+      </div>
+    </div>
+
+    <!-- 13: Pressure Gauge -->
+    <div class="prod-card" data-cat="pressure-temp">
+      <div class="prod-card__img-wrap">
+        <img src="pressure gauge.jpg" loading="lazy" decoding="async" alt="Bourdon Tube Pressure Gauge" class="prod-card__img"/>
+      </div>
+      <div>
+        <span class="prod-card__tag">Pressure &amp; Temperature</span>
+        <h3 class="prod-card__title">Heavy-Duty Bourdon Tube Pressure Gauge</h3>
+        <p class="prod-card__desc">Glycerin-filled stainless steel industrial dial gauge designed for heavy pulsation, pump discharge lines, and harsh ambient atmospheres.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Dial Size:</span><strong>63mm, 100mm &amp; 150mm</strong></div>
+          <div class="prod-spec-row"><span>Case MOC:</span><strong>SS304 Case &amp; SS316 Wetted</strong></div>
+        </div>
+      </div>
+      <div class="prod-card__actions">
+        <a class="btn-inquire" href="contact.html?product=Bourdon%20Tube%20Pressure%20Gauge#quote">Inquire / Quote →</a>
+      </div>
+    </div>
+
+    <!-- 14: Temperature Controller -->
+    <div class="prod-card" data-cat="pressure-temp">
+      <div class="prod-card__img-wrap">
+        <img src="temp. controller.jpg" loading="lazy" decoding="async" alt="Digital PID Temperature Controller" class="prod-card__img"/>
+      </div>
+      <div>
+        <span class="prod-card__tag">Pressure &amp; Temperature</span>
+        <h3 class="prod-card__title">Digital PID Temperature Controller</h3>
+        <p class="prod-card__desc">Precision multi-input thermal controller featuring auto-tuning PID algorithms, relay/SSR drive outputs, and dual process displays.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Universal Input:</span><strong>RTD (PT100) &amp; Thermocouple</strong></div>
+          <div class="prod-spec-row"><span>Comm Link:</span><strong>RS-485 Modbus Serial Link</strong></div>
+        </div>
+      </div>
+      <div class="prod-card__actions">
+        <a class="btn-inquire" href="contact.html?product=Digital%20PID%20Temperature%20Controller#quote">Inquire / Quote →</a>
+      </div>
+    </div>
+
+    <!-- 15: Temperature Gauge -->
+    <div class="prod-card" data-cat="pressure-temp">
+      <div class="prod-card__img-wrap">
+        <img src="temp. gauge.jpg" loading="lazy" decoding="async" alt="Bimetallic Temperature Gauge" class="prod-card__img"/>
+      </div>
+      <div>
+        <span class="prod-card__tag">Pressure &amp; Temperature</span>
+        <h3 class="prod-card__title">Bimetallic &amp; Capillary Temperature Gauge</h3>
+        <p class="prod-card__desc">Rigid stem or remote capillary dial thermometer built for direct pipeline thermowell insertion in thermal utilities.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Range:</span><strong>-50°C to +600°C Scale</strong></div>
+          <div class="prod-spec-row"><span>Thermowell:</span><strong>SS316 Barstock Flanged</strong></div>
+        </div>
+      </div>
+      <div class="prod-card__actions">
+        <a class="btn-inquire" href="contact.html?product=Bimetallic%20Temperature%20Gauge#quote">Inquire / Quote →</a>
+      </div>
+    </div>
+
+    <!-- 16: RTD & Thermocouple -->
+    <div class="prod-card" data-cat="pressure-temp">
+      <div class="prod-card__img-wrap">
+        <img src="rtdthermocouple.jpg" loading="lazy" decoding="async" alt="RTD and Thermocouple Sensors" class="prod-card__img"/>
+      </div>
+      <div>
+        <span class="prod-card__tag">Pressure &amp; Temperature</span>
+        <h3 class="prod-card__title">Industrial RTD &amp; Thermocouple Sensors</h3>
+        <p class="prod-card__desc">Mineral insulated (MI) temperature sensing probes with weatherproof aluminum connection heads calibrated to Class A tolerances.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Sensor Types:</span><strong>PT100 Simplex &amp; Type K/J/R/S</strong></div>
+          <div class="prod-spec-row"><span>Head Ingress:</span><strong>IP67 Die-Cast Weatherproof Head</strong></div>
+        </div>
+      </div>
+      <div class="prod-card__actions">
+        <a class="btn-inquire" href="contact.html?product=Industrial%20RTD%20and%20Thermocouple%20Sensors#quote">Inquire / Quote →</a>
+      </div>
+    </div>
+
+    <!-- 17: Variable Frequency Drive -->
+    <div class="prod-card" data-cat="power">
+      <div class="prod-card__img-wrap">
+        <img src="variable frequency drive.jpg" loading="lazy" decoding="async" alt="Variable Frequency Drive (VFD)" class="prod-card__img"/>
+      </div>
+      <div>
+        <span class="prod-card__tag">Power &amp; Drives</span>
+        <h3 class="prod-card__title">Variable Frequency Drive (VFD / AC Inverter)</h3>
+        <p class="prod-card__desc">Intelligent motor speed controller providing high starting torque, dynamic braking, energy optimization, and sensorless vector control.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Power Rating:</span><strong>0.75 kW to 350+ kW Heavy Duty</strong></div>
+          <div class="prod-spec-row"><span>Control Mode:</span><strong>Sensorless Vector &amp; V/F Control</strong></div>
+        </div>
+      </div>
+      <div class="prod-card__actions">
+        <a class="btn-inquire" href="contact.html?product=Variable%20Frequency%20Drive%20(VFD)#quote">Inquire / Quote →</a>
+      </div>
+    </div>
+
+    <!-- 18: VFD Panel -->
+    <div class="prod-card" data-cat="power">
+      <div class="prod-card__img-wrap">
+        <img src="vfd pannel.jpg" loading="lazy" decoding="async" alt="VFD Automation Panel" class="prod-card__img"/>
+      </div>
+      <div>
+        <span class="prod-card__tag">Power &amp; Drives</span>
+        <h3 class="prod-card__title">Multi-Drive VFD Control Panel</h3>
+        <p class="prod-card__desc">Complete drive automation cabinet with line reactors, harmonic filters, bypass contactors, cooling fans, and digital metering displays.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Enclosure:</span><strong>IP54 Sheet Steel with Forced Air</strong></div>
+          <div class="prod-spec-row"><span>Bypass:</span><strong>Auto / Manual DOL Bypass System</strong></div>
+        </div>
+      </div>
+      <div class="prod-card__actions">
+        <a class="btn-inquire" href="contact.html?product=Multi-Drive%20VFD%20Control%20Panel#quote">Inquire / Quote →</a>
+      </div>
+    </div>
+
+    <!-- 19: Industrial Electric Motor -->
+    <div class="prod-card" data-cat="power">
+      <div class="prod-card__img-wrap">
+        <img src="motor.jpg" loading="lazy" decoding="async" alt="Industrial Induction Electric Motor" class="prod-card__img"/>
+      </div>
+      <div>
+        <span class="prod-card__tag">Power &amp; Drives</span>
+        <h3 class="prod-card__title">High-Efficiency Industrial Induction Motor</h3>
+        <p class="prod-card__desc">Three-phase squirrel-cage induction motor built for continuous heavy plant duty in pumps, fans, compressors, and material handling.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Efficiency:</span><strong>IE2 / IE3 Premium Class</strong></div>
+          <div class="prod-spec-row"><span>Ingress:</span><strong>IP55 Rigid Cast Iron Frame</strong></div>
+        </div>
+      </div>
+      <div class="prod-card__actions">
+        <a class="btn-inquire" href="contact.html?product=Industrial%20Electric%20Motor#quote">Inquire / Quote →</a>
+      </div>
+    </div>
+
+    <!-- 20: Servo Motor & Drive -->
+    <div class="prod-card" data-cat="power">
+      <div class="prod-card__img-wrap">
+        <img src="servo motor.jpg" loading="lazy" decoding="async" alt="Precision Servo Motor" class="prod-card__img"/>
+      </div>
+      <div>
+        <span class="prod-card__tag">Power &amp; Drives</span>
+        <h3 class="prod-card__title">Precision AC Servo Motor &amp; Drive System</h3>
+        <p class="prod-card__desc">Sub-millimeter motion positioning system with ultra-low rotor inertia and optical encoder feedback for rapid packaging and robotics.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Feedback:</span><strong>23-Bit Absolute Encoder</strong></div>
+          <div class="prod-spec-row"><span>Speed Range:</span><strong>Up to 6000 RPM Rated</strong></div>
+        </div>
+      </div>
+      <div class="prod-card__actions">
+        <a class="btn-inquire" href="contact.html?product=Precision%20Servo%20Motor%20%26%20Drive#quote">Inquire / Quote →</a>
+      </div>
+    </div>
+
+    <!-- 21: Industrial SMPS -->
+    <div class="prod-card" data-cat="power">
+      <div class="prod-card__img-wrap">
+        <img src="smps.jpg" loading="lazy" decoding="async" alt="Industrial DIN-Rail SMPS" class="prod-card__img"/>
+      </div>
+      <div>
+        <span class="prod-card__tag">Power &amp; Drives</span>
+        <h3 class="prod-card__title">Industrial DIN-Rail SMPS Power Supply</h3>
+        <p class="prod-card__desc">Regulated, low-noise 24V DC power source protecting sensitive instrumentation, field transmitters, and PLCs from voltage spikes.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Output:</span><strong>24V DC Regulated (5A to 40A)</strong></div>
+          <div class="prod-spec-row"><span>Efficiency:</span><strong>&gt;92% Energy Efficient Design</strong></div>
+        </div>
+      </div>
+      <div class="prod-card__actions">
+        <a class="btn-inquire" href="contact.html?product=Industrial%20DIN-Rail%20SMPS#quote">Inquire / Quote →</a>
+      </div>
+    </div>
+
+    <!-- 22: Online UPS -->
+    <div class="prod-card" data-cat="power">
+      <div class="prod-card__img-wrap">
+        <img src="ups.jpg" loading="lazy" decoding="async" alt="Industrial Online UPS" class="prod-card__img"/>
+      </div>
+      <div>
+        <span class="prod-card__tag">Power &amp; Drives</span>
+        <h3 class="prod-card__title">Industrial Online Double-Conversion UPS</h3>
+        <p class="prod-card__desc">True online power protection delivering zero transfer time and pure sine-wave backup power to plant automation and SCADA servers.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Topology:</span><strong>Online Double-Conversion Pure Sine</strong></div>
+          <div class="prod-spec-row"><span>Capacity:</span><strong>1 kVA to 50 kVA Heavy Duty</strong></div>
+        </div>
+      </div>
+      <div class="prod-card__actions">
+        <a class="btn-inquire" href="contact.html?product=Industrial%20Online%20UPS#quote">Inquire / Quote →</a>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="content-section" style="padding-top:0">
+    <div class="rp-band">
+      <div>
+        <div class="section-eyebrow">Not Listed Here?</div>
+        <h3 class="rp-band__title">We Source to Your Specification</h3>
+        <p class="rp-band__text">Tell us the make, model or duty you need. We supply from our partner brands and recommend equivalents where it saves you cost or lead time.</p>
+      </div>
+      <a href="contact.html#quote" class="btn-primary">Send Your Requirement â†’</a>
+    </div>
+  </section>
+</main>
+
+<!-- ═══ SHARED FOOTER ═══ -->
+<footer class="footer">
+  <div class="footer__cta">
+    <div class="footer__cta-eye">Partnering For Success</div>
+    <div class="footer__cta-title">Ready to Engineer Your Plant Operations?</div>
+    <a href="contact.html" class="btn-primary" style="padding:.9rem 2.4rem;font-size:.9rem">Consult an Application Engineer →</a>
+  </div>
+
+  <div class="footer__cols">
+    <div>
+      <div class="footer__col-title">Resoline Techbis</div>
+      <p style="font-size:.82rem;opacity:.75;line-height:1.6;margin-bottom:1rem">
+        Engineering future-ready industrial automation panels, process instrumentation, and turnkey water systems for mission-critical reliability.
+      </p>
+      <p style="font-size:.8rem;color:var(--brand-light);font-weight:600">Managing Director: Subhashree Sahoo</p>
+    </div>
+
+    <div>
+      <div class="footer__col-title">What We Do</div>
+      <ul class="footer__links">
+        <li><a href="automation.html">1. Automation</a></li>
+        <li><a href="instrumentation.html">2. Instrumentation</a></li>
+        <li><a href="electrical-utilities.html">3. Electrical &amp; Utilities</a></li>
+        <li><a href="utility-systems.html">4. Utility System</a></li>
+        <li><a href="environmental-solutions.html">5. Environmental Solution</a></li>
+        <li><a href="consultation.html">6. Consultation</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer__col-title">Navigation</div>
+      <ul class="footer__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="what-we-do.html">What We Do Hub</a></li>
+        <li><a href="products.html">Hardware Catalog (22 Products)</a></li>
+        <li><a href="about.html">About Resoline Techbis</a></li>
+        <li><a href="contact.html">Engineering Desk &amp; Inquiry</a></li>
+        <li><a href="RESOLINE CATALOGUE.pdf" download>Download PDF Catalogue</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer__col-title">Contact &amp; Location</div>
+      <div class="footer__contact">
+        <p><strong>HQ:</strong> Plot No 122/A, Rasulgarh Industrial Estate, Bhubaneswar, Odisha - 751010</p>
+        <p><strong>Hotline:</strong> <a href="tel:+91637053100" style="color:var(--brand-light)">+91 637053100</a></p>
+        <p><strong>Email:</strong> <a href="mailto:info@resoline.in" style="color:var(--brand-light)">info@resoline.in</a></p>
+        <p><strong>Field Support:</strong> 24/7 Breakdown &amp; AMC</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="footer__copy">© 2026 Resoline Techbis Private Limited. All rights reserved. Bhubaneswar, Odisha.</div>
+    <div style="font-size:.74rem;opacity:.6">ISO 9001:2015 Compliant Engineering Standards</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/91637053100" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp Engineering Support">
+  <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg>
+  <span>Quick Support</span>
+</a>
+
+<script>
+// Burger menu toggle
+const burger = document.getElementById('burgerBtn');
+const fsMenu = document.getElementById('fsMenu');
+const fsClose = document.getElementById('fsClose');
+const fsBackdrop = document.getElementById('fsBackdrop');
+
+function openMenu() {
+  fsMenu.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const panel = fsMenu.querySelector('.fs-menu__panel');
+  const backdrop = fsMenu.querySelector('.fs-menu__backdrop');
+  if(backdrop) backdrop.style.opacity = '1';
+  if(panel) {
+    panel.style.opacity = '1';
+    panel.style.transform = 'translateY(0)';
+  }
+  document.querySelectorAll('.fs-menu__link').forEach((l, i) => {
+    setTimeout(() => {
+      l.style.opacity = '1';
+      l.style.transform = 'translateY(0)';
+    }, 100 + i * 60);
+  });
+}
+
+function closeMenu() {
+  fsMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+if(burger) burger.addEventListener('click', openMenu);
+if(fsClose) fsClose.addEventListener('click', closeMenu);
+if(fsBackdrop) fsBackdrop.addEventListener('click', closeMenu);
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeMenu(); });
+</script>
+<script src="automation-modal.js"></script>
+<script>
+// Catalogue category filter
+document.querySelectorAll('#catalogTabs .cat-tab').forEach(function (tab) {
+  tab.addEventListener('click', function () {
+    document.querySelectorAll('#catalogTabs .cat-tab').forEach(function (t) { t.classList.remove('active'); });
+    tab.classList.add('active');
+    var cat = tab.getAttribute('data-cat');
+    document.querySelectorAll('#catalogGrid .prod-card').forEach(function (card) {
+      card.style.display = (cat === 'all' || card.getAttribute('data-cat') === cat) ? '' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>

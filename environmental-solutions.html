@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Water &amp; Wastewater Treatment: RO, DM, ETP, STP | Resoline Techbis</title>
+<meta name="description" content="Turnkey RO, DM and softener plants, effluent and sewage treatment plants, ZLD, resins and chemicals, and air pollution monitoring across Odisha, Jharkhand and Chhattisgarh."/>
+<link rel="canonical" href="https://resoline.in/environmental-solutions"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- ═══ SHARED FULLSCREEN MENU OVERLAY ═══ -->
+<div class="fs-menu" id="fsMenu">
+  <div class="fs-menu__backdrop" id="fsBackdrop"></div>
+  <div class="fs-menu__panel" id="fsPanel">
+    <div class="fs-menu__top">
+      <a href="index.html" class="fs-menu__brand" aria-label="Resoline Techbis">
+        <span class="brand-pill">
+          <img src="assets/logo-resoline.png" alt="Resoline Techbis" class="brand-logo-img"/>
+        </span>
+      </a>
+      <button class="fs-menu__close" id="fsClose" aria-label="Close Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="fs-menu__split">
+      <nav class="fs-menu__nav">
+        <a href="index.html" class="fs-menu__link"><span>Home</span><span class="menu-arrow">→</span></a>
+        <a href="what-we-do.html" class="fs-menu__link"><span>What We Do</span><span class="menu-arrow">→</span></a>
+        <a href="products.html" class="fs-menu__link"><span>Products &amp; Hardware</span><span class="menu-arrow">→</span></a>
+        <a href="about.html" class="fs-menu__link"><span>About Us</span><span class="menu-arrow">→</span></a>
+        <a href="contact.html" class="fs-menu__link"><span>Contact Desk</span><span class="menu-arrow">→</span></a>
+      </nav>
+
+      <div class="fs-menu__context">
+        <div class="menu-feat">
+          <div class="menu-feat-badge">ENGINEERING HEADQUARTERS</div>
+          <div class="menu-feat-title">Resoline Techbis Private Limited</div>
+          <div class="menu-feat-desc">Full-lifecycle turnkey industrial automation, process instrumentation, electrical systems, and industrial environmental engineering based in Bhubaneswar, Odisha.</div>
+        </div>
+
+        <div class="menu-contact-info">
+          <div><strong>Engineering Desk:</strong> Plot No 122/A, Rasulgarh Industrial Estate, Bhubaneswar, Odisha</div>
+          <div><strong>Direct Hotline:</strong> <a href="tel:+91637053100">+91 637053100</a></div>
+          <div><strong>Support Desk:</strong> <a href="mailto:info@resoline.in">info@resoline.in</a></div>
+          <div><strong>Turnaround:</strong> 24/7 Field Support &amp; Turnkey AMC</div>
+        </div>
+
+        <a href="contact.html" class="fs-menu__cta-quote">Request Engineering Quote →</a>
+      </div>
+    </div>
+
+    <div class="fs-menu__bottom">
+      <div style="font-size:0.75rem;color:rgba(255,255,255,0.6)">© 2026 Resoline Techbis. Bhubaneswar, Odisha. Managing Director: Subhashree Sahoo.</div>
+      <div class="fs-menu__socials">
+        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://wa.me/91637053100" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:info@resoline.in">Email Desk</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FLOATING HEADER ═══ -->
+<header class="header">
+  <a href="index.html" class="header__brand" aria-label="Resoline Techbis Home">
+    <span class="brand-pill">
+      <img src="assets/logo-resoline.png" alt="Resoline Techbis — Precision In Every Solution" class="brand-logo-img"/>
+    </span>
+  </a>
+
+  <div class="header__center">
+    <div class="nav-mega-group" id="navMegaGroup">
+      <a href="index.html" class="nav-link">Home</a>
+
+      <!-- Direct Automation Dropdown -->
+      <div class="nav-dropdown-item">
+        <button class="nav-mega-btn" id="navAutoDropdownBtn" type="button" aria-haspopup="true">
+          <span>Automation</span> <span class="nav-caret">▾</span>
+        </button>
+        <div class="nav-sub-dropdown" id="navAutoDropdown">
+          <button type="button" class="auto-drop-item" data-open-auto="plc">
+            <span class="auto-drop-icon">⚡</span>
+            <div class="auto-drop-text">
+              <strong>PLC</strong>
+              <span>Programmable Logic Controllers &amp; Panels</span>
+            </div>
+          </button>
+          <button type="button" class="auto-drop-item" data-open-auto="hmi">
+            <span class="auto-drop-icon">🖥️</span>
+            <div class="auto-drop-text">
+              <strong>HMI</strong>
+              <span>Touchscreen Operator Interfaces</span>
+            </div>
+          </button>
+          <button type="button" class="auto-drop-item" data-open-auto="vfd">
+            <span class="auto-drop-icon">⚙️</span>
+            <div class="auto-drop-text">
+              <strong>VFD</strong>
+              <span>Variable Frequency Drives &amp; Panels</span>
+            </div>
+          </button>
+          <button type="button" class="auto-drop-item" data-open-auto="scada">
+            <span class="auto-drop-icon">📊</span>
+            <div class="auto-drop-text">
+              <strong>SCADA</strong>
+              <span>Supervisory Telemetry &amp; Central Control</span>
+            </div>
+          </button>
+          <button type="button" class="auto-drop-item" data-open-auto="servo">
+            <span class="auto-drop-icon">🎯</span>
+            <div class="auto-drop-text">
+              <strong>SERVO METER</strong>
+              <span>High-Precision Servo Drives &amp; Motion</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <a href="what-we-do.html" class="nav-link active">What We Do <span class="nav-caret">▾</span></a>
+      <a href="products.html" class="nav-link">Products</a>
+      <a href="about.html" class="nav-link">About Us</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+
+      <!-- 4-Column Mega Dropdown -->
+      <div class="mega-dropdown" id="megaDropdown">
+        <div class="mega-grid">
+          <div class="mega-col">
+            <div class="mega-col__title">What We Do</div>
+            <div class="mega-col__list">
+              <a href="automation.html" class="mega-col__link" data-open-auto="plc">1. Automation (PLC, HMI, VFD, SCADA, Servo)</a>
+              <a href="instrumentation.html" class="mega-col__link">2. Instrumentation</a>
+              <a href="electrical-utilities.html" class="mega-col__link">3. Electrical and Utilities</a>
+              <a href="utility-systems.html" class="mega-col__link">4. Utility System</a>
+              <a href="environmental-solutions.html" class="mega-col__link">5. Environmental Solution</a>
+              <a href="consultation.html" class="mega-col__link">6. Consultation</a>
+            </div>
+          </div>
+
+          <div class="mega-col">
+            <div class="mega-col__title">Products</div>
+            <div class="mega-col__list">
+              <a href="products.html" class="mega-col__link">Variable Frequency Drives (VFD)</a>
+              <a href="products.html" class="mega-col__link">PLC &amp; SCADA Panels</a>
+              <a href="products.html" class="mega-col__link">Coriolis &amp; Mag Flow Meters</a>
+              <a href="products.html" class="mega-col__link">Ultrasonic Level Transmitters</a>
+              <a href="products.html" class="mega-col__link">Smart Pressure Sensors</a>
+            </div>
+          </div>
+
+          <div class="mega-col">
+            <div class="mega-col__title">Industries</div>
+            <div class="mega-col__list">
+              <a href="about.html#industries" class="mega-col__link">Water &amp; Wastewater</a>
+              <a href="about.html#industries" class="mega-col__link">Power &amp; Utilities</a>
+              <a href="about.html#industries" class="mega-col__link">Manufacturing &amp; Process</a>
+              <a href="about.html#industries" class="mega-col__link">Mining &amp; Metals</a>
+              <a href="about.html#industries" class="mega-col__link">HVAC &amp; Infrastructure</a>
+            </div>
+          </div>
+
+          <div class="mega-col">
+            <div class="mega-col__title">Consultation</div>
+            <div class="mega-col__list">
+              <a href="consultation.html" class="mega-col__link">Plant Energy Audits</a>
+              <a href="consultation.html" class="mega-col__link">Testing &amp; Commissioning</a>
+              <a href="consultation.html" class="mega-col__link">Annual Maintenance (AMC)</a>
+              <a href="consultation.html" class="mega-col__link">VFD Retrofitting</a>
+              <a href="contact.html" class="mega-col__link">24/7 Technical Desk</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mega-bottom">
+          <div><span style="color:var(--brand-green);margin-right:0.4rem">●</span> Dedicated Engineering &amp; Commissioning Partner — Bhubaneswar, Odisha</div>
+          <a href="contact.html">Consult an Application Engineer →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="header__right">
+    <a href="RESOLINE CATALOGUE.pdf" download class="header__cat-btn" title="Download Product Catalogue">
+      <span>↓ Catalogue</span>
+    </a>
+    <a href="contact.html" class="header__quote-btn">CONTACT US</a>
+    <button class="burger" id="burgerBtn" aria-label="Toggle Menu" title="Toggle Navigation Menu">
+      <div class="burger__inner">
+        <span class="burger__bar"></span>
+        <span class="burger__bar"></span>
+      </div>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="page-hero__badge">Operational Division #05</div>
+    <h1 class="page-hero__title">Environmental Solutions</h1>
+    <p class="page-hero__desc">
+      Turnkey water and wastewater treatment for industry: RO, DM and softener plants for process water, ETP and STP for discharge compliance, plus the resins, chemicals and service that keep them running.
+    </p>
+    <div class="auto-chips-row" style="margin-top:1.6rem">
+      <a href="#process-water" class="btn-auto-launch"><span>&#128167; Process Water</span></a>
+      <a href="#wastewater" class="btn-auto-launch"><span>&#9851;&#65039; Wastewater &amp; ZLD</span></a>
+      <a href="#chemicals" class="btn-auto-launch"><span>&#129514; Resins &amp; Chemicals</span></a>
+      <a href="#air" class="btn-auto-launch"><span>&#127787;&#65039; Air Pollution Monitoring</span></a>
+    </div>
+  </section>
+
+  <section class="content-section" id="process-water">
+    <div class="section-header">
+      <div class="section-eyebrow">Process &amp; Utility Water</div>
+      <h2 class="section-title">Water Treatment Plants</h2>
+      <p class="section-desc">
+        Plants sized to your raw water analysis and the quality your boilers, cooling towers and production lines need. We design, supply, install, commission and maintain.
+      </p>
+    </div>
+
+    <div class="catalog-grid" style="margin-bottom:3rem">
+      <div class="prod-card">
+        <div class="prod-card__img-wrap"><img src="RO Plant.jpg" loading="lazy" decoding="async" alt="Industrial reverse osmosis (RO) plant" class="prod-card__img"/></div>
+        <span class="prod-card__tag">Membrane Treatment</span>
+        <h3 class="prod-card__title">Reverse Osmosis (RO) Plants</h3>
+        <p class="prod-card__desc">Skid-mounted RO systems with pre-treatment, dosing and PLC control for low-TDS process water, boiler feed and drinking water.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Includes:</span><strong>Pre-filtration, antiscalant dosing, CIP</strong></div>
+          <div class="prod-spec-row"><span>Control:</span><strong>PLC / HMI with online TDS &amp; flow</strong></div>
+        </div>
+        <a href="contact.html?product=RO%20Plant#quote" class="btn-inquire" style="text-align:center">Request a Quote →</a>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-card__img-wrap"><img src="DM Plant.jpg" loading="lazy" decoding="async" alt="Demineralisation (DM) water plant" class="prod-card__img"/></div>
+        <span class="prod-card__tag">Ion Exchange</span>
+        <h3 class="prod-card__title">Demineralisation (DM) Plants</h3>
+        <p class="prod-card__desc">Two-bed and mixed-bed DM plants for high-purity water in boilers, pharmaceuticals, laboratories and power generation.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Configuration:</span><strong>Cation / Anion / Mixed Bed</strong></div>
+          <div class="prod-spec-row"><span>Monitoring:</span><strong>Conductivity &amp; silica analysers</strong></div>
+        </div>
+        <a href="contact.html?product=DM%20Plant#quote" class="btn-inquire" style="text-align:center">Request a Quote →</a>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-card__img-wrap"><img src="Softener plant.jpg" loading="lazy" decoding="async" alt="Industrial water softener plant" class="prod-card__img"/></div>
+        <span class="prod-card__tag">Hardness Removal</span>
+        <h3 class="prod-card__title">Water Softener Plants</h3>
+        <p class="prod-card__desc">Automatic and manual softeners that remove hardness to protect boilers, heat exchangers, cooling towers and laundry equipment from scale.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Regeneration:</span><strong>Automatic multiport / manual</strong></div>
+          <div class="prod-spec-row"><span>Vessels:</span><strong>FRP / MSRL pressure vessels</strong></div>
+        </div>
+        <a href="contact.html?product=Softener%20Plant#quote" class="btn-inquire" style="text-align:center">Request a Quote →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="wastewater" style="padding-top:0">
+    <div class="section-header">
+      <div class="section-eyebrow">Discharge Compliance</div>
+      <h2 class="section-title">Wastewater Treatment &amp; Reuse</h2>
+      <p class="section-desc">
+        Effluent and sewage treatment designed around your load and the State Pollution Control Board norms that apply to your site, with options to recover water for reuse.
+      </p>
+    </div>
+
+    <div class="catalog-grid" style="margin-bottom:3rem">
+      <div class="prod-card">
+        <div class="prod-card__img-wrap"><img src="ETP.jpg" loading="lazy" decoding="async" alt="Effluent treatment plant (ETP)" class="prod-card__img"/></div>
+        <span class="prod-card__tag">Industrial Effluent</span>
+        <h3 class="prod-card__title">Effluent Treatment Plants (ETP)</h3>
+        <p class="prod-card__desc">Physico-chemical and biological treatment for effluent from food processing, dairies, breweries, distilleries, textiles and chemical plants.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Stages:</span><strong>Equalisation, primary, biological, tertiary</strong></div>
+          <div class="prod-spec-row"><span>Options:</span><strong>Sludge handling, online monitoring</strong></div>
+        </div>
+        <a href="contact.html?product=Effluent%20Treatment%20Plant%20(ETP)#quote" class="btn-inquire" style="text-align:center">Request a Quote →</a>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-card__img-wrap"><img src="STP.jpg" loading="lazy" decoding="async" alt="Sewage treatment plant (STP)" class="prod-card__img"/></div>
+        <span class="prod-card__tag">Domestic Sewage</span>
+        <h3 class="prod-card__title">Sewage Treatment Plants (STP)</h3>
+        <p class="prod-card__desc">Compact STPs for hotels, hospitals, institutions, townships and factory colonies, with treated water suitable for gardening and flushing.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Technology:</span><strong>MBBR / SBR / extended aeration</strong></div>
+          <div class="prod-spec-row"><span>Reuse:</span><strong>Tertiary filtration &amp; disinfection</strong></div>
+        </div>
+        <a href="contact.html?product=Sewage%20Treatment%20Plant%20(STP)#quote" class="btn-inquire" style="text-align:center">Request a Quote →</a>
+      </div>
+
+      <div class="prod-card">
+        <div class="rp-icon-tile">&#9851;&#65039;</div>
+        <span class="prod-card__tag">Water Recovery</span>
+        <h3 class="prod-card__title">Zero Liquid Discharge (ZLD)</h3>
+        <p class="prod-card__desc">RO-based recovery with evaporation and crystallisation so treated water returns to the process and no liquid effluent leaves the site.</p>
+        <div class="prod-card__specs">
+          <div class="prod-spec-row"><span>Scope:</span><strong>Feasibility study to turnkey execution</strong></div>
+        </div>
+        <a href="contact.html?product=Zero%20Liquid%20Discharge#quote" class="btn-inquire" style="text-align:center">Request a Quote →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="chemicals" style="padding-top:0">
+    <div class="rp-split">
+      <div>
+        <div class="section-eyebrow">Consumables &amp; Spares</div>
+        <h2 class="section-title">Ion Exchange Resins &amp; Treatment Chemicals</h2>
+        <p class="section-desc" style="margin-bottom:1.2rem">
+          We supply resins, membranes, filter media and treatment chemicals for plants we build and for existing plants from any make. Resin replacement and membrane cleaning are done by our own service team.
+        </p>
+        <ul class="rp-list">
+          <li>Cation, anion and mixed-bed resins</li>
+          <li>RO membranes, cartridges and antiscalants</li>
+          <li>Boiler and cooling water treatment chemicals</li>
+          <li>ETP and STP chemicals, bio-cultures and nutrients</li>
+        </ul>
+      </div>
+      <div class="prod-card__img-wrap rp-split__img"><img src="Resin.jpg" loading="lazy" decoding="async" alt="Ion exchange resin beads" class="prod-card__img"/></div>
+    </div>
+  </section>
+
+  <section class="content-section" id="air" style="padding-top:0">
+    <div class="rp-band">
+      <div>
+        <div class="section-eyebrow">Air Quality</div>
+        <h3 class="rp-band__title">Air Pollution Control &amp; Monitoring</h3>
+        <p class="rp-band__text">Stack and ambient monitoring systems and pollution control equipment for steel, power, mining and process industries, supported by the same field service team.</p>
+      </div>
+      <a href="contact.html?product=Air%20Pollution%20Monitoring#quote" class="btn-primary">Discuss Your Requirement →</a>
+    </div>
+  </section>
+
+  <section class="content-section" style="padding-top:0">
+    <div class="section-header">
+      <div class="section-eyebrow">How We Deliver</div>
+      <h2 class="section-title">From Water Analysis to AMC</h2>
+    </div>
+    <div class="rp-steps">
+      <div class="rp-step"><span class="rp-step__num">01</span><h4>Site survey &amp; analysis</h4><p>Raw water or effluent sampling, flow study and discharge norms review.</p></div>
+      <div class="rp-step"><span class="rp-step__num">02</span><h4>Design &amp; proposal</h4><p>Process selection, sizing, layout and a clear techno-commercial offer.</p></div>
+      <div class="rp-step"><span class="rp-step__num">03</span><h4>Supply &amp; installation</h4><p>Fabrication, electrical and automation panels, erection at site.</p></div>
+      <div class="rp-step"><span class="rp-step__num">04</span><h4>Commissioning</h4><p>Performance trials, operator training and documentation.</p></div>
+      <div class="rp-step"><span class="rp-step__num">05</span><h4>AMC &amp; spares</h4><p>Preventive maintenance, chemicals, resins and breakdown support.</p></div>
+    </div>
+  </section>
+</main>
+
+<!-- ═══ SHARED FOOTER ═══ -->
+<footer class="footer">
+  <div class="footer__cta">
+    <div class="footer__cta-eye">Partnering For Success</div>
+    <div class="footer__cta-title">Ready to Engineer Your Plant Operations?</div>
+    <a href="contact.html" class="btn-primary" style="padding:.9rem 2.4rem;font-size:.9rem">Consult an Application Engineer →</a>
+  </div>
+
+  <div class="footer__cols">
+    <div>
+      <div class="footer__col-title">Resoline Techbis</div>
+      <p style="font-size:.82rem;opacity:.75;line-height:1.6;margin-bottom:1rem">
+        Engineering future-ready industrial automation panels, process instrumentation, and turnkey water systems for mission-critical reliability.
+      </p>
+      <p style="font-size:.8rem;color:var(--brand-light);font-weight:600">Managing Director: Subhashree Sahoo</p>
+    </div>
+
+    <div>
+      <div class="footer__col-title">What We Do</div>
+      <ul class="footer__links">
+        <li><a href="automation.html">1. Automation</a></li>
+        <li><a href="instrumentation.html">2. Instrumentation</a></li>
+        <li><a href="electrical-utilities.html">3. Electrical &amp; Utilities</a></li>
+        <li><a href="utility-systems.html">4. Utility System</a></li>
+        <li><a href="environmental-solutions.html">5. Environmental Solution</a></li>
+        <li><a href="consultation.html">6. Consultation</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer__col-title">Navigation</div>
+      <ul class="footer__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="what-we-do.html">What We Do Hub</a></li>
+        <li><a href="products.html">Hardware Catalog (22 Products)</a></li>
+        <li><a href="about.html">About Resoline Techbis</a></li>
+        <li><a href="contact.html">Engineering Desk &amp; Inquiry</a></li>
+        <li><a href="RESOLINE CATALOGUE.pdf" download>Download PDF Catalogue</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer__col-title">Contact &amp; Location</div>
+      <div class="footer__contact">
+        <p><strong>HQ:</strong> Plot No 122/A, Rasulgarh Industrial Estate, Bhubaneswar, Odisha - 751010</p>
+        <p><strong>Hotline:</strong> <a href="tel:+91637053100" style="color:var(--brand-light)">+91 637053100</a></p>
+        <p><strong>Email:</strong> <a href="mailto:info@resoline.in" style="color:var(--brand-light)">info@resoline.in</a></p>
+        <p><strong>Field Support:</strong> 24/7 Breakdown &amp; AMC</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="footer__copy">© 2026 Resoline Techbis Private Limited. All rights reserved. Bhubaneswar, Odisha.</div>
+    <div style="font-size:.74rem;opacity:.6">ISO 9001:2015 Compliant Engineering Standards</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/91637053100" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp Engineering Support">
+  <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg>
+  <span>Quick Support</span>
+</a>
+
+<script>
+// Burger menu toggle
+const burger = document.getElementById('burgerBtn');
+const fsMenu = document.getElementById('fsMenu');
+const fsClose = document.getElementById('fsClose');
+const fsBackdrop = document.getElementById('fsBackdrop');
+
+function openMenu() {
+  fsMenu.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const panel = fsMenu.querySelector('.fs-menu__panel');
+  const backdrop = fsMenu.querySelector('.fs-menu__backdrop');
+  if(backdrop) backdrop.style.opacity = '1';
+  if(panel) {
+    panel.style.opacity = '1';
+    panel.style.transform = 'translateY(0)';
+  }
+  document.querySelectorAll('.fs-menu__link').forEach((l, i) => {
+    setTimeout(() => {
+      l.style.opacity = '1';
+      l.style.transform = 'translateY(0)';
+    }, 100 + i * 60);
+  });
+}
+
+function closeMenu() {
+  fsMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+if(burger) burger.addEventListener('click', openMenu);
+if(fsClose) fsClose.addEventListener('click', closeMenu);
+if(fsBackdrop) fsBackdrop.addEventListener('click', closeMenu);
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeMenu(); });
+</script>
+<script src="automation-modal.js"></script>
+</body>
+</html>
