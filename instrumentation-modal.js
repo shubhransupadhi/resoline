@@ -211,7 +211,7 @@ function ensureInstModalInDOM() {
               <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span>Datasheet / Catalog</span>
             </a>
-            <a href="https://wa.me/91637053100" class="btn-auto-wa" id="instModalWaBtn" target="_blank" rel="noopener">
+            <a href="https://wa.me/916370953100" class="btn-auto-wa" id="instModalWaBtn" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg>
               <span>WhatsApp Enquiry</span>
             </a>
@@ -300,7 +300,7 @@ function renderInstShowcase(key) {
 
   if (instModalWaBtn) {
     const waText = encodeURIComponent(`Hello Resoline Techbis team, I would like to inquire about ${m.name}. Please share technical specifications, sizing consultation, availability, and quotation.`);
-    instModalWaBtn.href = `https://wa.me/91637053100?text=${waText}`;
+    instModalWaBtn.href = `https://wa.me/916370953100?text=${waText}`;
   }
 
   instTabBtns.forEach(t => {

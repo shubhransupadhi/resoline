@@ -11,7 +11,7 @@
   var errorEl = $('contactError');
   var submitBtn = $('contactSubmit');
   var productSel = $('contactProduct');
-  var PHONE_DISPLAY = '+91 63709 53100';
+  var PHONE_DISPLAY = '+91 6370953100';
   var PHONE_TEL = '+916370953100';
 
   // Pre-select the product passed as ?product=... from other pages.
