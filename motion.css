@@ -1,0 +1,75 @@
+/* Resoline Techbis: motion components adapted from 21st.dev patterns into plain CSS.
+   Blur Text (headline), Glowing Effect (cards), Shine Button, Animated Grid Pattern
+   (dark banners) and Animated Beam (the "one team" hub). All turn off with reduced motion. */
+
+/* ---------- Blur Text: headline words sharpen in one after another ---------- */
+.blur-in { animation: none !important; }
+.blur-in .bw { display: inline-block; animation: mo-blur .9s cubic-bezier(0.22,1,0.36,1) backwards; }
+@keyframes mo-blur { from { opacity: 0; filter: blur(10px); transform: translateY(14px); } to { opacity: 1; filter: none; transform: none; } }
+
+/* ---------- Glowing Effect: a brand-colour edge follows the pointer around each card ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .glow { position: relative; isolation: isolate; }
+  .glow::after {
+    content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none; z-index: 2;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--green), var(--blue) 40%, transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    opacity: 0; transition: opacity .3s cubic-bezier(0.22,1,0.36,1);
+  }
+  .glow:hover::after { opacity: 1; }
+}
+
+/* ---------- Shine Button: a light sweep crosses the main call to action every few seconds ---------- */
+.btn-primary, .btn-green { position: relative; overflow: hidden; isolation: isolate; }
+.btn-primary::after, .btn-green::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent);
+  transform: skewX(-20deg); animation: mo-shine 4.5s cubic-bezier(0.22,1,0.36,1) 1.6s infinite;
+}
+@keyframes mo-shine { 0% { left: -60%; } 30%, 100% { left: 130%; } }
+
+/* ---------- Animated Grid Pattern: faint grid with squares that light up on dark bands ---------- */
+.mo-grid { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
+  -webkit-mask-image: radial-gradient(70% 80% at 70% 30%, #000, transparent);
+  mask-image: radial-gradient(70% 80% at 70% 30%, #000, transparent); }
+.mo-grid path { fill: none; stroke: rgba(255,255,255,.07); }
+.mo-grid .c { fill: rgba(118,184,42,.28); opacity: 0; animation: mo-cell 4s ease-in-out infinite; }
+.mo-grid .c:nth-of-type(3n) { fill: rgba(37,99,201,.45); }
+@keyframes mo-cell { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+.has-grid { position: relative; overflow: hidden; }
+.has-grid > .container { position: relative; z-index: 1; }
+
+/* ---------- Animated Beam: one Resoline hub wired to every kind of work ---------- */
+.beam { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s-300) var(--s-400);
+  padding: var(--s-400) var(--s-300); border-radius: var(--r-3xl); background: var(--navy); overflow: hidden; }
+.beam__col { display: flex; flex-direction: column; gap: var(--s-300); }
+.beam__col--r { align-items: flex-end; }
+.beam__svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.beam__svg .base { fill: none; stroke: rgba(255,255,255,.12); stroke-width: 2; }
+.beam__svg .pulse { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 16 84; stroke-dashoffset: 100;
+  animation: mo-beam 3s linear infinite; }
+@keyframes mo-beam { to { stroke-dashoffset: 0; } }
+.beam__node { position: relative; z-index: 1; display: flex; align-items: center; gap: var(--s-75); color: #fff; font-size: 14px; line-height: 20px; font-weight: 600; }
+.beam__col--r .beam__node { flex-direction: row-reverse; text-align: right; }
+.beam__icon { flex: none; width: 48px; height: 48px; border-radius: var(--r-full); display: flex; align-items: center; justify-content: center;
+  background: #fff; color: var(--navy); box-shadow: 0 0 0 4px rgba(255,255,255,.08); }
+.beam__icon svg { width: 22px; height: 22px; }
+.beam__hub { position: relative; z-index: 1; width: 104px; height: 104px; border-radius: var(--r-full); background: #fff; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 8px rgba(118,184,42,.18), 0 0 0 16px rgba(118,184,42,.08); animation: mo-hub 3s ease-in-out infinite; }
+.beam__hub img { width: 72px; height: auto; }
+@keyframes mo-hub { 50% { box-shadow: 0 0 0 10px rgba(118,184,42,.26), 0 0 0 22px rgba(118,184,42,.06); } }
+.beam .beam__note { margin: 0; font-weight: 600; grid-column: 1 / -1; position: relative; z-index: 1; text-align: center; font-size: 14px; line-height: 20px; color: rgba(255,255,255,.85); }
+@media (max-width: 560px) {
+  .beam { gap: var(--s-200) var(--s-100); padding: var(--s-300) var(--s-150, 12px); }
+  .beam__node { flex-direction: column !important; text-align: center !important; font-size: 12px; line-height: 16px; gap: var(--s-50); }
+  .beam__col, .beam__col--r { align-items: center; }
+  .beam__icon { width: 40px; height: 40px; }
+  .beam__hub { width: 76px; height: 76px; }
+  .beam__hub img { width: 54px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blur-in .bw, .btn-primary::after, .btn-green::after, .mo-grid .c, .beam__svg .pulse, .beam__hub { animation: none !important; }
+  .btn-primary::after, .btn-green::after, .beam__svg .pulse { display: none; }
+}

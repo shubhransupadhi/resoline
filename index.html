@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap"/>
 <link rel="stylesheet" href="site.css"/>
+<link rel="stylesheet" href="motion.css"/>
 <link rel="stylesheet" href="reviews.css"/>
 <script>document.documentElement.classList.remove('no-js')</script>
 </head>
@@ -150,7 +151,20 @@
           <li>We stay on with spares, service visits and yearly maintenance contracts</li>
         </ul>
       </div>
-      <div class="split__media"><img src="assets/photos/panel-technician-sm.jpg" loading="lazy" decoding="async" alt="Engineer wiring an industrial control panel"/></div>
+      <div class="beam" role="img" aria-label="One Resoline team connected to control panels, meters, motors and drives, water treatment, pumps and utilities, and yearly maintenance">
+        <div class="beam__col">
+          <div class="beam__node"><span class="beam__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h3M8 15h3"/><circle cx="15" cy="13" r="2"/></svg></span>Control panels</div>
+          <div class="beam__node"><span class="beam__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-3M9 3h6"/></svg></span>Meters</div>
+          <div class="beam__node"><span class="beam__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>Motors and drives</div>
+        </div>
+        <div class="beam__hub"><img src="assets/logo-resoline.png" alt="" width="72" height="72"/></div>
+        <div class="beam__col beam__col--r">
+          <div class="beam__node"><span class="beam__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span>Water treatment</div>
+          <div class="beam__node"><span class="beam__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/></svg></span>Pumps and utilities</div>
+          <div class="beam__node"><span class="beam__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span>Yearly maintenance</div>
+        </div>
+        <p class="beam__note">One team, one number to call</p>
+      </div>
     </div>
   </section>
 
@@ -544,6 +558,7 @@
 </a>
 
 <script src="site.js" defer></script>
+<script src="motion.js" defer></script>
 <script src="api-service.js" defer></script>
 <script src="contact-form.js" defer></script>
 <script src="reviews.js" defer></script>
