@@ -10,7 +10,7 @@
       badge: 'TATA STEEL • KALINGANAGAR',
       theme: 'blue',
       initials: 'TS',
-      official: 'Er. S. K. Mohapatra',
+      official: '',
       role: 'General Manager — Blast Furnace Automation & Control',
       loc: '📍 Kalinganagar Industrial Complex, Odisha',
       scope: 'Turnkey SCADA Telemetry & Redundant Hot-Standby PLC Control Panels for Slag Granulation Plant',
@@ -23,7 +23,7 @@
       badge: 'NATIONAL ALUMINIUM COMPANY • DAMANJODI',
       theme: 'teal',
       initials: 'NC',
-      official: 'Dr. P. C. Behera',
+      official: '',
       role: 'Chief Superintendent — Process Engineering & Environmental Systems',
       loc: '📍 Damanjodi Refinery & Angul Smelter, Odisha',
       scope: '350 m³/hr Heavy Industrial Wastewater Treatment Plant & Inline Electromagnetic Slurry Flow Metering',
@@ -36,7 +36,7 @@
       badge: 'JINDAL STEEL & POWER • ANGUL',
       theme: 'indigo',
       initials: 'JS',
-      official: 'Er. R. N. Tripathy',
+      official: '',
       role: 'Head of Electrical & Heavy Drives Infrastructure',
       loc: '📍 Angul Integrated Steel & Pellet Plant, Odisha',
       scope: 'Multivariable VFD Retrofitting & Motor Control Center (MCC) Panel Fabrication for Rolling Mill Line',
@@ -49,7 +49,7 @@
       badge: 'ITC LIMITED • PAPERBOARDS & PACKAGING',
       theme: 'sky',
       initials: 'ITC',
-      official: 'Alok Sengupta',
+      official: '',
       role: 'Senior Plant Operations Lead — Utilities & Energy',
       loc: '📍 Eastern Packaging & Paperboards Facility',
       scope: 'High-Purity RO Water Engineering Skid & Automated Level Telemetry for High-Pressure Boilers',
@@ -62,7 +62,7 @@
       badge: 'INDIAN METALS & FERRO ALLOYS • THERUBALI',
       theme: 'amber',
       initials: 'IM',
-      official: 'Er. Manas Ranjan Panda',
+      official: '',
       role: 'Deputy General Manager — Thermal Utilities & Boilers',
       loc: '📍 Therubali Captive Power Plant, Odisha',
       scope: 'Vortex Steam Mass Flow Metering & High-Temperature Pressure Transmitters',
@@ -75,7 +75,7 @@
       badge: 'PARADEEP PHOSPHATES LIMITED (PPL)',
       theme: 'emerald',
       initials: 'PP',
-      official: 'B. C. Rout',
+      official: '',
       role: 'Senior Manager — Phosphoric Acid & Fertilizer Unit',
       loc: '📍 Paradeep Port Facility, Odisha',
       scope: 'Coriolis Mass Flow Meters for Highly Corrosive Acid Metering & Hazardous Zone Area Compliance',
@@ -88,7 +88,7 @@
       badge: 'VISA STEEL • JAJPUR',
       theme: 'slate',
       initials: 'VS',
-      official: 'Debendra Nath Sahoo',
+      official: '',
       role: 'Works Director — Coke Oven & DRI Division',
       loc: '📍 Kalinganagar Industrial Area, Jajpur',
       scope: 'Automated Gas Scrubbing & Closed-Loop Cooling Water Pumping Infrastructure',
@@ -101,7 +101,7 @@
       badge: 'BIRLA TYRES • BALASORE',
       theme: 'purple',
       initials: 'BT',
-      official: 'K. C. Jena',
+      official: '',
       role: 'Head of Maintenance & Instrumentation',
       loc: '📍 Balasore Manufacturing Plant, Odisha',
       scope: 'PID Temperature Control Instrumentation & Ultrasonic Level Transmitter Arrays for Curing Section',
@@ -131,8 +131,8 @@
             <div class="rc-author">
               <div class="rc-avatar">${c.initials}</div>
               <div class="rc-meta">
-                <span class="rc-name">${c.official}</span>
-                <span class="rc-role">${c.role.split('—')[0].trim()}</span>
+                <span class="rc-name">${c.role.split('—')[0].trim()}</span>
+                <span class="rc-role">${c.company}</span>
               </div>
             </div>
             <span class="rc-link">Case Study ↗</span>
@@ -219,8 +219,8 @@
     if(badgeEl) badgeEl.textContent = c.badge;
     if(titleEl) titleEl.textContent = c.company;
     if(avatarEl) avatarEl.textContent = c.initials;
-    if(nameEl) nameEl.textContent = c.official;
-    if(roleEl) roleEl.textContent = c.role;
+    if(nameEl) nameEl.textContent = c.role.split('—')[0].trim();
+    if(roleEl) roleEl.textContent = (c.role.split('—')[1] || '').trim();
     if(locEl) locEl.textContent = c.loc;
     if(quoteEl) quoteEl.textContent = `"${c.quote}"`;
     if(projectEl) projectEl.textContent = c.scope;
