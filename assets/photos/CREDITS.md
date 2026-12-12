@@ -28,3 +28,15 @@ Each photo has a full-width version (1440 px) and a "-sm" card version (800 px).
 | treatment-tanks-aerial.jpg | pexels-amine-km-936570-5712211 |
 | water-testing.jpg | pexels-cottonbro-8926665 |
 | water-treatment-aerial.jpg | pexels-tomfisk-5115946 |
+
+## Added 2026-12-12 (sent by raj, Pexels)
+- pump-hose: Adam Sumnik
+- drive-repair: bulat843
+- io-modules: Vladimir Srajber
+- mcc-lineup: vjanodic
+- chemical-barrels: Ghasiq Anjum
+- evaporator-plant: Wolfgang Weiser
+- stp-green-aerial: Sky Eye Imagery
+- clarifier-closeup: Pexels user 852647495
+- refinery-tower: Ian Panelo
+- process-plant: Dheeraj Singh

@@ -24,6 +24,7 @@ $head = Read-Text "$Root\src\partials\head.html"
 $nav = Read-Text "$Root\src\partials\nav.html"
 $footer = Read-Text "$Root\src\partials\footer.html"
 $quoteForm = (Read-Text "$Root\src\partials\quote-form.html").TrimEnd()
+$ctaBand = (Read-Text "$Root\src\partials\cta-band.html").TrimEnd()
 $year = (Get-Date).Year
 
 Get-ChildItem "$Root\src\pages\*.html" | ForEach-Object {
@@ -34,7 +35,7 @@ Get-ChildItem "$Root\src\pages\*.html" | ForEach-Object {
   foreach ($line in $m.Groups[1].Value -split "`n") {
     if ($line -match '^\s*(\w+)\s*:\s*(.*?)\s*$') { $meta[$Matches[1]] = $Matches[2] }
   }
-  $body = $raw.Substring($m.Length).TrimEnd().Replace('{{quote_form}}', $quoteForm)
+  $body = $raw.Substring($m.Length).TrimEnd().Replace('{{quote_form}}', $quoteForm).Replace('{{cta_band}}', $ctaBand)
   $name = $_.BaseName
   $slug = if ($name -eq 'index') { '' } else { $name }
   $scripts = @($meta['scripts'] -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })

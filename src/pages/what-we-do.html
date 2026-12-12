@@ -1,193 +1,126 @@
 <!--
-title: What We Do — 6 Core Engineering Divisions | Resoline Techbis
-description: Explore Resoline Techbis' six core engineering divisions: Automation, Instrumentation, Electrical and Utilities, Utility Systems, Environmental Solutions, and Engineering Consultation.
+title: What we do | Resoline Techbis
+description: Resoline Techbis supplies, installs and maintains control panels, measuring instruments, motors and drives, plant utilities and water treatment plants, and looks after them with audits and maintenance contracts.
 nav: what
-scripts: automation-modal.js
+scripts:
 -->
   <section class="page-banner">
     <img class="page-banner__img" src="assets/photos/industrial-plant.jpg" alt="" fetchpriority="high"/>
     <div class="container">
-      <nav class="page-banner__crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>What We Do</span></nav>
-      <div class="eyebrow" style="color:#9DBEF2;margin-bottom:12px">Comprehensive Engineering Capabilities</div>
-      <h1 class="heading-2">What We Do</h1>
-      <p>We help factories, plants and large buildings run smoothly. We supply and install the systems that control machines, measure what flows through pipes, power motors, treat water, and we keep all of it maintained.</p>
-    </div>
-  </section>
-
-  <!-- ═══ 5 CORE DIVISIONS OVERVIEW (PART 01) ═══ -->
-  <section class="content-section">
-    <div class="section-header">
-      <div class="section-eyebrow">What We Do • Part 01</div>
-      <h2 class="section-title">5 Core Engineering Divisions</h2>
-      <p class="section-desc">
-        Click any core division below to explore in-depth technical specifications, hardware capabilities, and industry use-cases.
-      </p>
-    </div>
-
-    <div class="home-segregation__grid">
-      <!-- 01: Automation -->
-      <div class="seg-card">
-        <div>
-          <div class="seg-card__top">
-            <span class="seg-card__num">#01</span>
-            <div class="seg-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/></svg>
-            </div>
-          </div>
-          <span class="seg-card__tag">Turnkey Logic &amp; SCADA</span>
-          <h3 class="seg-card__heading">1. Automation</h3>
-          <p class="seg-card__body">
-            High-speed deterministic PLCs, graphical touchscreen HMIs, centralized supervisory SCADA architectures, and custom-wired industrial control panels.
-          </p>
-          <div class="auto-chips-row">
-            <button type="button" class="auto-chip-btn" data-open-auto="plc"><span>⚡ PLC</span></button>
-            <button type="button" class="auto-chip-btn" data-open-auto="hmi"><span>🖥️ HMI</span></button>
-            <button type="button" class="auto-chip-btn" data-open-auto="vfd"><span>⚙️ VFD</span></button>
-            <button type="button" class="auto-chip-btn" data-open-auto="scada"><span>📊 SCADA</span></button>
-            <button type="button" class="auto-chip-btn" data-open-auto="servo"><span>🎯 SERVO METER</span></button>
-          </div>
-        </div>
-        <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center">
-          <a href="automation.html" class="seg-card__link">View Full Division →</a>
-          <button type="button" class="seg-card__link" data-open-auto="plc" style="background:none;border:none;cursor:pointer;padding:0">Showcase Pop-up ⚡</button>
-        </div>
-      </div>
-
-      <!-- 02: Instrumentation -->
-      <div class="seg-card">
-        <div>
-          <div class="seg-card__top">
-            <span class="seg-card__num">#02</span>
-            <div class="seg-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </div>
-          </div>
-          <span class="seg-card__tag">Precision Measurement</span>
-          <h3 class="seg-card__heading">2. Instrumentation</h3>
-          <p class="seg-card__body">
-            Coriolis mass flow meters, electromagnetic flow meters, non-contact ultrasonic level transmitters, and smart differential pressure sensors.
-          </p>
-        </div>
-        <a href="instrumentation.html" class="seg-card__link">View Instrumentation Division →</a>
-      </div>
-
-      <!-- 03: Electrical and Utilities -->
-      <div class="seg-card">
-        <div>
-          <div class="seg-card__top">
-            <span class="seg-card__num">#03</span>
-            <div class="seg-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            </div>
-          </div>
-          <span class="seg-card__tag">Power &amp; Drives</span>
-          <h3 class="seg-card__heading">3. Electrical and Utilities</h3>
-          <p class="seg-card__body">
-            Variable Frequency Drives (VFDs), motor softstarters, multi-tier Motor Control Centers (MCC), power distribution switchgear, and energy monitoring.
-          </p>
-        </div>
-        <a href="electrical-utilities.html" class="seg-card__link">View Electrical Division →</a>
-      </div>
-
-      <!-- 04: Utility System -->
-      <div class="seg-card">
-        <div>
-          <div class="seg-card__top">
-            <span class="seg-card__num">#04</span>
-            <div class="seg-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            </div>
-          </div>
-          <span class="seg-card__tag">Mechanical Utilities</span>
-          <h3 class="seg-card__heading">4. Utility System</h3>
-          <p class="seg-card__body">
-            Industrial pumping assemblies, heavy centrifugal and positive displacement skids, compressor control systems, and cooling fluid loops.
-          </p>
-        </div>
-        <a href="utility-systems.html" class="seg-card__link">View Utility Systems →</a>
-      </div>
-
-      <!-- 05: Environmental Solution -->
-      <div class="seg-card">
-        <div>
-          <div class="seg-card__top">
-            <span class="seg-card__num">#05</span>
-            <div class="seg-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-            </div>
-          </div>
-          <span class="seg-card__tag">Water &amp; Ecological</span>
-          <h3 class="seg-card__heading">5. Environmental Solution</h3>
-          <p class="seg-card__body">
-            Turnkey Industrial RO, DM, Softener Plants, Effluent Treatment Plants (ETP), Sewage Treatment Plants (STP), and Zero Liquid Discharge (ZLD).
-          </p>
-        </div>
-        <a href="environmental-solutions.html" class="seg-card__link">View Environmental Tech →</a>
-      </div>
-    </div>
-
-    <!-- ═══ WHAT WE DO • PART 02: CONSULTATION, AUDITS & AMC ═══ -->
-    <div class="consultation-part" id="consultation-part" style="margin-top:3rem;padding-top:2.5rem;border-top:1px solid var(--hairline)">
-      <div class="section-header" style="margin-bottom:2rem">
-        <div class="section-eyebrow">What We Do • Part 02</div>
-        <h2 class="section-title">Engineering Consultation, Audits &amp; AMC</h2>
-        <p class="section-desc">
-          Direct technical partnership, on-site diagnostics, plant efficiency audits, and round-the-clock maintenance agreements managed by senior industrial engineers.
-        </p>
-      </div>
-
-      <div class="consultation-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.25rem;margin-bottom:2rem">
-        <!-- Consult Card 1 -->
-        <div class="consult-card" style="background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-card);padding:1.8rem 1.5rem;display:flex;flex-direction:column;justify-content:space-between">
-          <div>
-            <div style="font-size:1.6rem;margin-bottom:.9rem;width:3rem;height:3rem;border-radius:12px;background:rgba(118,184,42,0.14);border:1px solid rgba(118,184,42,0.28);display:flex;align-items:center;justify-content:center">⚡</div>
-            <h4 style="font-size:1.1rem;font-weight:600;color:var(--ink);margin-bottom:.5rem">Plant Energy Audits</h4>
-            <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.55;margin-bottom:1.2rem">Comprehensive power factor analysis, harmonic distortion evaluations, and VFD energy conservation ROI studies for industrial pumps and fans.</p>
-          </div>
-          <span style="align-self:flex-start;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:rgba(37,99,201,0.1);color:var(--brand);padding:.25rem .65rem;border-radius:var(--radius-pill)">Efficiency Optimization</span>
-        </div>
-
-        <!-- Consult Card 2 -->
-        <div class="consult-card" style="background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-card);padding:1.8rem 1.5rem;display:flex;flex-direction:column;justify-content:space-between">
-          <div>
-            <div style="font-size:1.6rem;margin-bottom:.9rem;width:3rem;height:3rem;border-radius:12px;background:rgba(118,184,42,0.14);border:1px solid rgba(118,184,42,0.28);display:flex;align-items:center;justify-content:center">🎯</div>
-            <h4 style="font-size:1.1rem;font-weight:600;color:var(--ink);margin-bottom:.5rem">NABL Traceable Calibration</h4>
-            <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.55;margin-bottom:1.2rem">On-site flow rig verification, electromagnetic meter profiling, precision pressure transmitter calibration, and RTD temperature loop validation.</p>
-          </div>
-          <span style="align-self:flex-start;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:rgba(37,99,201,0.1);color:var(--brand);padding:.25rem .65rem;border-radius:var(--radius-pill)">Compliance &amp; QA</span>
-        </div>
-
-        <!-- Consult Card 3 -->
-        <div class="consult-card" style="background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-card);padding:1.8rem 1.5rem;display:flex;flex-direction:column;justify-content:space-between">
-          <div>
-            <div style="font-size:1.6rem;margin-bottom:.9rem;width:3rem;height:3rem;border-radius:12px;background:rgba(118,184,42,0.14);border:1px solid rgba(118,184,42,0.28);display:flex;align-items:center;justify-content:center">🔄</div>
-            <h4 style="font-size:1.1rem;font-weight:600;color:var(--ink);margin-bottom:.5rem">VFD &amp; Panel Retrofitting</h4>
-            <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.55;margin-bottom:1.2rem">Modernization of obsolete MCC lineups, DOL to VFD drive conversions, PLC ladder logic migration, and busbar capacity expansions.</p>
-          </div>
-          <span style="align-self:flex-start;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:rgba(37,99,201,0.1);color:var(--brand);padding:.25rem .65rem;border-radius:var(--radius-pill)">System Modernization</span>
-        </div>
-
-        <!-- Consult Card 4 -->
-        <div class="consult-card" style="background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-card);padding:1.8rem 1.5rem;display:flex;flex-direction:column;justify-content:space-between">
-          <div>
-            <div style="font-size:1.6rem;margin-bottom:.9rem;width:3rem;height:3rem;border-radius:12px;background:rgba(118,184,42,0.14);border:1px solid rgba(118,184,42,0.28);display:flex;align-items:center;justify-content:center">🛠️</div>
-            <h4 style="font-size:1.1rem;font-weight:600;color:var(--ink);margin-bottom:.5rem">24/7 AMC &amp; Field Support</h4>
-            <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.55;margin-bottom:1.2rem">Annual Maintenance Contracts (AMC) with guaranteed emergency dispatch, routine preventive inspections, and remote SCADA telemetry assistance.</p>
-          </div>
-          <span style="align-self:flex-start;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:rgba(37,99,201,0.1);color:var(--brand);padding:.25rem .65rem;border-radius:var(--radius-pill)">24/7 Operations</span>
-        </div>
-      </div>
-
-      <!-- Direct Action Consultation Banner -->
-      <div style="background:linear-gradient(135deg,#092048 0%,#0f3675 100%);border-radius:var(--radius-card);padding:1.8rem 2.2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem">
-        <div>
-          <h4 style="font-size:1.15rem;font-weight:700;color:#ffffff;margin-bottom:.3rem">Need Plant Consultation or an Energy Audit?</h4>
-          <p style="font-size:.82rem;color:rgba(255,255,255,.8);max-width:32rem">Speak directly with senior application engineers in Bhubaneswar. We evaluate on-site requirements across Odisha and Eastern India.</p>
-        </div>
-        <div style="display:flex;gap:.75rem;flex-wrap:wrap">
-          <a href="tel:+916370953100" class="btn-primary" style="padding:.65rem 1.4rem;font-size:.8rem;background:var(--brand-green);border-color:var(--brand-green)">Call +91 6370953100</a>
-          <a href="contact.html" class="btn-outline" style="padding:.65rem 1.4rem;font-size:.8rem;border-color:rgba(255,255,255,.3);color:#fff">Request Engineering Consultation →</a>
-        </div>
+      <nav class="page-banner__crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>What we do</span></nav>
+      <div class="eyebrow">Six kinds of work, one team</div>
+      <h1 class="heading-2" style="margin-top:12px">What we do</h1>
+      <p>We help factories, plants, hospitals and large buildings run smoothly. We supply and install the systems that run machines, measure what flows in the pipes, power the motors and clean the water, and then we keep all of it maintained.</p>
+      <div class="page-banner__actions">
+        <a href="#divisions" class="btn btn-green">See the six areas</a>
+        <a href="contact.html#quote" class="btn btn-ghost-light">Request a quote</a>
       </div>
     </div>
   </section>
+
+  <section class="section">
+    <div class="container split reveal">
+      <div>
+        <div class="eyebrow">The short version</div>
+        <h2 class="heading-3" style="margin-top:12px">Think of us as your plant's engineering department</h2>
+        <p>Most plants deal with one vendor for panels, another for meters, another for motors and yet another for the water plant. When something fails, everyone blames someone else. We cover all of it, so one team is responsible from the first site visit to the yearly maintenance visit.</p>
+        <ul class="checklist">
+          <li>Supply only, or the complete job: design, supply, installation and testing</li>
+          <li>Equipment from brands like Mitsubishi Electric, Delta, CG and Ion Exchange</li>
+          <li>Service, spares and repairs, including equipment we did not supply</li>
+          <li>Engineers based in Bhubaneswar, serving Odisha, Jharkhand and Chhattisgarh</li>
+        </ul>
+      </div>
+      <div class="split__media"><img src="assets/photos/drive-repair-sm.jpg" loading="lazy" decoding="async" alt="Engineer repairing the circuit board of an industrial drive"/></div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="divisions">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Our six areas</div>
+        <h2 class="heading-3" style="margin-top:12px">Pick the one closest to your problem</h2>
+      </div>
+      <div class="grid grid-3">
+        <a href="automation.html" class="card reveal">
+          <div class="card__media"><img src="assets/photos/io-modules-sm.jpg" loading="lazy" decoding="async" alt="PLC input and output modules with status lights"/></div>
+          <span class="tag">Automation</span>
+          <h3>Machines that run themselves</h3>
+          <p>Control panels with a small industrial computer inside (PLC), touch screens for operators (HMI) and a central screen for the whole plant (SCADA).</p>
+          <span class="link-arrow">Explore automation →</span>
+        </a>
+        <a href="instrumentation.html" class="card reveal">
+          <div class="card__media"><img src="assets/photos/process-structure-sm.jpg" loading="lazy" decoding="async" alt="Process pipework fitted with instruments"/></div>
+          <span class="tag">Instrumentation</span>
+          <h3>Know exactly what is flowing</h3>
+          <p>Flow meters, level sensors, pressure and temperature instruments that show how much is moving through every pipe and how full every tank is.</p>
+          <span class="link-arrow">Explore instruments →</span>
+        </a>
+        <a href="electrical-utilities.html" class="card reveal">
+          <div class="card__media"><img src="assets/photos/mcc-lineup-sm.jpg" loading="lazy" decoding="async" alt="Row of blue motor control panels"/></div>
+          <span class="tag">Electrical</span>
+          <h3>Motors, drives and clean power</h3>
+          <p>Motors, speed controllers (VFD) that cut power bills, starter and distribution panels, UPS and harmonic filters for steady, clean power.</p>
+          <span class="link-arrow">Explore electrical →</span>
+        </a>
+        <a href="utility-systems.html" class="card reveal">
+          <div class="card__media"><img src="assets/photos/pump-motor-sm.jpg" loading="lazy" decoding="async" alt="Industrial pump coupled to a motor"/></div>
+          <span class="tag">Utilities</span>
+          <h3>Pumps, fans, air and valves</h3>
+          <p>The equipment working in the background of every plant, set up to run reliably and use less energy.</p>
+          <span class="link-arrow">Explore utilities →</span>
+        </a>
+        <a href="environmental-solutions.html" class="card reveal">
+          <div class="card__media"><img src="assets/photos/stp-green-aerial-sm.jpg" loading="lazy" decoding="async" alt="Aerial view of a sewage treatment plant"/></div>
+          <span class="tag">Water and environment</span>
+          <h3>Clean water in, safe water out</h3>
+          <p>Plants that purify water before you use it (RO, DM, softener) and plants that clean used water before it leaves your site (ETP, STP).</p>
+          <span class="link-arrow">Explore water treatment →</span>
+        </a>
+        <a href="consultation.html" class="card reveal">
+          <div class="card__media"><img src="assets/photos/water-testing-sm.jpg" loading="lazy" decoding="async" alt="Engineer testing water samples"/></div>
+          <span class="tag">Audits and AMC</span>
+          <h3>Checkups and yearly care</h3>
+          <p>Energy audits, calibration, testing new installations and annual maintenance contracts so breakdowns are fixed fast.</p>
+          <span class="link-arrow">Explore services →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Our work in pictures">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">The kind of sites we work on</div>
+        <h2 class="heading-3" style="margin-top:12px">From panel rooms to treatment plants</h2>
+      </div>
+    </div>
+    <div class="photo-strip">
+      <div class="photo-strip__track">
+        <figure><img src="assets/photos/mcc-lineup-sm.jpg" loading="lazy" alt="Motor control panels"/><figcaption>Motor control panels</figcaption></figure>
+        <figure><img src="assets/photos/clarifier-closeup-sm.jpg" loading="lazy" alt="Clarifier in a treatment plant"/><figcaption>Wastewater treatment</figcaption></figure>
+        <figure><img src="assets/photos/io-modules-sm.jpg" loading="lazy" alt="PLC modules"/><figcaption>PLC automation</figcaption></figure>
+        <figure><img src="assets/photos/evaporator-plant-sm.jpg" loading="lazy" alt="Evaporator plant"/><figcaption>Process plants</figcaption></figure>
+        <figure><img src="assets/photos/pump-hose-sm.jpg" loading="lazy" alt="Pump set"/><figcaption>Pumps and utilities</figcaption></figure>
+        <figure><img src="assets/photos/chemical-barrels-sm.jpg" loading="lazy" alt="Treatment chemical drums"/><figcaption>Treatment chemicals</figcaption></figure>
+        <figure><img src="assets/photos/process-plant-sm.jpg" loading="lazy" alt="Industrial process plant"/><figcaption>Steel and process industry</figcaption></figure>
+        <figure><img src="assets/photos/drive-repair-sm.jpg" loading="lazy" alt="Drive repair"/><figcaption>Repairs and service</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--navy">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">How we work</div>
+        <h2 class="heading-3" style="margin-top:12px">Same simple process for every job</h2>
+      </div>
+      <div class="steps"><div class="steps__line" aria-hidden="true"></div>
+        <div class="step reveal"><span class="step__num">1</span><h3>Visit</h3><p>An engineer comes to your site, sees the problem and takes the measurements needed.</p></div>
+        <div class="step reveal"><span class="step__num">2</span><h3>Propose and build</h3><p>You get a clear proposal. Once approved, we supply, install, wire and test.</p></div>
+        <div class="step reveal"><span class="step__num">3</span><h3>Look after it</h3><p>We train your team, then support you with spares, service visits and AMC.</p></div>
+      </div>
+    </div>
+  </section>
+
+  {{cta_band}}

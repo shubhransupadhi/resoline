@@ -55,7 +55,7 @@
   }
 
   // Client strip: duplicate the list so the marquee loops without a gap.
-  document.querySelectorAll('.marquee__track').forEach(function (track) {
+  document.querySelectorAll('.marquee__track, .photo-strip__track').forEach(function (track) {
     Array.prototype.slice.call(track.children).forEach(function (el) {
       var c = el.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c);
     });
