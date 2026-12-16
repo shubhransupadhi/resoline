@@ -1,6 +1,6 @@
-/* Resoline Techbis: motion components adapted from 21st.dev patterns into plain CSS.
-   Blur Text (headline), Glowing Effect (cards), Shine Button, Animated Grid Pattern
-   (dark banners) and Animated Beam (the "one team" hub). All turn off with reduced motion. */
+/* Resoline Techbis: a small set of motion touches based on 21st.dev patterns, in plain CSS.
+   Blur Text (headline), Glowing Effect (cards), Animated Beam (the "one team" hub),
+   smooth questions and page fades. All turn off with reduced motion. */
 
 /* ---------- Blur Text: headline words sharpen in one after another ---------- */
 .blur-in { animation: none !important; }
@@ -23,26 +23,6 @@
   .glow:hover::after { opacity: 1; }
 }
 
-/* ---------- Shine Button: a light sweep crosses the main call to action every few seconds ---------- */
-.btn-primary, .btn-green { position: relative; overflow: hidden; isolation: isolate; }
-.btn-primary::after, .btn-green::after {
-  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; z-index: -1; pointer-events: none;
-  background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent);
-  transform: skewX(-20deg); animation: mo-shine 4.5s cubic-bezier(0.22,1,0.36,1) 1.6s infinite;
-}
-@keyframes mo-shine { 0% { left: -60%; } 30%, 100% { left: 130%; } }
-
-/* ---------- Animated Grid Pattern: faint grid with squares that light up on dark bands ---------- */
-.mo-grid { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
-  -webkit-mask-image: radial-gradient(70% 80% at 70% 30%, #000, transparent);
-  mask-image: radial-gradient(70% 80% at 70% 30%, #000, transparent); }
-.mo-grid path { fill: none; stroke: rgba(255,255,255,.07); }
-.mo-grid .c { fill: rgba(118,184,42,.28); opacity: 0; animation: mo-cell 4s ease-in-out infinite; }
-.mo-grid .c:nth-of-type(3n) { fill: rgba(37,99,201,.45); }
-@keyframes mo-cell { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
-.has-grid { position: relative; overflow: hidden; }
-.has-grid > .container { position: relative; z-index: 1; }
-
 /* ---------- Animated Beam: one Resoline hub wired to every kind of work ---------- */
 .beam { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s-300) var(--s-400);
   padding: var(--s-400) var(--s-300); border-radius: var(--r-3xl); background: var(--navy); overflow: hidden; }
@@ -59,9 +39,8 @@
   background: #fff; color: var(--navy); box-shadow: 0 0 0 4px rgba(255,255,255,.08); }
 .beam__icon svg { width: 22px; height: 22px; }
 .beam__hub { position: relative; z-index: 1; width: 104px; height: 104px; border-radius: var(--r-full); background: #fff; display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 0 0 8px rgba(118,184,42,.18), 0 0 0 16px rgba(118,184,42,.08); animation: mo-hub 3s ease-in-out infinite; }
+  box-shadow: 0 0 0 8px rgba(118,184,42,.18), 0 0 0 16px rgba(118,184,42,.08); }
 .beam__hub img { width: 72px; height: auto; }
-@keyframes mo-hub { 50% { box-shadow: 0 0 0 10px rgba(118,184,42,.26), 0 0 0 22px rgba(118,184,42,.06); } }
 .beam .beam__note { margin: 0; font-weight: 600; grid-column: 1 / -1; position: relative; z-index: 1; text-align: center; font-size: 14px; line-height: 20px; color: rgba(255,255,255,.85); }
 @media (max-width: 560px) {
   .beam { gap: var(--s-200) var(--s-100); padding: var(--s-300) var(--s-150, 12px); }
@@ -73,63 +52,21 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .blur-in .bw, .btn-primary::after, .btn-green::after, .mo-grid .c, .beam__svg .pulse, .beam__hub { animation: none !important; }
-  .btn-primary::after, .btn-green::after, .beam__svg .pulse { display: none; }
+  .blur-in .bw, .beam__svg .pulse { animation: none !important; }
+  .beam__svg .pulse { display: none; }
 }
 
-/* =====================================================================
-   Second set, modelled on 21st.dev pieces: Scroll Progress, Scroll Reveal text,
-   Text Decoder labels, Floating Paths, Border Beam, 3D Tilt, Spotlight, Magnetic
-   Button, Process Stepper, Scroll Zoom, Accordion and page transitions.
-   ===================================================================== */
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
 
-.mo-progress { position: fixed; left: 0; top: 0; width: 100%; height: 3px; z-index: 1200; background: var(--green); transform: scaleX(0); transform-origin: left; pointer-events: none; }
-
-/* Scroll Reveal: section headings rise word by word */
-.mo-words .mw { display: inline-block; opacity: .15; translate: 0 .45em; transition: opacity .6s cubic-bezier(0.22,1,0.36,1), translate .6s cubic-bezier(0.22,1,0.36,1); transition-delay: calc(var(--i) * 45ms); }
-.mo-words.go .mw { opacity: 1; translate: none; }
-
-/* Floating Paths: lines that run like water through pipes */
-.mo-paths { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-.mo-paths path { fill: none; stroke-width: 1.5; stroke-linecap: round; }
-.mo-paths .p0 { stroke: rgba(255,255,255,.07); }
-.mo-paths .p1 { stroke-dasharray: 12 88; animation: mo-path 9s linear infinite; }
-@keyframes mo-path { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-.cta-band > * { position: relative; z-index: 1; }
-.cta-band > .mo-paths { position: absolute; z-index: 0; }
-
-/* Border Beam: a light that travels round the edge */
-@property --mo-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.has-border-beam { position: relative; }
-.mo-border { position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none; z-index: 2;
-  background: conic-gradient(from var(--mo-a), transparent 0 70%, var(--blue) 82%, var(--green) 94%, transparent 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
-  animation: mo-angle 6s linear infinite; }
-@keyframes mo-angle { to { --mo-a: 360deg; } }
-
-/* 3D Tilt, Spotlight and Magnetic Button: mouse only */
+/* Small hover touches: arrows slide, product photos zoom a little */
 @media (hover: hover) and (pointer: fine) {
-  .mo-tilt-wrap { perspective: 1100px; }
-  .mo-tilt { rotate: var(--rx, 0) var(--ry, 0) 0 var(--ra, 0deg); transition: rotate .25s ease-out, transform .5s var(--ease), opacity .7s var(--ease), box-shadow .5s var(--ease), border-color .3s var(--ease); }
-  .mo-spot { position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: 0; transition: opacity .4s; background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 50%), rgba(87,144,230,.22), transparent 70%); }
-  :hover > .mo-spot { opacity: 1; }
-  .mo-magnet { translate: var(--tx, 0) var(--ty, 0); }
   .link-arrow svg { transition: translate .3s var(--ease); }
   a:hover > .link-arrow svg, .link-arrow:hover svg { translate: 5px 0; }
   .product-tile { overflow: hidden; }
   .product-tile img { transition: scale .6s var(--ease); }
   .product-tile:hover img { scale: 1.06; }
 }
-
-/* Process Stepper: the steps light up in turn */
-.steps.is-in .step__num { animation: mo-step 6s ease-in-out infinite; animation-delay: calc(var(--n, 0) * 2s); }
-@keyframes mo-step { 0%, 34%, 100% { background: var(--blue); box-shadow: none; } 8%, 24% { background: #4B7A14; box-shadow: 0 0 0 6px rgba(118,184,42,.25); } }
-
-/* Pills pop in one by one */
-.mo-pills:not(.go) > span { opacity: .15; scale: .92; }
-.mo-pills > span { transition: opacity .4s, scale .4s var(--ease); transition-delay: calc(var(--i) * 35ms); }
 
 /* Accordion: questions open smoothly */
 @supports (interpolate-size: allow-keywords) {
@@ -138,23 +75,8 @@
   .faq details[open]::details-content { height: auto; }
 }
 
-/* Scroll Zoom: photos settle into place as they cross the screen */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .split__media img, .industry img { animation: mo-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
-    .page-banner__img { animation: mo-drift linear both; animation-timeline: scroll(); animation-range: 0 600px; }
-  }
-}
-@keyframes mo-zoom { from { scale: 1.18; } to { scale: 1; } }
-@keyframes mo-drift { from { translate: 0 0; scale: 1.02; } to { translate: 0 60px; scale: 1.12; } }
-
-/* Sections that are off screen do not animate, which saves battery. */
-.mo-off, .mo-off *, .mo-off *::before, .mo-off *::after { animation-play-state: paused !important; }
-
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
-  .mo-border, .mo-paths .p1, .mo-spot { display: none; }
-  .step__num { animation: none !important; }
   .faq details::details-content { transition: none; }
   .product-tile img, .link-arrow svg { transition: none !important; }
 }

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Resoline Techbis - Instrumentation Division Showcase Pop-up & Tab Logic
  * Provides interactive modal showcasing Coriolis, Electromagnetic, Ultrasonic Flow,
  * Vortex Flow, and Ultrasonic Level instruments with high-resolution image views,
@@ -11,8 +11,7 @@ const instrumentationDevices = {
     name: "Coriolis Mass Flow Meter",
     shortName: "CORIOLIS",
     tag: "Division 02 • Custody Transfer",
-    badge: "Direct Mass Flow Measurement",
-    desc: "High-precision twin-tube Coriolis meters providing simultaneous mass flow rate, density, temperature, and viscosity measurement for custody transfer, chemical dosing, and fuel oil metering — completely independent of flow profile, pressure, or viscosity changes.",
+    desc: "Liquid flows through vibrating tubes, which twist more as more mass passes. Very accurate, so it suits costly liquids, fuel oil and dosing.",
     images: [
       { src: "coriolis mass flow meter.jpg?v=2", label: "Coriolis Mass Flow Meter Assembly" }
     ],
@@ -24,12 +23,6 @@ const instrumentationDevices = {
       { k: "Output Protocol", v: "HART 7, Modbus RS485, 4-20mA" },
       { k: "Process Connection", v: "DN15 to DN300 Flanged / Tri-Clamp" }
     ],
-    features: [
-      "Direct mass measurement independent of flow profile, viscosity, or pressure changes",
-      "Simultaneous real-time readout of mass flow, density, temperature, and derived viscosity",
-      "Custody transfer grade accuracy certified to OIML R117 and API MPMS standards",
-      "Zero moving parts with self-draining tube geometry for hygienic CIP/SIP applications"
-    ],
     apps: "Petroleum custody transfer, chemical dosing & batching, fuel oil bunkering, pharmaceutical production, food-grade hygienic metering, and LPG/LNG loading.",
     quoteKey: "Coriolis Mass Flow Meter"
   },
@@ -38,8 +31,7 @@ const instrumentationDevices = {
     name: "Electromagnetic Flow Meter (Magmeter)",
     shortName: "MAGMETER",
     tag: "Division 02 • Conductive Liquids",
-    badge: "Volumetric Flow Measurement",
-    desc: "Full-bore obstructionless electromagnetic flow meters using Faraday's law of induction for accurate volumetric measurement of conductive liquids, slurries, effluent, and corrosive acids — with zero pressure drop across the pipe.",
+    desc: "Water moving through a magnetic field makes a tiny voltage that shows its speed. Nothing blocks the pipe. Good for dirty water, not for oil or gas.",
     images: [
       { src: "e.m flow meter.jpg?v=2", label: "Electromagnetic Flow Meter (Magmeter)" }
     ],
@@ -51,12 +43,6 @@ const instrumentationDevices = {
       { k: "Protection", v: "IP68 Submersible Rated Sensor" },
       { k: "Output", v: "4-20mA, HART, Modbus RTU, Pulse" }
     ],
-    features: [
-      "Zero pressure drop with fully obstructionless bore — no turbine or orifice element",
-      "Bidirectional measurement with intelligent empty pipe detection and alarm output",
-      "Advanced pulsed DC field excitation eliminating electrode fouling and zero drift",
-      "IP68 rated for fully submersible, buried, and flooded pit installations"
-    ],
     apps: "Raw water intake headers, wastewater effluent, acid & alkali chemical dosing, mining slurry pipelines, municipal water distribution, and sugar mill juice lines.",
     quoteKey: "Electromagnetic Flow Meter"
   },
@@ -65,8 +51,7 @@ const instrumentationDevices = {
     name: "Non-Invasive Ultrasonic Flow Meter",
     shortName: "ULTRASONIC",
     tag: "Division 02 • Non-Invasive",
-    badge: "Transit-Time Acoustic Flow",
-    desc: "Clamp-on and insertion transit-time ultrasonic flow meters enabling non-invasive volumetric and energy measurement on existing pipelines — without process shutdown, pipe cutting, or production interruption.",
+    desc: "Clamps onto the outside of a pipe and times sound pulses sent through the liquid to find the flow. No need to cut the pipe or stop the line.",
     images: [
       { src: "ultra sonic flow meter.jpg?v=2", label: "Clamp-On Ultrasonic Flow Meter" }
     ],
@@ -78,12 +63,6 @@ const instrumentationDevices = {
       { k: "Media", v: "Clean Liquids, Gases, Condensate" },
       { k: "Output", v: "4-20mA, Modbus, HART, Pulse, BTU" }
     ],
-    features: [
-      "Zero pipe shutdown — clamp-on transducer installation in minutes on live lines",
-      "Integrated BTU and energy metering for HVAC chilled water and district heating",
-      "Multi-path transit-time compensation for improved accuracy in disturbed flow profiles",
-      "Portable audit and permanent fixed installation options in the same platform"
-    ],
     apps: "HVAC energy metering, cooling water circuits, chilled water systems, district heating networks, portable flow audit surveys, and condensate return measurement.",
     quoteKey: "Ultrasonic Flow Meter"
   },
@@ -92,8 +71,7 @@ const instrumentationDevices = {
     name: "Vortex Shedding Flow Meter",
     shortName: "VORTEX",
     tag: "Division 02 • Steam & Gas",
-    badge: "Multivariable Vortex Measurement",
-    desc: "Inline vortex shedding flow meters with integrated temperature and pressure sensors providing direct mass flow computation for saturated steam, superheated steam, compressed gases, and clean process fluids.",
+    desc: "A small bar inside makes the flow swirl, and the meter counts the swirls. It has no moving parts and works well on steam, air and gas.",
     images: [
       { src: "vertex flow meter.jpg?v=2", label: "Vortex Shedding Flow Meter" }
     ],
@@ -105,12 +83,6 @@ const instrumentationDevices = {
       { k: "Body Material", v: "SS304 / SS316 Forged Body" },
       { k: "Size Range", v: "DN15 to DN300 Flanged (ANSI/JIS)" }
     ],
-    features: [
-      "Integrated mass steam flow computation without external flow computers or calculators",
-      "No moving parts — zero mechanical wear even in high-vibration steam headers",
-      "Built-in Pt1000 RTD and pressure sensor for real-time density compensation",
-      "Wide rangeability up to 30:1 turndown for variable boiler load conditions"
-    ],
     apps: "Saturated and superheated steam metering, compressed air consumption auditing, natural gas distribution, nitrogen purge lines, and boiler efficiency monitoring.",
     quoteKey: "Vortex Flow Meter"
   },
@@ -119,8 +91,7 @@ const instrumentationDevices = {
     name: "Non-Contact Ultrasonic Level Transmitter",
     shortName: "LEVEL TX",
     tag: "Division 02 • Level Sensing",
-    badge: "Non-Contact Acoustic Level",
-    desc: "Non-contact acoustic echo-ranging level transmitters providing continuous liquid and solid level measurement for storage tanks, sump wells, open channels, and chemical reservoirs — with corrosion-proof PVDF sensor construction.",
+    desc: "Sits above the tank, sends sound pulses down and times the echo to find the level. It never touches the liquid. Heavy foam can weaken the echo.",
     images: [
       { src: "ultrasonic level transmitter.jpg?v=2", label: "Ultrasonic Level Transmitter Probe" }
     ],
@@ -131,12 +102,6 @@ const instrumentationDevices = {
       { k: "Output", v: "4-20mA 2-Wire / RS485 / Relay" },
       { k: "Display", v: "Backlit LCD with Echo Curve" },
       { k: "Protection", v: "IP67 / IP68 Harsh Environment" }
-    ],
-    features: [
-      "Smart false-echo learning algorithm for reliable measurement with internal obstructions",
-      "Open channel flow calculation with Parshall flume and V-notch weir metering built-in",
-      "Automatic temperature compensation for accurate echo-ranging in outdoor installations",
-      "ATEX / IECEx intrinsically safe versions available for hazardous classified areas"
     ],
     apps: "Water treatment clarifiers, chemical storage reservoirs, sump and lift station wells, open channels with Parshall flumes, grain silos, and effluent equalization tanks.",
     quoteKey: "Ultrasonic Level Transmitter"
@@ -166,11 +131,11 @@ function ensureInstModalInDOM() {
         <div class="auto-modal__nav-bar">
           <span class="auto-nav-label">Select Instrument:</span>
           <div class="auto-modal__tabs" id="instModalTabs" role="tablist">
-            <button type="button" class="inst-tab-btn active" data-inst-machine="coriolis" role="tab" aria-selected="true"><span class="tab-icon">🌊</span><span class="tab-name">CORIOLIS</span></button>
-            <button type="button" class="inst-tab-btn" data-inst-machine="emflow" role="tab" aria-selected="false"><span class="tab-icon">⚡</span><span class="tab-name">MAGMETER</span></button>
-            <button type="button" class="inst-tab-btn" data-inst-machine="ultraflow" role="tab" aria-selected="false"><span class="tab-icon">📡</span><span class="tab-name">ULTRASONIC</span></button>
-            <button type="button" class="inst-tab-btn" data-inst-machine="vortex" role="tab" aria-selected="false"><span class="tab-icon">🌀</span><span class="tab-name">VORTEX</span></button>
-            <button type="button" class="inst-tab-btn" data-inst-machine="ultralevel" role="tab" aria-selected="false"><span class="tab-icon">📏</span><span class="tab-name">LEVEL TX</span></button>
+            <button type="button" class="inst-tab-btn active" data-inst-machine="coriolis" role="tab" aria-selected="true"><span class="tab-name">CORIOLIS</span></button>
+            <button type="button" class="inst-tab-btn" data-inst-machine="emflow" role="tab" aria-selected="false"><span class="tab-name">MAGMETER</span></button>
+            <button type="button" class="inst-tab-btn" data-inst-machine="ultraflow" role="tab" aria-selected="false"><span class="tab-name">ULTRASONIC</span></button>
+            <button type="button" class="inst-tab-btn" data-inst-machine="vortex" role="tab" aria-selected="false"><span class="tab-name">VORTEX</span></button>
+            <button type="button" class="inst-tab-btn" data-inst-machine="ultralevel" role="tab" aria-selected="false"><span class="tab-name">LEVEL TX</span></button>
           </div>
         </div>
 
@@ -184,18 +149,13 @@ function ensureInstModalInDOM() {
           </div>
 
           <div class="auto-modal__details">
-            <div class="auto-badge-pill" id="instModalBadge">Direct Mass Flow Measurement</div>
             <p class="auto-desc" id="instModalDesc"></p>
             <div class="auto-specs-box">
-              <h4 class="auto-box-heading">Technical Specifications</h4>
+              <h4 class="auto-box-heading">Typical specifications</h4>
               <div class="auto-specs-grid" id="instModalSpecs"></div>
             </div>
-            <div class="auto-features-box">
-              <h4 class="auto-box-heading">Engineering Highlights</h4>
-              <ul class="auto-features-list" id="instModalFeatures"></ul>
-            </div>
             <div class="auto-app-box">
-              <span class="app-label">Typical Industrial Applications:</span>
+              <span class="app-label">Where it is used:</span>
               <span class="app-text" id="instModalApps"></span>
             </div>
           </div>
@@ -203,8 +163,7 @@ function ensureInstModalInDOM() {
 
         <div class="auto-modal__footer">
           <div class="auto-footer__left">
-            <span class="auto-footer__status">● Certified Instrumentation Facility — Bhubaneswar, Odisha</span>
-            <span class="auto-footer__sub">Turnkey Sizing, Calibration, Installation & NABL-Traceable Commissioning</span>
+            <span class="auto-footer__sub">Not sure which model fits? Send us the details and an engineer will help.</span>
           </div>
           <div class="auto-footer__actions">
             <a href="RESOLINE CATALOGUE.pdf" download class="btn-auto-cat" title="Download Product Catalogue">
@@ -234,20 +193,17 @@ function renderInstShowcase(key) {
 
   const instModalTag = document.getElementById('instModalTag');
   const instModalTitle = document.getElementById('instModalTitle');
-  const instModalBadge = document.getElementById('instModalBadge');
   const instModalDesc = document.getElementById('instModalDesc');
   const instModalApps = document.getElementById('instModalApps');
   const instModalImg = document.getElementById('instModalImg');
   const instModalImgBadge = document.getElementById('instModalImgBadge');
   const instModalThumbs = document.getElementById('instModalThumbs');
   const instModalSpecs = document.getElementById('instModalSpecs');
-  const instModalFeatures = document.getElementById('instModalFeatures');
   const instModalWaBtn = document.getElementById('instModalWaBtn');
   const instTabBtns = document.querySelectorAll('.inst-tab-btn');
 
   if (instModalTag) instModalTag.textContent = m.tag;
   if (instModalTitle) instModalTitle.textContent = m.name;
-  if (instModalBadge) instModalBadge.textContent = m.badge;
   if (instModalDesc) instModalDesc.textContent = m.desc;
   if (instModalApps) instModalApps.textContent = m.apps;
 
@@ -288,15 +244,6 @@ function renderInstShowcase(key) {
     });
   }
 
-  if (instModalFeatures) {
-    instModalFeatures.innerHTML = '';
-    m.features.forEach(f => {
-      const li = document.createElement('li');
-      li.className = 'auto-feature-li';
-      li.textContent = f;
-      instModalFeatures.appendChild(li);
-    });
-  }
 
   if (instModalWaBtn) {
     const waText = encodeURIComponent(`Hello Resoline Techbis team, I would like to inquire about ${m.name}. Please share technical specifications, sizing consultation, availability, and quotation.`);
