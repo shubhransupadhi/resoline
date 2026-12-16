@@ -1,0 +1,64 @@
+<div class="form-card" id="quote">
+        <h3 class="heading-5" style="margin-bottom:8px">Request a quote</h3>
+        <p class="body-6 muted" style="margin-bottom:24px">Tell us what you need. An application engineer replies with a quote or a few questions.</p>
+        <form class="form" id="contactForm" novalidate>
+          <div id="contactError" class="form-error" role="alert" style="display:none"></div>
+          <input type="text" name="website" id="contactHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+          <div class="form__row">
+            <div class="field"><label for="contactName">Full name</label><input type="text" id="contactName" required minlength="2" maxlength="80" autocomplete="name" placeholder="Arun Mishra"/></div>
+            <div class="field"><label for="contactCompany">Company</label><input type="text" id="contactCompany" maxlength="120" autocomplete="organization" placeholder="Plant or company name"/></div>
+          </div>
+          <div class="form__row">
+            <div class="field"><label for="contactEmail">Work email</label><input type="email" id="contactEmail" required maxlength="120" autocomplete="email" placeholder="you@company.com"/></div>
+            <div class="field"><label for="contactPhone">Phone</label><input type="tel" id="contactPhone" required maxlength="20" autocomplete="tel" placeholder="+91 98765 43210"/></div>
+          </div>
+          <div class="field">
+            <label for="contactProduct">What do you need?</label>
+            <select id="contactProduct">
+              <option value="General Enquiry">General enquiry</option>
+              <optgroup label="Automation and electrical">
+                <option>PLC Automation &amp; Control Panels</option>
+                <option>HMI Touchscreen Consoles</option>
+                <option>Variable Frequency Drive (VFD)</option>
+                <option>SCADA Telemetry System</option>
+                <option>Servo Motors &amp; Motion Control</option>
+                <option>Industrial Electric Motor</option>
+              </optgroup>
+              <optgroup label="Instrumentation">
+                <option>Flow Meters (Coriolis / Electromagnetic / Ultrasonic / Vortex)</option>
+                <option>Level Transmitters &amp; Switches</option>
+                <option>Pressure &amp; Temperature Instruments</option>
+              </optgroup>
+              <optgroup label="Water and environment">
+                <option>RO Plant</option>
+                <option>DM Plant</option>
+                <option>Softener Plant</option>
+                <option>Effluent Treatment Plant (ETP)</option>
+                <option>Sewage Treatment Plant (STP)</option>
+                <option>Zero Liquid Discharge</option>
+                <option>Resins &amp; Treatment Chemicals</option>
+                <option>Air Pollution Monitoring</option>
+              </optgroup>
+              <optgroup label="Utilities">
+                <option>Pumps &amp; Booster Systems</option>
+                <option>Industrial Fans &amp; Blowers</option>
+                <option>Compressed Air Systems</option>
+                <option>Valves &amp; Fittings</option>
+              </optgroup>
+              <optgroup label="Services">
+                <option>Plant Energy Audit</option>
+                <option>Instrument Calibration</option>
+                <option>Testing &amp; Commissioning</option>
+                <option>Annual Maintenance Contract (AMC)</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="field"><label for="contactScope">Project details</label><textarea id="contactScope" maxlength="2000" placeholder="Flow rate, capacity, motor rating, site location, timeline"></textarea></div>
+          <button type="submit" class="btn btn-primary btn-lg" id="contactSubmit">Request a quote</button>
+          <p class="form-note">We use your details only to reply to this request. See our <a href="privacy.html">privacy policy</a>.</p>
+        </form>
+        <div id="contactSuccess" class="form-success" style="display:none" role="status">
+          <h3>Request received</h3>
+          <p>Thank you. Our engineering desk will contact you shortly.</p>
+        </div>
+      </div>

@@ -76,7 +76,7 @@ metadata:
   namespace: default
 data:
   SITE_URL: "https://resoline.in"
-  SUPPORT_PHONE: "+91637053100"
+  SUPPORT_PHONE: "+916370953100"
 ---
 apiVersion: v1
 kind: Secret

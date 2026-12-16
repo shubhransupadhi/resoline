@@ -51,7 +51,12 @@ Configure these variables in **Vercel Project Settings -> Environment Variables*
 | Variable Name | Environment | Purpose | Required |
 | :--- | :--- | :--- | :--- |
 | `NEXT_PUBLIC_SITE_URL` | Production, Preview | Canonical URL (`https://resoline.in`) | Yes |
-| `LEAD_WEBHOOK_URL` | Production | Webhook URL for forwarding RFQ inquiries | Optional |
+| `LEAD_SHEET_WEBHOOK_URL` | Production, Preview | Google Apps Script web app URL that stores leads in the Sheet and emails them (see `integrations/google-sheets/SETUP.md`) | **Required for the quote form** |
+| `LEAD_SHEET_SECRET` | Production, Preview | Shared secret, same as `LEAD_SECRET` in the Apps Script | **Required** |
+| `LEAD_WEBHOOK_URL` | Production | Future CRM webhook; receives every lead as JSON | Optional |
+| `LEAD_WEBHOOK_TOKEN` | Production | Bearer token sent to the CRM webhook | Optional |
+
+If no lead sink is set, `/api/lead` answers 503 and the form shows the WhatsApp/phone fallback (it never fakes a success). Check Vercel → Logs for `[lead]` lines when leads fail.
 | `SENTRY_DSN` | Production | Sentry Project DSN for error telemetry | Optional |
 | `VERCEL_TOKEN` | GitHub Secrets | CI/CD automatic deployment token | Yes (for GitHub Actions) |
 | `VERCEL_ORG_ID` | GitHub Secrets | Vercel Organization ID | Yes (for GitHub Actions) |

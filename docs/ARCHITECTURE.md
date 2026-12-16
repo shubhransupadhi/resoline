@@ -28,7 +28,7 @@ flowchart TD
     end
 
     subgraph ExternalServices["External Integrations"]
-        WhatsApp["WhatsApp Business API Gateway (+91 637053100)"]
+        WhatsApp["WhatsApp Business API Gateway (+91 6370953100)"]
         LeadWebhook["Enterprise Lead Webhook / Web3Forms"]
         Sentry["Sentry Error Tracking & Performance Telemetry"]
     end
@@ -112,7 +112,7 @@ interface LeadPayload {
 | **CDN / Edge Outage** | Primary edge node inaccessible | Cloudflare / Vercel automatic Anycast rerouting to nearest healthy PoP. |
 | **Lead Webhook Failure** | Lead transmission fails (5xx / Timeout) | `api-service.js` retries twice with exponential backoff; if still unreachable, alerts user with direct 1-click WhatsApp consultation pre-filled with their scope. |
 | **Slow Mobile Connection** | Asset loading delays | Preloader hard failsafe timer lifts overlay within 2.2s; images below the fold load lazily (`loading="lazy"`). |
-| **JavaScript Disabled** | Dynamic modals cannot open | Native mailto and telephone anchors (`tel:+91637053100`) remain fully functional in HTML. |
+| **JavaScript Disabled** | Dynamic modals cannot open | Native mailto and telephone anchors (`tel:+916370953100`) remain fully functional in HTML. |
 
 ---
 

@@ -76,19 +76,26 @@ Assert-Test "7. Subpages (/what-we-do, /automation, /instrumentation, /electrica
 Assert-Test "8. Canonical URL and Schema.org JSON-LD exist in HTML" {
     $res = Invoke-WebRequest -Uri "$BaseUrl/" -UseBasicParsing -MaximumRedirection 5
     $html = $res.Content
-    return ($html.Contains('<link rel="canonical" href="https://resoline.in/"/>') -and $html.Contains('"@type": "Organization"') -and $html.Contains('"@type": "LocalBusiness"'))
+    if (-not $html.Contains('<link rel="canonical" href="https://resoline.in/"/>')) { return $false }
+    foreach ($page in @("", "automation", "products", "contact")) {
+        $html = (Invoke-WebRequest -Uri "$BaseUrl/$page" -UseBasicParsing -MaximumRedirection 5).Content
+        $data = [regex]::Match($html, '(?s)<script type="application/ld\+json">(.*?)</script>').Groups[1].Value | ConvertFrom-Json
+        $types = @($data.'@graph' | ForEach-Object { $_.'@type' })
+        if ($types -notcontains 'LocalBusiness' -or $types -notcontains 'FAQPage') { return $false }
+    }
+    return $true
 }
 
 Assert-Test "9. Reviews River and Client Review Modal are present in DOM" {
     $res = Invoke-WebRequest -Uri "$BaseUrl/" -UseBasicParsing -MaximumRedirection 5
     $html = $res.Content
-    return ($html.Contains('id="reviewsRiver"') -and $html.Contains('id="clientReviewModal"') -and $html.Contains('data-review-client="tata"'))
+    return ($html.Contains('id="reviewsRiver"') -and $html.Contains('id="clientReviewModal"') -and (Invoke-WebRequest -Uri "$BaseUrl/reviews.js" -UseBasicParsing).Content.Contains('data-review-client'))
 }
 
-Assert-Test "10. Honeypot anti-spam field and sliding rate-limiter exist in RFQ form" {
+Assert-Test "10. Honeypot anti-spam field and error message exist in the quote form" {
     $res = Invoke-WebRequest -Uri "$BaseUrl/" -UseBasicParsing -MaximumRedirection 5
     $html = $res.Content
-    return ($html.Contains('id="quoteHp"') -and $html.Contains('checkQuoteRateLimit') -and $html.Contains('id="quoteError"'))
+    return ($html.Contains('id="contactHp"') -and $html.Contains('id="contactError"') -and (Invoke-WebRequest -Uri "$BaseUrl/contact-form.js" -UseBasicParsing).Content.Contains('contactHp'))
 }
 
 Assert-Test "11. Sitemap & Robots.txt are reachable" {

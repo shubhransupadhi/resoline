@@ -102,7 +102,7 @@ function calculateSizing(type, params) {
       design_mass_flow_rate: `${massFlowKgH.toFixed(1)} kg/hr`,
       recommended_sensor: `CMF-${recommendedDn.replace(/\D/g, '')}`,
       calibration_standard: "ISO 17025 / NABL Accredited",
-      escalation_note: "Contact Resoline Engineering Desk (+91 637053100) for high-viscosity sizing."
+      escalation_note: "Contact Resoline Engineering Desk (+91 6370953100) for high-viscosity sizing."
     };
   }
 

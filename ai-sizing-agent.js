@@ -150,8 +150,8 @@
         recommendation,
         auditLog,
         contactDirect: {
-          whatsapp: `https://wa.me/91637053100?text=${encodeURIComponent('Hello Resoline Techbis, I ran an AI equipment sizing calculation and would like to confirm technical feasibility.')}`,
-          phone: '+91 637053100',
+          whatsapp: `https://wa.me/916370953100?text=${encodeURIComponent('Hello Resoline Techbis, I ran an AI equipment sizing calculation and would like to confirm technical feasibility.')}`,
+          phone: '+91 6370953100',
           email: 'contact@resoline.in'
         }
       };

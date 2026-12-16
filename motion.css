@@ -1,0 +1,532 @@
+/* Resoline Techbis: a small set of motion touches based on 21st.dev patterns, in plain CSS.
+   Blur Text (headline), Glowing Effect (cards), Animated Beam (the "one team" hub),
+   smooth questions and page fades. All turn off with reduced motion. */
+
+/* ---------- Blur Text: headline words sharpen in one after another ---------- */
+.blur-in { animation: none !important; }
+.blur-in .bw { display: inline-block; animation: mo-blur .9s cubic-bezier(0.22,1,0.36,1) backwards; }
+@keyframes mo-blur { from { opacity: .35; filter: blur(6px); transform: translateY(14px); } to { opacity: 1; filter: none; transform: none; } }
+/* The headline must never be invisible: solid colour (clipped gradients vanish on animated words), and a hard stop at 1.8 s. */
+.hero h1.blur-in { background: none; color: #fff; }
+.motion-done .blur-in .bw { animation: none; }
+
+/* ---------- Glowing Effect: a brand-colour edge follows the pointer around each card ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .glow { position: relative; isolation: isolate; }
+  .glow::after {
+    content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none; z-index: 2;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--green), var(--blue) 40%, transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    opacity: 0; transition: opacity .3s cubic-bezier(0.22,1,0.36,1);
+  }
+  .glow:hover::after { opacity: 1; }
+}
+
+/* ---------- Shine Button: a light sweep crosses Contact us and the main buttons every few seconds ---------- */
+.btn-primary, .btn-green, .rh__cta { position: relative; overflow: hidden; isolation: isolate; }
+:is(.btn-primary, .btn-green, .rh__cta)::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.5), transparent);
+  transform: translateX(-160%) skewX(-20deg); animation: mo-shine 4.5s cubic-bezier(0.22,1,0.36,1) 1.6s infinite backwards;
+}
+@keyframes mo-shine { 0% { transform: translateX(-160%) skewX(-20deg); } 35%, 100% { transform: translateX(330%) skewX(-20deg); } }
+@media (prefers-reduced-motion: reduce) { :is(.btn-primary, .btn-green, .rh__cta)::after { display: none; } }
+
+/* ---------- Animated Beam: one Resoline hub wired to every kind of work ---------- */
+.beam { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s-300) var(--s-400);
+  padding: var(--s-400) var(--s-300); border-radius: var(--r-3xl); background: var(--navy); overflow: hidden; }
+.beam__col { display: flex; flex-direction: column; gap: var(--s-300); }
+.beam__col--r { align-items: flex-end; }
+.beam__svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.beam__svg .base { fill: none; stroke: rgba(255,255,255,.12); stroke-width: 2; }
+.beam__svg .pulse { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 16 84; stroke-dashoffset: 100;
+  animation: mo-beam 3s linear infinite; }
+@keyframes mo-beam { to { stroke-dashoffset: 0; } }
+.beam__node { position: relative; z-index: 1; display: flex; align-items: center; gap: var(--s-75); color: #fff; font-size: 14px; line-height: 20px; font-weight: 600; }
+.beam__col--r .beam__node { flex-direction: row-reverse; text-align: right; }
+.beam__icon { flex: none; width: 48px; height: 48px; border-radius: var(--r-full); display: flex; align-items: center; justify-content: center;
+  background: #fff; color: var(--navy); box-shadow: 0 0 0 4px rgba(255,255,255,.08); }
+.beam__icon svg { width: 22px; height: 22px; }
+.beam__hub { position: relative; z-index: 1; width: 104px; height: 104px; border-radius: var(--r-full); background: #fff; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 8px rgba(118,184,42,.18), 0 0 0 16px rgba(118,184,42,.08); }
+.beam__hub img { width: 72px; height: auto; }
+.beam .beam__note { margin: 0; font-weight: 600; grid-column: 1 / -1; position: relative; z-index: 1; text-align: center; font-size: 14px; line-height: 20px; color: rgba(255,255,255,.85); }
+@media (max-width: 560px) {
+  .beam { gap: var(--s-200) var(--s-100); padding: var(--s-300) var(--s-150, 12px); }
+  .beam__node { flex-direction: column !important; text-align: center !important; font-size: 12px; line-height: 16px; gap: var(--s-50); }
+  .beam__col, .beam__col--r { align-items: center; }
+  .beam__icon { width: 40px; height: 40px; }
+  .beam__hub { width: 76px; height: 76px; }
+  .beam__hub img { width: 54px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blur-in .bw, .beam__svg .pulse { animation: none !important; }
+  .beam__svg .pulse { display: none; }
+}
+
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+
+/* Small hover touches: arrows slide, product photos zoom a little */
+@media (hover: hover) and (pointer: fine) {
+  .link-arrow svg { transition: translate .3s var(--ease); }
+  a:hover > .link-arrow svg, .link-arrow:hover svg { translate: 5px 0; }
+  .product-tile { overflow: hidden; }
+  .product-tile img { transition: scale .6s var(--ease); }
+  .product-tile:hover img { scale: 1.06; }
+}
+
+/* Accordion: questions open smoothly */
+@supports (interpolate-size: allow-keywords) {
+  .faq { interpolate-size: allow-keywords; }
+  .faq details::details-content { height: 0; overflow: clip; transition: height .35s var(--ease), content-visibility .35s allow-discrete; }
+  .faq details[open]::details-content { height: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .faq details::details-content { transition: none; }
+  .product-tile img, .link-arrow svg { transition: none !important; }
+}
+
+/* ========== Moving machines ==========
+   Drawings live in src/partials/machines (large) and src/partials/art (small, on cards). */
+.mc { display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.mc .mc-p { fill: rgba(255,255,255,.08); }
+.mc .mc-k { fill: #12336B; }
+.mc .mc-g { stroke: #9AD54A; }
+.mc .mc-a { stroke: #F9B233; }
+.mc .mc-b { stroke: #8FBCFF; }
+.mc .mc-fg { fill: #76B82A; }
+.mc .mc-fa { fill: #E08E0B; }
+.mc .mc-fb { fill: #3F7FE0; }
+.mc .mc-mud { fill: #9A7B4F; }
+.mc .mc-lens { fill: rgba(143,188,255,.28); stroke-width: 5; }
+.mc circle.mc-fg, .mc circle.mc-fa, .mc circle.mc-fb, .mc .mc-mud, .mc path.mc-slide.mc-fb { stroke: none; }
+
+:is(.mc, .mc-art) :is(.mc-spin, .mc-flow, .mc-led, .mc-slide, .mc-box, .mc-arm1, .mc-arm2, .mc-needle, .mc-level, .mc-ping, .mc-knob, .mc-drop, .mc-vap, .mc-fan, .mc-bub, .mc-sweep, .mc-draw, .mc-bob, .mc-beat, .mc-look, .mc-scan, .mc-pop, .mc-ring, .mc-piston, .mc-wheel) { animation-play-state: paused; }
+.is-live :is(.mc-spin, .mc-flow, .mc-led, .mc-slide, .mc-box, .mc-arm1, .mc-arm2, .mc-needle, .mc-level, .mc-ping, .mc-knob, .mc-drop, .mc-vap, .mc-fan, .mc-bub, .mc-sweep, .mc-draw, .mc-bob, .mc-beat, .mc-look, .mc-scan, .mc-pop, .mc-ring, .mc-piston, .mc-wheel) { animation-play-state: running; }
+.mc-spin { animation: mc-spin var(--t, 6s) linear infinite; }
+.mc-rev { animation-direction: reverse; }
+.mc-flow { stroke-dasharray: 12 14; animation: mc-flow var(--t, 1s) linear infinite; }
+.mc-art .mc-flow { stroke-dasharray: 4 4; animation-name: mc-flow-s; }
+.mc-led { animation: mc-led 1.8s ease-in-out infinite; }
+.mc-slide { animation: mc-slide var(--t, 4s) linear infinite; }
+.mc-box { animation: mc-box var(--t, 6s) linear infinite; }
+.mc-arm1 { animation: mc-arm1 2s ease-in-out infinite; }
+.mc-arm2 { animation: mc-arm2 2s ease-in-out infinite; }
+.mc-needle { animation: mc-needle 5s cubic-bezier(.45,0,.3,1) infinite; }
+.mc-level { animation: mc-level 7s ease-in-out infinite alternate; }
+.mc-ping { animation: mc-ping 1.8s linear infinite; }
+.mc-knob { animation: mc-knob 6s ease-in-out infinite alternate; }
+.mc-drop { animation: mc-drop 1.5s linear infinite; }
+.mc-art .mc-drop { animation-name: mc-drop-s; }
+.mc-vap { animation: mc-vap 3s linear infinite; }
+.mc-fan { animation: mc-fan .7s linear infinite; }
+.mc-bub { fill: none; animation: mc-bub 2.7s linear infinite; }
+.mc-sweep { animation: mc-sweep 3s ease-in-out infinite alternate; }
+.mc-draw { stroke-dasharray: 100; animation: mc-draw var(--t, 4s) ease infinite; }
+.mc-bob { animation: mc-bob 3s ease-in-out infinite alternate; }
+.mc-beat { stroke-dasharray: 100; animation: mc-beat 3s linear infinite; }
+.mc-look { animation: mc-look 6s ease-in-out infinite; }
+.mc-art .mc-look { animation-name: mc-look-s; }
+.mc-scan { animation: mc-scan 1.5s ease-in-out infinite alternate; }
+.mc-pop { transform-box: fill-box; transform-origin: 0 100%; animation: mc-pop 5s cubic-bezier(0.22,1,0.36,1) infinite backwards; }
+.mc-ring { animation: mc-led 1.2s ease-in-out infinite; }
+.mc-piston { animation: mc-piston .8s ease-in-out infinite alternate; }
+.mc-wheel { transform-origin: 32px 16px; animation: mc-wheel 4s ease-in-out infinite alternate; }
+@keyframes mc-spin { to { transform: rotate(360deg); } }
+@keyframes mc-flow { to { stroke-dashoffset: -26; } }
+@keyframes mc-flow-s { to { stroke-dashoffset: -8; } }
+@keyframes mc-led { 50% { opacity: .2; } }
+@keyframes mc-slide { to { transform: translateX(var(--x)); } }
+@keyframes mc-box { 0% { transform: translateX(0); opacity: 0; } 6%, 94% { opacity: 1; } 100% { transform: translateX(var(--x)); opacity: 0; } }
+@keyframes mc-arm1 { 0%, 100% { transform: rotate(-4deg); } 45% { transform: rotate(7deg); } }
+@keyframes mc-arm2 { 0%, 100% { transform: rotate(-12deg); } 45% { transform: rotate(10deg); } }
+@keyframes mc-needle { 0%, 100% { transform: rotate(-70deg); } 30% { transform: rotate(30deg); } 45% { transform: rotate(18deg); } 70% { transform: rotate(72deg); } }
+@keyframes mc-level { from { transform: translateY(58px); } to { transform: translateY(-8px); } }
+@keyframes mc-ping { from { transform: translateY(0); opacity: 1; } to { transform: translateY(44px); opacity: 0; } }
+@keyframes mc-knob { from { transform: rotate(-100deg); } to { transform: rotate(80deg); } }
+@keyframes mc-drop { 0% { transform: translateY(0); opacity: 0; } 15%, 80% { opacity: 1; } 100% { transform: translateY(104px); opacity: 0; } }
+@keyframes mc-drop-s { 0% { transform: translateY(0); opacity: 0; } 20%, 70% { opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
+@keyframes mc-vap { 0% { transform: translateY(6px); opacity: 0; } 40% { opacity: .8; } 100% { transform: translateY(-8px); opacity: 0; } }
+@keyframes mc-fan { 50% { transform: scale(.15, .15); } }
+@keyframes mc-bub { 0% { transform: translateY(0); opacity: 0; } 15%, 80% { opacity: .9; } 100% { transform: translateY(-96px); opacity: 0; } }
+@keyframes mc-sweep { from { transform: scaleX(1); } to { transform: scaleX(-1); } }
+@keyframes mc-draw { 0%, 8% { stroke-dashoffset: 100; } 28%, 88% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes mc-bob { from { transform: translateY(-5px); } to { transform: translateY(7px); } }
+@keyframes mc-beat { from { stroke-dashoffset: 100; } to { stroke-dashoffset: -100; } }
+@keyframes mc-look { 0%, 100% { transform: translate(0, 0); } 35% { transform: translate(92px, 8px); } 70% { transform: translate(50px, -18px); } }
+@keyframes mc-look-s { 0%, 100% { transform: none; } 35% { transform: translate(5px, 3px); } 70% { transform: translate(-3px, 4px); } }
+@keyframes mc-scan { to { transform: translateY(76px); } }
+@keyframes mc-pop { 0% { transform: scale(0); } 12%, 90% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+@keyframes mc-piston { from { transform: translateY(-3px); } to { transform: translateY(2px); } }
+@keyframes mc-wheel { from { transform: scaleX(1); } 50% { transform: scaleX(-1); } to { transform: scaleX(1); } }
+
+/* Where they sit */
+.page-banner__machine { max-width: 420px; margin-top: var(--s-400); }
+@media (min-width: 900px) {
+  .page-banner:has(.page-banner__machine) :is(h1, p) { max-width: min(680px, 54%); }
+  .page-banner__machine { position: absolute; right: var(--s-300); bottom: 0; width: 38%; max-width: 460px; margin: 0; animation: mc-arrive 1s .35s cubic-bezier(0.22,1,0.36,1) backwards; }
+}
+@keyframes mc-arrive { from { opacity: 0; transform: translateX(48px); } }
+.motion-done .page-banner__machine { animation: none; }
+.machine-line { width: 100%; aspect-ratio: 1200 / 130; min-height: 104px; margin-top: var(--s-500); overflow: hidden; opacity: .9;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.machine-line .mc { height: 100%; min-height: inherit; }
+.card__media { position: relative; }
+.card__live { position: absolute; left: 12px; bottom: 12px; width: 64px; height: 64px; border-radius: var(--r-2xl); background: var(--navy); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px rgba(255,255,255,.9); }
+.card__live svg { width: 46px; height: 46px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.card__live .g { stroke: #9AD54A; }
+.marquee { flex-wrap: nowrap; }
+
+/* ========== Opening animation: the logo is built by a small crane, then the sheets lift away ========== */
+.intro { display: none; }
+:is(.intro-on, .intro-out) .intro { display: block; position: fixed; inset: 0; z-index: 99999; overflow: hidden; }
+.intro-on, .intro-on body { overflow: hidden; }
+.intro-on :is(.hero, .page-banner, .rh) :is(*, *::before) { animation-play-state: paused !important; }
+.intro__sheet { position: absolute; inset: 0; will-change: transform; }
+.intro__sheet--green { background: #76B82A; }
+.intro__sheet--blue { background: #2563C9; }
+.intro__sheet--main { background-color: #fff; display: grid; place-items: center;
+  background-image: linear-gradient(rgba(15,47,99,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(15,47,99,.05) 1px, transparent 1px); background-size: 40px 40px; background-position: center; }
+.intro-out .intro__sheet { animation: in-lift .8s cubic-bezier(.77,0,.175,1) forwards; }
+.intro-out .intro__sheet--blue { animation-delay: .12s; }
+.intro-out .intro__sheet--green { animation-delay: .24s; }
+.intro__gears { overflow: visible; position: absolute; left: -90px; bottom: -110px; width: min(46vw, 420px); fill: none; stroke: #0F2F63; stroke-width: 3; opacity: .14; }
+.intro__gears--b { left: auto; bottom: auto; right: -120px; top: -130px; }
+.intro__logo { --u: calc(min(600px, 84vw) / 8); position: relative; width: calc(var(--u) * 8); padding-top: calc(var(--u) * 1.15); }
+.intro__row { display: grid; grid-template-columns: repeat(8, 1fr); gap: calc(var(--u) * .14); font-size: calc(var(--u) * .62); line-height: 1; font-weight: 700; }
+.intro__row > * { display: grid; place-items: center; font-style: normal; font-weight: 700; aspect-ratio: 1; }
+.intro__tile { background: #A7A9AC; color: #fff; }
+.intro__letter { color: #29ABE2; }
+.intro__tile, .intro__letter { animation: in-drop .42s calc(.28s + var(--i) * .11s) cubic-bezier(.3,1.35,.5,1) backwards; }
+.intro__pipe { position: relative; height: 6px; margin: calc(var(--u) * .12) 0; border-radius: 6px; background: rgba(41,171,226,.18); overflow: hidden; }
+.intro__pipe span { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #29ABE2 0 26px, #7FD0F2 26px 38px); transform-origin: 0 50%; animation: in-fill 1.1s .15s cubic-bezier(.65,0,.35,1) backwards; }
+.intro__block { background: #29ABE2; animation: in-block .5s .75s cubic-bezier(.3,1.6,.5,1) backwards; }
+.intro__row .intro__bar { grid-column: 2 / 9; aspect-ratio: auto; display: grid; grid-template-columns: repeat(7, 1fr); background: #A7A9AC; color: #fff; animation: in-wipe .7s .9s cubic-bezier(.65,0,.35,1) backwards; }
+.intro__bar b { text-align: center; width: 100%; }
+/* The handwritten line is the lower part of the real logo file. */
+.intro__tag { margin-top: calc(var(--u) * .1); aspect-ratio: 650 / 82; background: url(assets/logo-resoline.png) 0 100% / 100% auto no-repeat; animation: in-wipe .7s 1.5s ease-out backwards; }
+.intro__rail { position: absolute; left: -4%; right: -4%; top: calc(var(--u) * .12); height: 4px; border-radius: 4px; background: #0F2F63; transform-origin: 0 50%; animation: in-fill .3s cubic-bezier(.22,1,.36,1) backwards; }
+.intro__crane { position: absolute; top: calc(var(--u) * .06); left: 0; width: var(--u); animation: in-crane .98s .2s linear both, in-fade .3s 1.35s forwards; }
+.intro__crane svg { display: block; width: 100%; fill: #fff; stroke: #0F2F63; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.intro__skip { position: absolute; bottom: 24px; left: 0; right: 0; text-align: center; font-size: 14px; line-height: 20px; color: #4B5565; animation: in-fade .4s .5s ease backwards reverse; }
+@keyframes in-lift { to { transform: translateY(-101%); } }
+@keyframes in-drop { from { transform: translateY(-85%); opacity: 0; } 35% { opacity: 1; } }
+@keyframes in-fill { from { transform: scaleX(0); } }
+@keyframes in-block { from { transform: scale(0) rotate(-90deg); } }
+@keyframes in-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes in-crane { from { transform: translateX(-30%); } to { transform: translateX(730%); } }
+@keyframes in-fade { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.mc, .mc-art) *, .page-banner__machine { animation: none !important; }
+  .intro { display: none !important; }
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee__track { flex-wrap: wrap; width: auto; justify-content: center; }
+  .marquee__track [aria-hidden] { display: none; }
+}
+@media print { .intro { display: none !important; } }
+
+/* ---------- From drawing to running plant ----------
+   Once, when the homepage opens, the first photo appears as a blueprint drawn from the photo itself,
+   and the real picture then wipes in behind a line of light. Wipes move two nested boxes in opposite
+   directions, so the browser only slides finished layers and never redraws the photo. */
+@keyframes bp-x-in { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes bp-x-hold { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes bp-fade { to { opacity: 0; } }
+
+/* Homepage hero */
+.stage, .hs, .hs__photo, .hs__draft, .hs__in, .hs__line, .hs__in > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage { isolation: isolate; overflow: hidden; background: #0B2550; }
+.hs { visibility: hidden; overflow: hidden; }
+.hs.is-on, .hs.is-under { visibility: visible; }
+.hs.is-on { z-index: 1; animation: hs-zoom 12s linear forwards; }
+@keyframes hs-zoom { to { transform: scale(1.04); } }
+.hs__photo, .hs__draft { overflow: hidden; }
+.hs__in > img, .hs__in > canvas { object-fit: cover; }
+.hs__line { opacity: 0; pointer-events: none; }
+.hs__line::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 140px; border-right: 2px solid #C9F08A;
+  background: linear-gradient(90deg, transparent, rgba(154,213,74,.34)); }
+.hs.is-draft .hs__photo { visibility: hidden; }
+.hs.is-on.is-melt { animation: hs-zoom 12s linear forwards, hs-melt 1.5s ease both; }
+@keyframes hs-melt { from { opacity: 0; } }
+.hs.is-build .hs__photo { animation: bp-x-in 1.9s var(--d, 0s) cubic-bezier(.65,0,.35,1) both; }
+.hs.is-build .hs__photo .hs__in { animation: bp-x-hold 1.9s var(--d, 0s) cubic-bezier(.65,0,.35,1) both; }
+.hs.is-build .hs__line { opacity: 1; animation: bp-x-in 1.9s var(--d, 0s) cubic-bezier(.65,0,.35,1) both, bp-fade .3s calc(var(--d, 0s) + 1.75s) forwards; }
+
+/* The equipment inside the photo: outlines draw themselves, then arms turn and pipes flow */
+.plant { opacity: 0; fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; transition: opacity .5s; }
+.hs.is-live .plant { opacity: 1; }
+.plant .ring { stroke: #C4F57A; stroke-width: 3.2; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .9; }
+.plant .arm path { fill: #BDE9FF; stroke: none; opacity: .11; }
+.plant .arm line { stroke: #fff; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.plant .rip { stroke: #A5E4FF; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.plant .pipe { stroke: rgba(185,236,110,.3); stroke-width: 3; }
+.plant .flow { stroke: #D3FF8F; stroke-width: 4; stroke-dasharray: 3 9; }
+.plant .band { stroke: #B9EC6E; stroke-width: 2.5; fill: rgba(185,236,110,.14); }
+.hs.is-live .ring { animation: pl-draw 1.6s var(--d, 0s) cubic-bezier(.65,0,.35,1) forwards; }
+.hs.is-live .arm { animation: pl-turn var(--t, 14s) linear infinite; }
+.hs.is-live .rip { animation: pl-rip 4.5s var(--d, 0s) ease-out infinite; }
+.hs.is-live .flow { animation: pl-flow var(--t, 1.6s) linear infinite; }
+.hs.is-live .band { animation: pl-level var(--t, 5s) var(--d, 0s) ease-in-out infinite alternate; }
+@keyframes pl-draw { to { stroke-dashoffset: 0; } }
+@keyframes pl-turn { to { transform: rotate(360deg); } }
+@keyframes pl-rip { 0% { transform: scale(.12); opacity: 0; } 20% { opacity: .75; } 100% { transform: scale(1); opacity: 0; } }
+@keyframes pl-flow { to { stroke-dashoffset: -12; } }
+@keyframes pl-level { to { transform: translateY(var(--h)); } }
+/* Phones held sideways keep the outlines, turning arms and level bands, and drop the rest to save battery. */
+@media (max-width: 800px) and (orientation: landscape) { .plant :is(.rip, .flow, .pipe) { display: none; } }
+
+/* Upright phones: the live scene sits clear at the top and melts into navy, with the text underneath.
+   The line of light falls from top to bottom, like a drawing unrolled in the hand. */
+@media (max-width: 800px) and (orientation: portrait) {
+  .hero--home { --scene: clamp(250px, 46vh, 520px); background: #0B2550; padding-top: calc(var(--scene) + 4px); }
+  .hero--home .stage, .hero--home .hero__shade { height: var(--scene); bottom: auto; }
+  .hero--home .hero__shade { background: linear-gradient(180deg, rgba(9,26,56,.62) 0, rgba(9,26,56,.12) 34%, transparent 62%, rgba(11,37,80,.75) 90%, #0B2550 100%); }
+  .hero--home .hero__sub { margin-top: 14px; font-size: 16px; line-height: 25px; }
+  .hero--home .hero__cta { margin-top: 22px; }
+  .hero--home .hero__ctl { position: absolute; top: -44px; right: 12px; margin: 0; gap: 4px; }
+  .hero--home #heroCaption { display: none; }
+  .hero--home .hero__dots button { width: 26px; }
+  .hero--home .hero__dots button::before { width: 16px; }
+  .rh:not(.is-solid) .rh__burger { background: rgba(9,26,56,.6); }
+  .plant .ring { stroke-width: 4; } .plant .flow { stroke-width: 5; } .plant .pipe { stroke-width: 4; } .plant .band { stroke-width: 3.5; } .plant .rip { stroke-width: 3; }
+  .hs.is-build .hs__photo { animation-name: bp-y-in; }
+  .hs.is-build .hs__photo .hs__in { animation-name: bp-y-hold; }
+  .hs.is-build .hs__line { animation-name: bp-y-in, bp-fade; }
+  .hs__line::after { top: auto; left: 0; width: auto; height: 90px; border-right: 0; border-bottom: 2px solid #C9F08A; background: linear-gradient(180deg, transparent, rgba(154,213,74,.4)); }
+}
+@keyframes bp-y-in { from { transform: translateY(-100%); } to { transform: none; } }
+@keyframes bp-y-hold { from { transform: translateY(100%); } to { transform: none; } }
+.stage.is-still *, .stage.is-off * { animation-play-state: paused !important; }
+
+/* ========== One motion for each kind of section ==========
+   motion.js adds .mo to the page only when motion is welcome, so nothing below can hide content without it. */
+
+/* Employee login: a colourful pass. The edge light travels round, the badge is scanned and approved. */
+.rh__login { position: relative; isolation: isolate; overflow: hidden; border-color: transparent; background: #2563C9; font-weight: 600; box-shadow: 0 4px 16px rgba(37,99,201,.45); }
+.rh__login:hover { background: #2563C9; border-color: transparent; }
+.rh__login::before { content: ""; position: absolute; z-index: -2; left: 50%; top: 50%; width: 240px; height: 240px; margin: -120px 0 0 -120px; background: conic-gradient(#76B82A, #F59E0B, #7FD0F2, #fff, #76B82A); }
+.rh__login::after { content: ""; position: absolute; z-index: -1; inset: 1.5px; border-radius: inherit; background: linear-gradient(100deg, #2563C9, #0B7A5E 35%, #2563C9 65%, #0B7A5E) 0 0 / 260% 100%; }
+.lg { position: relative; flex: none; width: 18px; height: 18px; }
+.rh__login .lg svg { position: absolute; inset: 0; width: 18px; height: 18px; }
+.lg__ok { opacity: 0; stroke: #D3FF8F; stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1; }
+.lg__scan { position: absolute; left: -2px; right: -2px; top: 0; height: 2px; border-radius: 2px; background: #FFD27A; opacity: 0; }
+.mo .rh__login::before { animation: lg-turn 5s linear infinite; }
+.mo .rh__login::after { animation: lg-tint 9s steps(72) infinite alternate; }
+.mo .lg__me { animation: lg-me 6s ease infinite; }
+.mo .lg__ok { animation: lg-ok 6s ease infinite; }
+.mo .lg__scan { animation: lg-scan 6s ease-in-out infinite; }
+@keyframes lg-turn { to { transform: rotate(360deg); } }
+@keyframes lg-tint { to { background-position: 100% 0; } }
+@keyframes lg-me { 0%, 48%, 90%, 100% { opacity: 1; } 54%, 84% { opacity: 0; } }
+@keyframes lg-ok { 0%, 50% { opacity: 0; stroke-dashoffset: 1; } 52% { opacity: 1; stroke-dashoffset: 1; } 62%, 82% { opacity: 1; stroke-dashoffset: 0; } 88%, 100% { opacity: 0; stroke-dashoffset: 0; } }
+@keyframes lg-scan { 0%, 22% { opacity: 0; transform: none; } 25% { opacity: 1; } 36% { transform: translateY(16px); } 47% { opacity: 1; transform: none; } 50%, 100% { opacity: 0; transform: none; } }
+
+/* Reading progress: a thin coloured pipe under the header fills as the page scrolls */
+.scroll-pipe { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, #2563C9, #29ABE2 35%, #76B82A 70%, #F59E0B); opacity: 0; transition: opacity .3s; }
+.is-solid .scroll-pipe { opacity: 1; }
+
+/* Text and picture come in from opposite sides; the photo opens like a window as it rises */
+.mo .split.reveal { opacity: 1; transform: none; }
+.mo .split.reveal > * { transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.mo .split.reveal:not(.is-in) > * { opacity: 0; transform: translateX(-36px); }
+.mo .split.reveal:not(.is-in) > :last-child { transform: translateX(36px); }
+.mo .split__media { clip-path: inset(calc((1 - var(--open, 1)) * 18%) calc((1 - var(--open, 1)) * 12%) round 24px); }
+
+/* Service cards tip up like a panel door; their photos settle and then drift with the scroll */
+.mo .grid > .card.reveal { transform: perspective(1000px) rotateX(-16deg) translateY(44px); transform-origin: 50% 0; }
+.mo .grid > .card.reveal.is-in { transform: none; }
+.mo .card__media > img { scale: 1.08; }
+.mo .card__media.go > img { animation: ph-settle 1.6s var(--ease); }
+@keyframes ph-settle { from { scale: 1.26; } }
+
+/* Products ride in from the right, one behind the other, like boxes on a conveyor */
+.mo .product-row.reveal { opacity: 1; transform: none; }
+.mo .product-row.reveal:not(.is-in) .product-tile { opacity: 0; }
+.mo .product-row.is-in .product-tile { animation: cv-in .8s calc(var(--i, 0) * 70ms) cubic-bezier(.2,.9,.3,1.12) backwards; }
+@keyframes cv-in { from { opacity: 0; transform: translateX(140px); } }
+
+/* Industry photos open from the middle like factory gates */
+.mo .industry > img { scale: 1.16; transition: transform .8s var(--ease), clip-path 1.2s cubic-bezier(.65,0,.2,1); clip-path: inset(0); }
+.mo .industry:not(.go) > img { clip-path: inset(0 50%); }
+.mo .industry figcaption { transition: opacity .6s .6s, transform .6s .6s var(--ease); }
+.mo .industry:not(.go) figcaption { opacity: 0; transform: translateY(24px); }
+.mo .industry:nth-child(2) > img { transition-delay: 0s, .15s; } .mo .industry:nth-child(3) > img { transition-delay: 0s, .3s; }
+
+/* Names pop up in a wave, brand logos turn over, questions unfold */
+.mo :is(.pill-cloud:not(.marquee) > span, .logo-row > img, .faq > details) { --dl: calc(var(--i, 0) * 45ms); }
+.mo .pill-cloud:not(.marquee, .go) > span, .mo .logo-row:not(.go) > img, .mo .faq:not(.go) > details { opacity: 0; }
+.mo .pill-cloud.go > span { animation: pop-in .5s var(--dl) cubic-bezier(.3,1.5,.5,1) backwards; }
+.mo .logo-row.go > img { animation: flip-in .8s calc(var(--dl) * 2) var(--ease) backwards; }
+.mo .faq.go > details { animation: fold-in .6s var(--dl) var(--ease) backwards; }
+@keyframes pop-in { from { opacity: 0; transform: scale(.6); } }
+@keyframes flip-in { from { opacity: 0; transform: perspective(600px) rotateY(80deg); } }
+@keyframes fold-in { from { opacity: 0; transform: perspective(800px) rotateX(-50deg); transform-origin: 50% 0; } }
+
+/* Figures roll like the digits of a water meter */
+.reel { display: inline-block; height: 1.15em; overflow: hidden; vertical-align: top; }
+.reel__in { display: block; transition: transform calc(1.5s + var(--k) * .25s) cubic-bezier(.3,0,.1,1); }
+.stat .reel, .stat .reel__in { font-size: inherit; line-height: inherit; color: inherit; }
+.reel b { display: block; height: 1.15em; line-height: 1.15em; font-weight: inherit; }
+.stats.go .reel__in { transform: translateY(calc(var(--n) * -1.15em)); }
+.card__live--in { position: static; margin-bottom: var(--s-100); }
+
+/* Three steps: scrolling pushes water along the pipe, and each number lights when it gets there */
+.mo .steps.is-in .steps__line, .mo .steps .steps__line { animation: none; transform: scaleX(var(--p, 0)); }
+.mo .step__num { transition: background-color .4s, box-shadow .4s, transform .5s cubic-bezier(.3,1.6,.5,1); }
+.mo .step.is-lit .step__num { background: #4C7F14; transform: scale(1.12); box-shadow: 0 0 0 6px rgba(118,184,42,.22); }
+@media (max-width: 768px) { .mo .steps__line { display: block; left: 38px; right: auto; top: 0; bottom: 0; width: 4px; height: auto; transform-origin: 50% 0; transform: scaleY(var(--p, 0)) !important; } }
+
+/* Quote section: the water level rises while you scroll, and the contact signs take turns moving */
+.has-waves { position: relative; }
+.has-waves > .container { position: relative; z-index: 1; }
+.waves { position: absolute; inset: 58% 0 0; overflow: hidden; pointer-events: none; transform: translateY(calc((1 - var(--w, 1)) * 90%)); }
+.waves svg { position: absolute; left: 0; top: 0; width: max(200%, 1800px); height: 100%; fill: #2563C9; opacity: .34; animation: wv 14s linear infinite paused; }
+.waves svg + svg { top: 26px; fill: #29ABE2; opacity: .2; animation-duration: 9s; animation-direction: reverse; }
+.section:not(.section--navy) > .waves svg { opacity: .1; }
+.waves.is-live svg { animation-play-state: running; }
+@keyframes wv { to { transform: translateX(-50%); } }
+.mo .contact-lines.is-live .contact-line svg { animation: sg-ring 7s 1s ease-in-out infinite; }
+.mo .contact-lines.is-live .contact-line:nth-child(2) svg { animation: sg-hop 7s 2.6s ease-in-out infinite; }
+.mo .contact-lines.is-live .contact-line:nth-child(3) svg { animation: sg-pin 7s 4.2s ease-in-out infinite; }
+.mo .contact-lines.is-live .contact-line:nth-child(4) svg { animation: sg-turn 7s 5.6s ease-in-out infinite; }
+@keyframes sg-ring { 0%, 16%, 100% { transform: none; } 2%, 6%, 10% { transform: rotate(-16deg); } 4%, 8%, 12% { transform: rotate(16deg); } }
+@keyframes sg-hop { 0%, 18%, 100% { transform: none; } 6% { transform: translate(6px, -5px) rotate(8deg); } 12% { transform: translate(-2px, 1px); } }
+@keyframes sg-pin { 0%, 18%, 100% { transform: none; } 6% { transform: translateY(-9px); } 11% { transform: translateY(2px) scaleY(.88); } }
+@keyframes sg-turn { 0%, 18%, 100% { transform: none; } 8% { transform: rotate(-38deg); } }
+.form-card { position: relative; }
+.form-pipe { position: absolute; left: 32px; right: 32px; top: 0; height: 6px; border-radius: 0 0 6px 6px; background: #E3E9F3; overflow: hidden; }
+.form-pipe i { position: absolute; inset: 0; transform: scaleX(var(--f, 0)); transform-origin: 0 50%; background: linear-gradient(90deg, #2563C9, #29ABE2); transition: transform .7s var(--ease), background-color .4s; }
+.form-pipe.is-full i { background: #76B82A; }
+
+/* Request a quote band: water runs through the pipework and the valve wheel turns */
+.cta-band > :not(.cta-pipes) { position: relative; z-index: 1; }
+.cta-pipes { position: absolute; right: 0; top: 0; height: 100%; width: min(100%, 640px); fill: none; stroke: rgba(255,255,255,.07); stroke-width: 16; stroke-linejoin: round; }
+.cta-pipes .w { stroke: #5FB4F5; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 3 15; opacity: .6; }
+.cta-pipes .w.g { stroke: #9AD54A; }
+.cta-pipes .v { stroke: #F59E0B; stroke-width: 4; opacity: .75; transform-box: fill-box; transform-origin: center; }
+.mo .cta-pipes.is-live .w { animation: cp-run 1.6s linear infinite; }
+.mo .cta-pipes.is-live .w.g { animation-duration: 2.4s; animation-direction: reverse; }
+.mo .cta-pipes.is-live .v { animation: cp-valve 8s ease-in-out infinite; }
+/* Phones: the pipework gets its own strip under the buttons, never behind the words */
+@media (max-width: 900px) { .cta-band { padding-bottom: 120px; } .cta-pipes { top: auto; bottom: 0; height: 104px; width: 100%; } }
+@keyframes cp-run { to { stroke-dashoffset: -36; } }
+@keyframes cp-valve { 0%, 20% { transform: none; } 45%, 70% { transform: rotate(270deg); } 95%, 100% { transform: none; } }
+
+/* End of every page: the places we look after draw themselves, then come to life */
+.footer { padding-top: var(--s-400); }
+.skyline { display: block; width: 100%; height: 150px; margin-bottom: var(--s-500); fill: none; stroke: rgba(255,255,255,.42); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.skyline .d { stroke-dasharray: 1; }
+.skyline .l { fill: #FFC65C; stroke: none; }
+.skyline .s { fill: rgba(255,255,255,.22); stroke: none; transform-box: fill-box; transform-origin: center; }
+.skyline .u { stroke: #7FD0F2; stroke-dasharray: 4 14; }
+.skyline .t { fill: #0B2550; } .skyline .t .f { fill: #76B82A; stroke: none; }
+.mo .skyline:not(.go) .d { stroke-dashoffset: 1; }
+.mo .skyline .d { transition: stroke-dashoffset 2.2s calc(var(--i, 0) * .18s) cubic-bezier(.5,0,.2,1); }
+.mo .skyline .l { animation: sk-lamp 6s var(--d, 0s) steps(6) infinite paused; }
+.mo .skyline .s { opacity: 0; animation: sk-steam 5s var(--d, 0s) ease-out infinite paused; }
+.mo .skyline .u { animation: sk-flow 1.8s steps(36) infinite paused; }
+.mo .skyline .t { animation: sk-truck 22s linear infinite paused; }
+.mo .skyline.is-live :is(.l, .s, .u, .t) { animation-play-state: running; }
+@keyframes sk-lamp { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes sk-steam { 0% { opacity: 0; transform: translateY(6px) scale(.5); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(16px, -30px) scale(1.7); } }
+@keyframes sk-flow { to { stroke-dashoffset: -36; } }
+@keyframes sk-truck { from { transform: translateX(-560px); } to { transform: translateX(960px); } }
+@media (max-width: 640px) { .skyline { height: 120px; } }
+
+@media (prefers-reduced-motion: reduce) { .hs.is-on { animation: none; } }
+@media print { .hs__draft, .plant, .waves, .scroll-pipe { display: none; } }
+
+/* ========== Questions: flip the switch, current runs along the wire, the picture lights up and moves ========== */
+.faq--live summary { justify-content: flex-start; }
+.faq--live summary::after { display: none; }
+.faq--live details { position: relative; }
+.faq--live details[open] { border-color: rgba(118, 184, 42, .6); box-shadow: 0 14px 34px rgba(15, 47, 99, .09); }
+.faq--live details { transition: border-color .4s var(--ease), box-shadow .4s var(--ease); }
+.fq { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: #E6EEFA; color: #2563C9; transition: background .35s var(--ease), color .35s var(--ease), box-shadow .35s var(--ease); }
+.fq svg { width: 26px; height: 26px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.fq svg * { transform-box: fill-box; transform-origin: center; }
+.fq .teeth { stroke-width: 3; stroke-dasharray: 5 5; stroke-linecap: butt; }
+.faq--live details[open] .fq { background: #0F2F63; color: #A9DC62; box-shadow: 0 0 0 5px rgba(118, 184, 42, .2); transition-delay: .4s; }
+.fsw { flex: none; margin-left: auto; width: 48px; height: 28px; padding: 3px; border-radius: 99px; background: #DCE5F2; transition: background .3s var(--ease); }
+.fsw i { position: relative; display: block; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(15, 47, 99, .28); transition: transform .4s cubic-bezier(.3, 1.5, .5, 1); }
+.fsw i::before, .fsw i::after { content: ""; position: absolute; left: 6px; top: 10px; width: 10px; height: 2px; border-radius: 2px; background: #0F2F63; }
+.fsw i::after { transform: rotate(90deg); transition: transform .4s var(--ease); }
+.faq--live details[open] .fsw { background: #76B82A; }
+.faq--live details[open] .fsw i { transform: translateX(20px); }
+.faq--live details[open] .fsw i::after { transform: rotate(0deg); }
+/* The wire under the question: current runs from the switch to the picture */
+.faq--live summary { position: relative; }
+.faq--live summary::before { content: ""; position: absolute; left: 22px; right: 24px; bottom: 12px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #76B82A, #F59E0B 60%, #76B82A); transform: scaleX(0); transform-origin: 100% 50%; transition: transform .45s var(--ease); }
+.faq--live details[open] summary::before { transform: none; }
+.faq--live details p { padding-left: 60px; padding-right: 60px; }
+@media (max-width: 600px) {
+  .faq--live details { padding: 0 var(--s-200); }
+  .faq--live summary { gap: 12px; font-size: 17px; line-height: 25px; }
+  .fq { width: 40px; height: 40px; }
+  .faq--live details p { padding-left: 0; padding-right: 0; }
+}
+/* The little scene above the heading */
+.ask { width: 252px; max-width: 80%; margin: 0 auto var(--s-200); }
+.ask svg { display: block; width: 100%; overflow: visible; fill: none; stroke: #0F2F63; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ask svg * { transform-box: fill-box; }
+.ask__bub { fill: #fff; } .ask__bub--a { fill: #EFF6E6; stroke: #76B82A; }
+.ask__mark { stroke: #2563C9; stroke-width: 4; } .ask__q .ask__dot { fill: #2563C9; stroke: none; } .ask__head .ask__dot { fill: #0F2F63; stroke: none; }
+.ask__wire { stroke: rgba(15, 47, 99, .28); stroke-dasharray: 1 6; } .ask__spark { stroke: #F59E0B; stroke-width: 4; stroke-dasharray: 14 200; stroke-dashoffset: 20; opacity: 0; }
+.ask__body { fill: #2563C9; } .ask__vest { stroke: #F59E0B; stroke-width: 4; } .ask__face { fill: #F3C9A0; } .ask__smile { stroke-width: 1.8; }
+.ask__hat { fill: #F59E0B; } .ask__brim { stroke-width: 3.4; }
+.ask__type { fill: #0F2F63; stroke: none; opacity: 0; } .ask__tick { stroke: #4F8A12; stroke-width: 5; stroke-dasharray: 100; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq--live details[open] p { animation: an-up .5s .18s var(--ease) backwards; }
+  .mo .faq--live.go .fq { animation: an-pop .55s calc(var(--dl, 0ms) + .3s) cubic-bezier(.3, 1.5, .5, 1) backwards; }
+  .ask.is-live .ask__q { transform-origin: 20% 100%; animation: ask-q 7s infinite; }
+  .ask.is-live .ask__spark { animation: ask-spark 7s linear infinite; }
+  .ask.is-live .ask__head { transform-origin: 50% 100%; animation: ask-nod 7s var(--ease) infinite; }
+  .ask.is-live .ask__a { transform-origin: 0 100%; animation: ask-a 7s infinite; }
+  .ask.is-live .ask__type { animation: ask-type 7s infinite; }
+  .ask.is-live .ask__type circle { animation: ask-dot .7s ease-in-out infinite alternate; }
+  .ask.is-live .ask__type circle:nth-child(2) { animation-delay: .18s; } .ask.is-live .ask__type circle:nth-child(3) { animation-delay: .36s; }
+  .ask.is-live .ask__tick { animation: ask-tick 7s var(--ease) infinite; }
+  /* Each picture has its own movement, on hover and while its answer is open */
+  :is(summary:hover, details[open] > summary) .fq--pin .b { animation: fq-hop 1.5s var(--ease) infinite; }
+  :is(summary:hover, details[open] > summary) .fq--pin .a { animation: fq-ring 1.5s ease-out infinite; }
+  :is(summary:hover, details[open] > summary) .fq--plant :is(.a, .b) { animation: fq-smoke 1.8s ease-out infinite; }
+  :is(summary:hover, details[open] > summary) .fq--plant .b { animation-delay: .6s; }
+  :is(summary:hover, details[open] > summary) :is(.fq--cal, .fq--paper, .fq--air) .a { stroke-dasharray: 26; animation: fq-write 2.6s var(--ease) infinite; }
+  :is(summary:hover, details[open] > summary) .fq .a2 { animation-delay: .25s !important; }
+  :is(summary:hover, details[open] > summary) .fq .a3 { animation-delay: .5s !important; }
+  :is(summary:hover, details[open] > summary) .fq--drop .a { animation: fq-slosh 1.5s ease-in-out infinite alternate; }
+  :is(summary:hover, details[open] > summary) .fq--gauge .a { transform-origin: 50% 100%; animation: fq-needle 2.2s var(--ease) infinite alternate; }
+  :is(summary:hover, details[open] > summary) .fq--bolt .a { animation: fq-flash 1.7s infinite; }
+  :is(summary:hover, details[open] > summary) .fq--chip .a { animation: fq-blink .8s steps(2, jump-none) infinite alternate; }
+  :is(summary:hover, details[open] > summary) .fq--wrench .a { animation: fq-crank 1.6s var(--ease) infinite; }
+  :is(summary:hover, details[open] > summary) .fq--coin .a { animation: fq-coin 2s ease-in-out infinite; }
+  :is(summary:hover, details[open] > summary) .fq--gear .a { animation: fq-turn 5s linear infinite; }
+}
+@keyframes an-up { from { opacity: 0; transform: translateY(12px); } }
+@keyframes an-pop { from { opacity: 0; transform: scale(0) rotate(-40deg); } }
+@keyframes ask-q { 0% { transform: scale(0); } 6% { transform: scale(1.08); } 9%, 93% { transform: none; opacity: 1; } 97%, 100% { transform: none; opacity: 0; } }
+@keyframes ask-spark { 0%, 13% { opacity: 0; stroke-dashoffset: 14; } 14% { opacity: 1; } 27% { opacity: 1; stroke-dashoffset: -100; } 28%, 100% { opacity: 0; stroke-dashoffset: -100; } }
+@keyframes ask-nod { 0%, 27%, 60%, 74%, 100% { transform: none; } 32%, 46% { transform: rotate(-9deg); } 63%, 69% { transform: translateY(2.5px); } 66%, 72% { transform: translateY(-1px); } }
+@keyframes ask-a { 0%, 33% { transform: scale(0); } 38% { transform: scale(1.08); } 41%, 93% { transform: none; opacity: 1; } 97%, 100% { transform: none; opacity: 0; } }
+@keyframes ask-type { 0%, 37% { opacity: 0; } 40%, 57% { opacity: 1; } 59%, 100% { opacity: 0; } }
+@keyframes ask-dot { to { transform: translateY(-5px); } }
+@keyframes ask-tick { 0%, 59% { stroke-dashoffset: 100; opacity: 0; } 60% { stroke-dashoffset: 100; opacity: 1; } 67%, 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes fq-hop { 0%, 60%, 100% { transform: none; } 25% { transform: translateY(-4px); } 45% { transform: scaleY(.92); } }
+@keyframes fq-ring { 0%, 40% { transform: scale(.4); opacity: 0; } 50% { opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes fq-smoke { 0% { transform: translateY(3px) scale(.4); opacity: 0; } 40% { opacity: 1; } 100% { transform: translate(3px, -5px) scale(1.5); opacity: 0; } }
+@keyframes fq-write { 0% { stroke-dashoffset: 26; } 40%, 100% { stroke-dashoffset: 0; } }
+@keyframes fq-slosh { from { transform: translateY(2.5px) rotate(-9deg); } to { transform: translateY(-2px) rotate(9deg); } }
+@keyframes fq-needle { from { transform: rotate(-65deg); } 60% { transform: rotate(50deg); } to { transform: rotate(38deg); } }
+@keyframes fq-flash { 0%, 100% { fill: transparent; transform: none; } 12% { fill: #F59E0B; transform: scale(1.12); } 20% { fill: transparent; } 28%, 60% { fill: #F59E0B; transform: none; } }
+@keyframes fq-blink { from { fill: transparent; } to { fill: #F59E0B; } }
+@keyframes fq-crank { 0%, 100% { transform: none; } 40%, 55% { transform: rotate(-32deg); } }
+@keyframes fq-coin { 0%, 30%, 100% { transform: none; } 65% { transform: scaleX(-1); } 80% { transform: scaleX(1); } }
+@keyframes fq-turn { to { transform: rotate(360deg); } }
+@media print { .ask, .fsw { display: none; } }
