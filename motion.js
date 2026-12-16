@@ -43,32 +43,6 @@
     machines.forEach(function (m) { mio.observe(m); });
   } else machines.forEach(function (m) { m.classList.add('is-live'); });
 
-  // Homepage film: fetched only when it is close, plays only while on screen, and can always be paused.
-  var film = document.querySelector('.film');
-  if (film && 'IntersectionObserver' in window) (function () {
-    var v = film.querySelector('video'), btn = film.querySelector('.film__btn'), li = film.querySelectorAll('.film__list li');
-    var saver = navigator.connection && navigator.connection.saveData, held = reduce || !!saver, seen = false, raf = 0;
-    var icon = function () {
-      btn.innerHTML = held ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
-      btn.setAttribute('aria-label', held ? 'Play the film' : 'Pause the film');
-    };
-    // Each part of the film is 4 seconds long; the joins sit 0.4 s before the mark.
-    var tick = function () {
-      var t = (v.currentTime + .4) % 20, now = Math.floor(t / 4);
-      li.forEach(function (x, k) { x.classList.toggle('is-now', k === now); x.style.setProperty('--t', k < now ? 1 : k === now ? ((t % 4) / 4).toFixed(3) : 0); });
-      raf = v.paused ? 0 : requestAnimationFrame(tick);
-    };
-    var go = function () {
-      if (held || !seen) { v.pause(); return; }
-      if (!v.src) v.src = window.matchMedia('(max-width: 768px) and (orientation: portrait)').matches ? v.dataset.tall : v.dataset.wide;
-      var p = v.play(); if (p) p.catch(function () { if (seen && !held && v.paused) { held = true; icon(); } });
-    };
-    v.muted = true;
-    v.addEventListener('playing', function () { film.classList.add('is-ready'); if (!raf) tick(); });
-    btn.addEventListener('click', function () { held = !held; icon(); go(); });
-    icon(); btn.hidden = false;
-    new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; go(); }, { rootMargin: '200px' }).observe(film);
-  })();
   // Glowing Effect: cards track the pointer so a coloured edge follows it.
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.querySelectorAll('.grid > .card, .prod-card, .product-tile').forEach(function (c) {
@@ -179,8 +153,6 @@
     it.el.style.setProperty('--p', p.toFixed(3));
     s.forEach(function (x, k) { x.classList.toggle('is-lit', p > (k + .25) / s.length); });
   });
-  // The film opens from a window to the full screen as it reaches the top.
-  add('.film', function (it, r, vh) { it.el.style.setProperty('--in', clamp((vh * .85 - r.top) / (vh * .85)).toFixed(3)); });
   add('.has-waves', function (it, r, vh) { it.el.style.setProperty('--w', clamp((vh - r.top) / Math.min(r.height, vh * 1.3)).toFixed(3)); });
   var paint = function () {
     queued = false;

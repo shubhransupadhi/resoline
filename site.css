@@ -686,7 +686,7 @@ html:not(.no-js):not(.motion-done) .hero__proof { animation-delay: .66s; }
 #main { background: var(--mist); --lap: 40px; }
 #main > :is(section, div.section) { overflow: hidden; }
 #main > :is(.hero, .page-banner) + * { position: relative; z-index: 1; margin-top: calc(var(--lap) * -1); border-radius: var(--lap) var(--lap) 0 0; }
-#main > :is(.section, .tagline):not(.section--alt, .section--navy, .section--leaf, .film) { background: var(--mist); }
+#main > :is(.section, .tagline):not(.section--alt, .section--navy, .section--leaf) { background: var(--mist); }
 .hero--home { min-height: calc(100vh + var(--lap)); min-height: calc(100svh + var(--lap)); }
 /* Old section heading: title on the left, explanation on the right. */
 @media (min-width: 900px) {
@@ -729,41 +729,6 @@ html:not(.no-js):not(.motion-done) .hero__proof { animation-delay: .66s; }
 #main > .section--leaf { background-image: radial-gradient(60% 520px at 100% 0, rgba(118,184,42,.16), transparent 70%), radial-gradient(45% 420px at 0 100%, rgba(37,99,201,.08), transparent 70%); }
 #main > .section--navy { background-image: radial-gradient(60% 600px at 100% 0, rgba(37,99,201,.38), transparent 70%); background-repeat: no-repeat; }
 
-/* ---------- Homepage film: opens from a window to the full screen, then the next section slides over it ---------- */
-#main > section.film { position: relative; overflow: visible; color: #fff; background: var(--sky); }
-.film__view { position: relative; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; background: var(--navy-2); }
-.film__view video, .film__view > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.film__view video { opacity: 0; transition: opacity .8s var(--ease); }
-.film.is-ready video { opacity: 1; }
-.film__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,26,56,.5), rgba(9,26,56,.1) 34%, rgba(9,26,56,.42) 56%, rgba(9,26,56,.94)), linear-gradient(90deg, rgba(9,26,56,.6), transparent 62%); }
-.film__text { position: absolute; inset: auto 0 0; padding-bottom: calc(var(--s-500) + var(--lap)); }
-.film h2 { color: #fff; max-width: 720px; }
-.film__list { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-300); margin-top: var(--s-500); }
-.film__list a { display: block; padding-top: var(--s-200); color: rgba(255,255,255,.8); text-decoration: none; font-size: 14px; line-height: 22px; position: relative; transition: color .4s var(--ease); }
-.film__list a::before, .film__list a::after { content: ''; position: absolute; left: 0; top: 0; height: 3px; width: 100%; border-radius: 3px; background: rgba(255,255,255,.28); }
-.film__list a::after { background: var(--green); transform: scaleX(var(--t, 0)); transform-origin: left; }
-.film__list strong { display: block; font-size: 16px; line-height: 24px; font-weight: 600; color: inherit; }
-.film__list a:hover, .film__list .is-now a { color: #fff; }
-.film__btn { position: absolute; right: var(--s-300); top: 96px; width: 44px; height: 44px; border-radius: var(--r-full); border: 1px solid rgba(255,255,255,.4); background: rgba(9,26,56,.55); color: #fff; display: grid; place-items: center; cursor: pointer; }
-.film__btn[hidden] { display: none; }
-.film__btn svg { width: 18px; height: 18px; fill: currentColor; }
-#main > .film + .section { position: relative; z-index: 1; margin-top: calc(var(--lap) * -1); border-radius: var(--lap) var(--lap) 0 0; }
-.mo .film { height: 165vh; }
-.mo .film__view { position: sticky; top: 0; clip-path: inset(calc((1 - var(--in, 1)) * 12%) calc((1 - var(--in, 1)) * 9%) round calc((1 - var(--in, 1)) * 32px)); }
-@media (max-width: 768px) {
-  .mo .film { height: 140vh; }
-  .film__list { position: relative; gap: var(--s-75); margin-top: var(--s-300); padding-bottom: 56px; }
-  .film__list a { position: static; height: 24px; padding: 0; }
-  .film__list li { display: grid; }
-  .film__list a::before, .film__list a::after { position: static; grid-area: 1 / 1; display: block; }
-  .film__list a { display: grid; align-content: start; }
-  .film__list strong, .film__list span { position: absolute; left: 0; right: 0; top: 16px; opacity: 0; transition: opacity .4s var(--ease); pointer-events: none; }
-  .film__list span { top: 40px; }
-  .film__list .is-now strong, .film__list .is-now span { opacity: 1; }
-  .film__btn { right: var(--s-200); }
-}
-@media (max-height: 560px) { .film__view { min-height: 0; } .film__text { padding-bottom: var(--s-300); } .film h2 { font-size: 28px; line-height: 36px; } .film__list { margin-top: var(--s-200); } .film__list span { display: none; } .film__btn { top: 80px; } }
-@media print { .film { display: none; } }
 /* Homepage industry cards open that industry's page; the whole card is the link. */
 .industry h3 a { color: inherit; text-decoration: none; }
 .industry h3 a::after { content: ''; position: absolute; inset: -420px -16px -16px; }
