@@ -506,6 +506,7 @@
   :is(summary:hover, details[open] > summary) .fq--bolt .a { animation: fq-flash 1.7s infinite; }
   :is(summary:hover, details[open] > summary) .fq--chip .a { animation: fq-blink .8s steps(2, jump-none) infinite alternate; }
   :is(summary:hover, details[open] > summary) .fq--wrench .a { animation: fq-crank 1.6s var(--ease) infinite; }
+  :is(summary:hover, details[open] > summary) .fq--coin .a { animation: fq-coin 2s ease-in-out infinite; }
   :is(summary:hover, details[open] > summary) .fq--gear .a { animation: fq-turn 5s linear infinite; }
 }
 @keyframes an-up { from { opacity: 0; transform: translateY(12px); } }
@@ -526,5 +527,6 @@
 @keyframes fq-flash { 0%, 100% { fill: transparent; transform: none; } 12% { fill: #F59E0B; transform: scale(1.12); } 20% { fill: transparent; } 28%, 60% { fill: #F59E0B; transform: none; } }
 @keyframes fq-blink { from { fill: transparent; } to { fill: #F59E0B; } }
 @keyframes fq-crank { 0%, 100% { transform: none; } 40%, 55% { transform: rotate(-32deg); } }
+@keyframes fq-coin { 0%, 30%, 100% { transform: none; } 65% { transform: scaleX(-1); } 80% { transform: scaleX(1); } }
 @keyframes fq-turn { to { transform: rotate(360deg); } }
 @media print { .ask, .fsw { display: none; } }

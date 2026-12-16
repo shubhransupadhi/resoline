@@ -41,6 +41,7 @@
     [/areas/i, 'pin', '<ellipse class="a" cx="12" cy="20" rx="6" ry="2"/><g class="b">' + P('M12 18s5.5-5 5.5-9.500a5.500 5.500 0 1 0-11 0C6.500 13 12 18 12 18z') + '<circle cx="12" cy="8.500" r="1.800"/></g>'],
     [/one line/i, 'plant', P('M3 21V11l5 3v-3l5 3V5h4v16z') + P('M7 18h2M12 18h2') + '<circle class="a" cx="15" cy="3" r="1"/><circle class="b" cx="18.500" cy="2.500" r="1.300"/>'],
     [/AMC/, 'cal', P('M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7') + P('M8.500 15l2.500 2.500 4.500-4.500', 'a')],
+    [/cost anything/i, 'coin', '<g class="a"><circle cx="12" cy="12" r="8.500"/>' + P('M9 8h6M9 11h6M9 8h2a2.700 2.700 0 0 1 0 5.400H9l4.500 4') + '</g>'],
     [/quote|send you|which model|not listed/i, 'paper', '<g class="b">' + P('M6 3h9l4 4v14H6z') + P('M9 10h7', 'a') + P('M9 13.500h7', 'a a2') + P('M9 17h4', 'a a3') + '</g>'],
     [/air pollution/i, 'air', P('M3 9h10a3 3 0 1 0-3-3', 'a') + P('M3 13h15a3 3 0 1 1-3 3', 'a a2') + P('M3 17h7', 'a a3')],
     [/water|effluent|ETP|STP|sewage|DM plant/i, 'drop', P('M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3z') + P('M7.500 15q2.250-1.800 4.500 0t4.500 0', 'a')],
@@ -56,7 +57,7 @@
     faq.querySelectorAll('summary').forEach(function (s) {
       // Best match first; a picture already used in this list is skipped, so none repeats.
       var free = topics.filter(function (x) { return used.indexOf(x[1]) < 0; });
-      var t = free.find(function (x) { return x[0].test(s.textContent); }) || free[0] || topics[0];
+      var t = free.find(function (x) { return x[0].test(s.textContent); }) || free.find(function (x) { return /wrench|cal|paper/.test(x[1]); }) || topics[0];
       used.push(t[1]);
       s.insertAdjacentHTML('afterbegin', '<span class="fq fq--' + t[1] + '" aria-hidden="true"><svg viewBox="0 0 24 24">' + t[2] + '</svg></span>');
       s.insertAdjacentHTML('beforeend', '<span class="fsw" aria-hidden="true"><i></i></span>');
