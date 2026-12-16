@@ -26,8 +26,8 @@
   --surface-2: #F4F8FE;
   --surface-3: #E4EDFA;
 
-  /* Section backgrounds: soft tints of the brand blue and green. Cards stay white on top. */
-  --mist: #F4F8FE; --sky: #E4EDFA; --leaf: #EFF6E6;
+  /* Section backgrounds: soft tints of the brand blue, green and amber, and the logo cyan. Cards stay white on top. */
+  --mist: #F4F8FE; --sky: #E4EDFA; --leaf: #EFF6E6; --sun: #FDF4E2; --aqua: #E2F4F9;
 
   /* Letter spacing: large type is drawn in slightly, reading text is left alone, small labels are opened up. */
   --track-display: -0.02em; --track-heading: -0.012em; --track-label: .06em;
@@ -686,7 +686,7 @@ html:not(.no-js):not(.motion-done) .hero__proof { animation-delay: .66s; }
 #main { background: var(--mist); --lap: 40px; }
 #main > :is(section, div.section) { overflow: hidden; }
 #main > :is(.hero, .page-banner) + * { position: relative; z-index: 1; margin-top: calc(var(--lap) * -1); border-radius: var(--lap) var(--lap) 0 0; }
-#main > :is(.section, .tagline):not(.section--alt, .section--navy, .section--leaf) { background: var(--mist); }
+#main > :is(.section, .tagline):not(.section--alt, .section--navy, .section--leaf, .section--sun, .section--aqua) { background: var(--mist); }
 .hero--home { min-height: calc(100vh + var(--lap)); min-height: calc(100svh + var(--lap)); }
 /* Old section heading: title on the left, explanation on the right. */
 @media (min-width: 900px) {
@@ -722,11 +722,13 @@ html:not(.no-js):not(.motion-done) .hero__proof { animation-delay: .66s; }
 /* Manrope sets words close together; large headings need a little more air between them. */
 :is(.heading-1, .heading-2, .heading-3, .heading-4) { word-spacing: .06em; }
 .hero--home h1 { max-width: 800px; }
-.section--leaf { background: var(--leaf); }
+.section--leaf { background: var(--leaf); } .section--sun { background: var(--sun); } .section--aqua { background: var(--aqua); }
 /* A soft pool of brand colour in the corner of each tinted section, so large areas are never flat. */
 #main > .section:not(.section--navy, .section--tight) { background-repeat: no-repeat; background-image: radial-gradient(60% 520px at 100% 0, rgba(37,99,201,.10), transparent 70%); }
 #main > .section--alt:not(.section--tight) { background-image: radial-gradient(55% 560px at 0 0, rgba(255,255,255,.75), transparent 70%), radial-gradient(50% 480px at 100% 100%, rgba(37,99,201,.12), transparent 70%); }
 #main > .section--leaf { background-image: radial-gradient(60% 520px at 100% 0, rgba(118,184,42,.16), transparent 70%), radial-gradient(45% 420px at 0 100%, rgba(37,99,201,.08), transparent 70%); }
+#main > .section--sun:not(.section--tight) { background-image: radial-gradient(60% 520px at 100% 0, rgba(245,158,11,.13), transparent 70%), radial-gradient(45% 420px at 0 100%, rgba(255,255,255,.8), transparent 70%); }
+#main > .section--aqua:not(.section--tight) { background-image: radial-gradient(55% 520px at 0 0, rgba(255,255,255,.75), transparent 70%), radial-gradient(55% 480px at 100% 100%, rgba(41,171,226,.16), transparent 70%); }
 #main > .section--navy { background-image: radial-gradient(60% 600px at 100% 0, rgba(37,99,201,.38), transparent 70%); background-repeat: no-repeat; }
 
 /* Homepage industry cards open that industry's page; the whole card is the link. */
