@@ -5,16 +5,16 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var SVGNS = 'http://www.w3.org/2000/svg';
 
-  // Blur Text: split the page headline into words that sharpen in one after another.
+  // Blur Text: split the page headline into words that sharpen in one after another. Words joined by &nbsp; stay together.
   if (!reduce) {
     document.querySelectorAll('.hero h1, .page-banner h1').forEach(function (h) {
       var i = 0, base = h.closest('.hero') ? 0.2 : 0.1;
       Array.prototype.slice.call(h.childNodes).forEach(function (node) {
         if (node.nodeType !== 3 || !node.textContent.trim()) return;
         var frag = document.createDocumentFragment();
-        node.textContent.split(/(\s+)/).forEach(function (part) {
+        node.textContent.split(/([ \t\r\n]+)/).forEach(function (part) {
           if (!part) return;
-          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+          if (/^[ \t\r\n]+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
           var s = document.createElement('span');
           s.className = 'bw'; s.textContent = part;
           s.style.animationDelay = (base + Math.min(i++ * 0.07, 1)).toFixed(2) + 's';
