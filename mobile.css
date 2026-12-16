@@ -317,3 +317,20 @@ a.card:nth-child(6n+4) { background: #CFEEF8; } a.card:nth-child(6n+5) { backgro
 .mo .mdetail[open] :is(.card__media, .prod-card__img-wrap) { position: relative; }
 .mo .mdetail[open] :is(.card__media, .prod-card__img-wrap)::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 34%; background: linear-gradient(90deg, transparent, rgba(154,213,74,.5) 92%, #E9FFC7 96%, transparent); animation: m-scan 1.5s .35s ease-in-out both; }
 @keyframes m-scan { from { transform: translateX(-110%); } to { transform: translateX(310%); } }
+
+/* 8. Pages change like screens in an app: the old one sinks back, the new one slides over it, the bars stay put. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .rh { view-transition-name: m-top; }
+  .mtab { view-transition-name: m-bar; }
+  ::view-transition-old(root) { animation: m-sink .38s cubic-bezier(.4,0,.2,1) both; }
+  ::view-transition-new(root) { animation: m-over .38s cubic-bezier(.22,1,.36,1) both; }
+  ::view-transition-group(m-top), ::view-transition-group(m-bar) { z-index: 5; }
+  @keyframes m-sink { to { transform: scale(.93); opacity: .4; } }
+  @keyframes m-over { from { transform: translateX(100%); } }
+  /* The top picture leans back as the page moves up over it. */
+  @supports (animation-timeline: scroll()) {
+    .mo #main > .page-banner { animation: m-lean linear both; animation-timeline: scroll(); animation-range: 0 420px; transform-origin: 50% 100%; }
+    @keyframes m-lean { to { transform: perspective(900px) rotateX(16deg) scale(.94); } }
+  }
+}
