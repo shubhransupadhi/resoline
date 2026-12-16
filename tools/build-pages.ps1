@@ -15,6 +15,8 @@
   Every inner page follows the same order: banner, why it matters, the cards,
   {{how_we_work}}, good to know, questions, {{cta_band}}. Keep new pages to it.
 
+  {{intro}} is the opening animation; it is added to every page automatically.
+
   Run from the repo root:   powershell -ExecutionPolicy Bypass -File tools\build-pages.ps1
   The generated <name>.html files in the repo root are what gets deployed.
 #>
@@ -30,6 +32,12 @@ $quoteForm = (Read-Text "$Root\src\partials\quote-form.html").TrimEnd()
 $ctaBand = (Read-Text "$Root\src\partials\cta-band.html").TrimEnd()
 $serviceCards = (Read-Text "$Root\src\partials\service-cards.html").TrimEnd()
 $howWeWork = (Read-Text "$Root\src\partials\how-we-work.html").TrimEnd()
+$intro = (Read-Text "$Root\src\partials\intro.html").TrimEnd() + "`n"
+# {{machine:name}} and {{art:name}} pull in the moving drawings from src/partials/machines and src/partials/art.
+$drawing = [Text.RegularExpressions.MatchEvaluator] { param($x)
+  $folder = if ($x.Groups[1].Value -eq 'art') { 'art' } else { 'machines' }
+  (Read-Text "$Root\src\partials\$folder\$($x.Groups[2].Value).svg").TrimEnd()
+}
 $year = (Get-Date).Year
 
 Get-ChildItem "$Root\src\pages\*.html" | ForEach-Object {
@@ -41,6 +49,7 @@ Get-ChildItem "$Root\src\pages\*.html" | ForEach-Object {
     if ($line -match '^\s*(\w+)\s*:\s*(.*?)\s*$') { $meta[$Matches[1]] = $Matches[2] }
   }
   $body = $raw.Substring($m.Length).TrimEnd().Replace('{{quote_form}}', $quoteForm).Replace('{{cta_band}}', $ctaBand).Replace('{{service_cards}}', $serviceCards).Replace('{{how_we_work}}', $howWeWork)
+  $body = [regex]::Replace($body, '\{\{(machine|art):([\w-]+)\}\}', $drawing)
   $name = $_.BaseName
   $slug = if ($name -eq 'index') { '' } else { $name }
   $scripts = @($meta['scripts'] -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
@@ -59,7 +68,7 @@ Get-ChildItem "$Root\src\pages\*.html" | ForEach-Object {
   $f = $footer.Replace('{{year}}', "$year")
   $tags = ($scripts | ForEach-Object { "<script src=`"$_`" defer></script>" }) -join "`n"
 
-  $html = $h + $n + "`n<main id=`"main`">`n" + $body + "`n</main>`n`n" + $f + $(if ($tags) { $tags + "`n" } else { '' }) + "</body>`n</html>`n"
+  $html = $h + $intro + $n + "`n<main id=`"main`">`n" + $body + "`n</main>`n`n" + $f + $(if ($tags) { $tags + "`n" } else { '' }) + "</body>`n</html>`n"
   [IO.File]::WriteAllText("$Root\$name.html", $html, $utf8)
   "built $name.html ($([int]($html.Length / 1KB)) KB)"
 }

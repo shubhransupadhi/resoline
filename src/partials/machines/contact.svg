@@ -1,0 +1,8 @@
+<svg class="mc" viewBox="0 0 480 340" aria-hidden="true">
+<path class="mc-p" d="M20 270V170l50-34v34l50-34v34l50-34v134z"/><path d="M40 200h24v22H40zM84 200h24v22H84zM128 200h24v22h-24zM84 270v-26h24v26"/><path class="mc-k" d="M130 148V74h24v60"/>
+<path class="mc-vap" d="M142 64q-8-8 0-16t0-16"/><path class="mc-vap" style="animation-delay:-1.500s" d="M142 64q-8-8 0-16t0-16"/><circle class="mc-led mc-fa" cx="52" cy="152" r="7"/>
+<path class="mc-wire" d="M178 190Q250 90 336 150" opacity=".3"/><path class="mc-flow mc-g" stroke-width="4" d="M178 190Q250 90 336 150"/>
+<rect class="mc-k" x="336" y="52" width="122" height="220" rx="18"/><path d="M382 66h30"/>
+<path class="mc-pop mc-fb" d="M352 88h70q8 0 8 8v22q0 8-8 8h-58l-12 10z"/><path class="mc-pop mc-fg" style="animation-delay:.9s" d="M442 150h-70q-8 0-8 8v22q0 8 8 8h58l12 10z"/><path class="mc-pop mc-fb" style="animation-delay:1.800s" d="M352 212h50q8 0 8 8v18q0 8-8 8h-38l-12 10z"/>
+<path class="mc-ring mc-g" d="M382 290q15 12 30 0M370 300q27 22 54 0"/><path d="M4 272h200" />
+</svg>

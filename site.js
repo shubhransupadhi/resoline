@@ -4,7 +4,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Failsafe: if the hero entrance has not played within 1.8 s (slow phone, background tab), show it as is.
-  setTimeout(function () { document.documentElement.classList.add('motion-done'); }, 1800);
+  setTimeout(function () { document.documentElement.classList.add('motion-done'); }, 1800 + (document.documentElement.classList.contains('intro-on') ? 2500 : 0));
 
   // Mobile menu: full height panel, links rise in one after another (60 ms steps, 400 ms cap).
   var toggle = document.querySelector('.nav__toggle');

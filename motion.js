@@ -26,6 +26,15 @@
     });
   }
 
+  // Machines only run while they are on screen, so they cost nothing the rest of the time.
+  var machines = document.querySelectorAll('.mc, .mc-art');
+  if ('IntersectionObserver' in window) {
+    var mio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('is-live', e.isIntersecting); });
+    }, { rootMargin: '60px' });
+    machines.forEach(function (m) { mio.observe(m); });
+  } else machines.forEach(function (m) { m.classList.add('is-live'); });
+
   // Glowing Effect: cards track the pointer so a coloured edge follows it.
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.querySelectorAll('.grid > .card, .prod-card, .product-tile').forEach(function (c) {

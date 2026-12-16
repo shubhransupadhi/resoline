@@ -1,0 +1,12 @@
+<svg class="mc" viewBox="0 0 480 340" aria-hidden="true">
+<path class="mc-wire" d="M122 160V70H300M374 262v30H206" stroke-width="22" opacity=".16"/>
+<path d="M111 168V59H304M133 160V81H304M385 262v41H196M363 262v19H206"/>
+<path class="mc-flow mc-b" style="--t:.7s" d="M122 170V70H310" stroke-width="4"/><path class="mc-flow mc-g" style="--t:.7s" d="M374 262v30H196" stroke-width="4"/>
+<path class="mc-p" d="M302 94h126l26 168H276z"/><path class="mc-k" d="M316 62h98l14 32H302z"/>
+<g class="mc-fan" style="transform-origin:365px 56px"><path class="mc-g" stroke-width="6" d="M323 56h84"/></g><path d="M365 56v20"/>
+<path class="mc-vap" d="M338 42q-8-8 0-16t0-16"/><path class="mc-vap" style="animation-delay:-1s" d="M365 42q-8-8 0-16t0-16"/><path class="mc-vap" style="animation-delay:-2s" d="M392 42q-8-8 0-16t0-16"/>
+<path class="mc-drop mc-b" style="animation-delay:-0s" d="M322 120v10"/><path class="mc-drop mc-b" style="animation-delay:-0.2s" d="M340 120v10"/><path class="mc-drop mc-b" style="animation-delay:-0.5s" d="M358 120v10"/><path class="mc-drop mc-b" style="animation-delay:-0.8s" d="M376 120v10"/><path class="mc-drop mc-b" style="animation-delay:-1s" d="M394 120v10"/><path class="mc-drop mc-b" style="animation-delay:-1.2s" d="M412 120v10"/><path d="M292 162h146M288 190h154M283 218h163" stroke-dasharray="8 8" opacity=".5"/><path class="mc-fb" d="M279 242h172l3 20H276z"/>
+<path class="mc-p" d="M60 296h136v14H60z"/><circle class="mc-k" cx="126" cy="226" r="66"/><circle cx="126" cy="226" r="54" opacity=".5"/>
+<g class="mc-spin" style="transform-origin:126px 226px;--t:1.6s"><path class="mc-g" stroke-width="5" d="M138 226Q160.7 230.7 157.1 265.2M132 236.4Q139.3 258.4 107.6 272.5M120 236.4Q104.6 253.7 76.5 233.3M114 226Q91.3 221.3 94.9 186.8M120 215.6Q112.7 193.6 144.4 179.5M132 215.6Q147.4 198.3 175.5 218.7"/><circle class="mc-fg" cx="126" cy="226" r="11"/></g>
+<path class="mc-p" d="M4 204h56v44H4zM16 204v44M28 204v44M40 204v44"/>
+</svg>

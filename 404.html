@@ -25,6 +25,41 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<!-- Opening animation: plays once per visit, on the first page opened. Add ?intro to the address to play it again. -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__sheet intro__sheet--green"></div>
+  <div class="intro__sheet intro__sheet--blue"></div>
+  <div class="intro__sheet intro__sheet--main">
+    <svg class="intro__gears" viewBox="0 0 400 400"><g class="mc-spin" style="transform-origin:170px 220px;--t:9s"><path d="M293.4 207.5L319.8 212.1L319.8 227.9L293.4 232.5L290.2 250.4L313.4 263.9L308.1 278.6L281.6 274L272.6 289.7L289.8 310.3L279.7 322.3L256.4 308.9L242.5 320.6L251.7 345.8L238.1 353.7L220.8 333.1L203.8 339.3L203.7 366.2L188.3 368.9L179.1 343.7L160.9 343.7L151.7 368.9L136.3 366.2L136.2 339.3L119.2 333.1L101.9 353.7L88.3 345.8L97.5 320.6L83.6 308.9L60.3 322.3L50.2 310.3L67.4 289.7L58.4 274L31.9 278.6L26.6 263.9L49.8 250.4L46.6 232.5L20.2 227.9L20.2 212.1L46.6 207.5L49.8 189.6L26.6 176.1L31.9 161.4L58.4 166L67.4 150.3L50.2 129.7L60.3 117.7L83.6 131.1L97.5 119.4L88.3 94.2L101.9 86.3L119.2 106.9L136.2 100.7L136.3 73.8L151.7 71.1L160.9 96.3L179.1 96.3L188.3 71.1L203.7 73.8L203.8 100.7L220.8 106.9L238.1 86.3L251.7 94.2L242.5 119.4L256.4 131.1L279.7 117.7L289.8 129.7L272.6 150.3L281.6 166L308.1 161.4L313.4 176.1L290.2 189.6Z"/><circle cx="170" cy="220" r="92"/><circle cx="170" cy="220" r="30"/></g><g class="mc-spin mc-rev" style="transform-origin:340px 72px;--t:5s"><path d="M406 71.5L429.7 79.2L426.8 95.9L401.8 95L393.7 110.4L408.3 130.6L396.1 142.3L376.5 127L360.9 134.6L360.9 159.5L344.1 161.9L337.2 137.9L320.1 134.9L305.4 155.1L290.5 147.1L299 123.7L286.9 111.2L263.2 118.9L255.8 103.7L276.4 89.7L274 72.5L250.3 64.8L253.2 48.1L278.2 49L286.3 33.6L271.7 13.4L283.9 1.7L303.5 17L319.1 9.4L319.1 -15.5L335.9 -17.9L342.8 6.1L359.9 9.1L374.6 -11.1L389.5 -3.1L381 20.3L393.1 32.8L416.8 25.1L424.2 40.3L403.6 54.3Z"/><circle cx="340" cy="72" r="22"/></g></svg>
+    <svg class="intro__gears intro__gears--b" viewBox="0 0 400 400"><g class="mc-spin mc-rev" style="transform-origin:200px 200px;--t:11s"><path d="M351.4 186.2L379.8 191.5L379.8 208.5L351.4 213.8L348.2 233.6L373.6 247.5L368.4 263.6L339.7 259.9L330.6 277.8L350.4 298.8L340.5 312.5L314.3 300.2L300.2 314.3L312.5 340.5L298.8 350.4L277.8 330.6L259.9 339.7L263.6 368.4L247.5 373.6L233.6 348.2L213.8 351.4L208.5 379.8L191.5 379.8L186.2 351.4L166.4 348.2L152.5 373.6L136.4 368.4L140.1 339.7L122.2 330.6L101.2 350.4L87.5 340.5L99.8 314.3L85.7 300.2L59.5 312.5L49.6 298.8L69.4 277.8L60.3 259.9L31.6 263.6L26.4 247.5L51.8 233.6L48.6 213.8L20.2 208.5L20.2 191.5L48.6 186.2L51.8 166.4L26.4 152.5L31.6 136.4L60.3 140.1L69.4 122.2L49.6 101.2L59.5 87.5L85.7 99.8L99.8 85.7L87.5 59.5L101.2 49.6L122.2 69.4L140.1 60.3L136.4 31.6L152.5 26.4L166.4 51.8L186.2 48.6L191.5 20.2L208.5 20.2L213.8 48.6L233.6 51.8L247.5 26.4L263.6 31.6L259.9 60.3L277.8 69.4L298.8 49.6L312.5 59.5L300.2 85.7L314.3 99.8L340.5 87.5L350.4 101.2L330.6 122.2L339.7 140.1L368.4 136.4L373.6 152.5L348.2 166.4Z"/><circle cx="200" cy="200" r="112"/><circle cx="200" cy="200" r="36"/></g></svg>
+    <div class="intro__logo">
+      <div class="intro__rail"></div>
+      <div class="intro__crane"><svg viewBox="0 0 80 64"><path d="M12 8h56v16H12zM40 24v22M24 60V50q0-4 4-4h24q4 0 4 4v10"/><circle cx="24" cy="8" r="6"/><circle cx="56" cy="8" r="6"/></svg></div>
+      <div class="intro__row"><b class="intro__tile" style="--i:0">R</b><b class="intro__tile" style="--i:1">E</b><b class="intro__tile" style="--i:2">S</b><b class="intro__tile" style="--i:3">O</b><i class="intro__letter" style="--i:4">L</i><i class="intro__letter" style="--i:5">I</i><i class="intro__letter" style="--i:6">N</i><i class="intro__letter" style="--i:7">E</i></div>
+      <div class="intro__pipe"><span></span></div>
+      <div class="intro__row"><b class="intro__block"></b><div class="intro__bar"><b>T</b><b>E</b><b>C</b><b>H</b><b>B</b><b>I</b><b>S</b></div></div>
+      <div class="intro__tag"></div>
+    </div>
+    <span class="intro__skip">Tap to skip</span>
+  </div>
+</div>
+<script>
+(function () {
+  var d = document.documentElement, seen = false, again = /[?&]intro\b/.test(location.search);
+  try { seen = !!sessionStorage.getItem('rt-intro'); sessionStorage.setItem('rt-intro', '1'); } catch (e) { seen = true; }
+  if ((seen && !again) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var done = false, events = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
+  var out = function () {
+    if (done) return; done = true;
+    events.forEach(function (e) { removeEventListener(e, out); });
+    d.classList.remove('intro-on'); d.classList.add('intro-out');
+    setTimeout(function () { d.classList.remove('intro-out'); var n = document.getElementById('intro'); if (n) n.remove(); }, 1150);
+  };
+  d.classList.add('intro-on');
+  events.forEach(function (e) { addEventListener(e, out, { passive: true }); });
+  setTimeout(out, 2500);
+})();
+</script>
 <header class="rh" id="siteHeader">
   <a href="index.html" class="rh__brand" aria-label="Resoline Techbis home"><span class="rh__pill"><img src="assets/logo-resoline.png" alt="Resoline Techbis" width="115" height="32"/></span></a>
 
@@ -132,42 +167,42 @@
       </div>
       <div class="grid grid-3">
         <a href="automation.html" class="card reveal">
-          <div class="card__media"><img src="assets/photos/io-modules-sm.jpg" loading="lazy" decoding="async" alt="PLC modules in a control panel"/></div>
+          <div class="card__media"><img src="assets/photos/io-modules-sm.jpg" loading="lazy" decoding="async" alt="PLC modules in a control panel"/><span class="card__live"><svg class="mc-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56h22M12 56v-7h14v7"/><g class="mc-arm1" style="transform-origin:19px 47px"><path d="M19 47L24 22"/><g class="mc-arm2" style="transform-origin:24px 22px"><path d="M24 22l24 6v6M43 40v-4q0-2 2-2h6q2 0 2 2v4"/></g><circle cx="24" cy="22" r="4" class="g"/></g><circle cx="19" cy="47" r="4" class="g"/><path d="M38 56h24M43 56v-9h11v9"/></svg></span></div>
           <span class="tag"><b>01</b> Automation</span>
           <h3>Control systems that run your machines</h3>
           <p>Control panels and the small industrial computers inside them (PLC), touch screens for operators (HMI) and central monitoring (SCADA), so machines run on their own and alert you when something is wrong.</p>
           <span class="link-arrow">Explore automation <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a href="instrumentation.html" class="card reveal">
-          <div class="card__media"><img src="assets/photos/process-structure-sm.jpg" loading="lazy" decoding="async" alt="Process pipelines with measuring instruments"/></div>
+          <div class="card__media"><img src="assets/photos/process-structure-sm.jpg" loading="lazy" decoding="async" alt="Process pipelines with measuring instruments"/><span class="card__live"><svg class="mc-art" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="30" r="21"/><path d="M18 38a16 16 0 1 1 28 0M32 14v4M18 22l3 2M46 22l-3 2M26 51v7h12v-7"/><g class="mc-needle" style="transform-origin:32px 30px"><path d="M32 32V19" class="g"/></g></svg></span></div>
           <span class="tag"><b>02</b> Instrumentation</span>
           <h3>Meters that measure what flows in your pipes</h3>
           <p>Flow meters, level sensors, pressure and temperature instruments that tell you exactly how much liquid, steam or gas is moving and how full every tank is.</p>
           <span class="link-arrow">Explore instruments <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a href="electrical-utilities.html" class="card reveal">
-          <div class="card__media"><img src="assets/photos/mcc-lineup-sm.jpg" loading="lazy" decoding="async" alt="Motor control centre switchgear"/></div>
+          <div class="card__media"><img src="assets/photos/mcc-lineup-sm.jpg" loading="lazy" decoding="async" alt="Motor control centre switchgear"/><span class="card__live"><svg class="mc-art" viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="20" width="32" height="26" rx="5"/><path d="M26 26h20M26 33h20M26 40h20M24 46v8h24v-8M16 54h40M30 20v-7h14v7M52 33h8"/><g class="mc-fan" style="transform-origin:13px 33px"><path d="M13 20v26" class="g"/></g><path d="M13 33h7"/><path class="mc-led g" d="M5 26v14"/></svg></span></div>
           <span class="tag"><b>03</b> Electrical</span>
           <h3>Motors, drives and power panels</h3>
           <p>Motors, speed controllers (VFD) that cut electricity bills on pumps and fans, starter panels and power distribution, supplied and wired by our team.</p>
           <span class="link-arrow">Explore electrical <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a href="environmental-solutions.html" class="card reveal">
-          <div class="card__media"><img src="assets/photos/stp-green-aerial-sm.jpg" loading="lazy" decoding="async" alt="Aerial view of a wastewater treatment plant"/></div>
+          <div class="card__media"><img src="assets/photos/stp-green-aerial-sm.jpg" loading="lazy" decoding="async" alt="Aerial view of a wastewater treatment plant"/><span class="card__live"><svg class="mc-art" viewBox="0 0 64 64" aria-hidden="true"><svg x="12" y="24" width="40" height="32" viewBox="0 0 40 32"><path class="mc-slide g" style="--x:-20px;--t:2s" d="M0 10q5-5 10 0t10 0 10 0 10 0 10 0 10 0M0 20q5-5 10 0t10 0 10 0 10 0 10 0 10 0"/></svg><path d="M32 5s19 20 19 34a19 19 0 0 1-38 0C13 25 32 5 32 5z"/></svg></span></div>
           <span class="tag"><b>04</b> Water and environment</span>
           <h3>Clean water in, safe water out</h3>
           <p>Plants that purify water for boilers and production (RO, DM, softener) and plants that clean used water before it leaves your site (ETP, STP), plus the chemicals and resins they need.</p>
           <span class="link-arrow">Explore water treatment <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a href="utility-systems.html" class="card reveal">
-          <div class="card__media"><img src="assets/photos/evaporator-plant-sm.jpg" loading="lazy" decoding="async" alt="Process plant with pipework and vessels"/></div>
+          <div class="card__media"><img src="assets/photos/evaporator-plant-sm.jpg" loading="lazy" decoding="async" alt="Process plant with pipework and vessels"/><span class="card__live"><svg class="mc-art" viewBox="0 0 64 64" aria-hidden="true"><circle cx="26" cy="36" r="14"/><g class="mc-spin" style="transform-origin:26px 36px;--t:1.6s"><path d="M30 36Q34 37.1 33.1 45M27.2 39.8Q27.4 43.9 19.6 45.6M22.8 38.4Q18.9 39.8 14.9 32.9M22.8 33.6Q20.2 30.4 25.5 24.5M27.2 32.2Q29.5 28.7 36.8 32"/><circle cx="26" cy="36" r="3.500" class="g"/></g><path d="M26 22V10h12M40 36h5M45 28h13v16H45zM49 28v16M54 28v16M16 54h42"/><path class="mc-flow g" d="M42 10h18"/></svg></span></div>
           <span class="tag"><b>05</b> Utilities</span>
           <h3>Pumps, fans, air and valves</h3>
           <p>The background equipment every plant needs: pumps and booster sets, fans and blowers, compressed air, cooling water and valves, set up to use less energy.</p>
           <span class="link-arrow">Explore utilities <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a href="consultation.html" class="card reveal">
-          <div class="card__media"><img src="assets/photos/water-testing-sm.jpg" loading="lazy" decoding="async" alt="Engineer testing water samples"/></div>
+          <div class="card__media"><img src="assets/photos/water-testing-sm.jpg" loading="lazy" decoding="async" alt="Engineer testing water samples"/><span class="card__live"><svg class="mc-art" viewBox="0 0 64 64" aria-hidden="true"><path class="mc-flow" d="M4 58h22" opacity=".6"/><g class="mc-look"><circle cx="27" cy="27" r="18"/><path d="M40 40l16 16"/><path d="M29 15l-9 14h7l-2 10 9-14h-7z" class="g mc-led"/></g></svg></span></div>
           <span class="tag"><b>06</b> Audits and AMC</span>
           <h3>Checkups, repairs and yearly maintenance</h3>
           <p>Energy audits that show where power is wasted, instrument calibration, testing new installations, and annual maintenance contracts so breakdowns are handled fast.</p>
