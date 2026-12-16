@@ -54,7 +54,8 @@ $areas = @('Odisha', 'Jharkhand', 'Chhattisgarh')
 $labels = [ordered]@{
   'index' = 'Home'; 'what-we-do' = 'What we do'; 'automation' = 'Automation'; 'instrumentation' = 'Instrumentation'
   'electrical-utilities' = 'Electrical'; 'utility-systems' = 'Utilities'; 'environmental-solutions' = 'Water and environment'
-  'consultation' = 'Audits and AMC'; 'products' = 'Products'; 'about' = 'About us'; 'contact' = 'Contact'
+  'consultation' = 'Audits and AMC'; 'steel-mining' = 'Steel, mining and metals'; 'power-utilities' = 'Power and utilities'
+  'food-beverage' = 'Food, dairy and beverages'; 'hospitals-hotels' = 'Hotels, hospitals and campuses'; 'products' = 'Products'; 'about' = 'About us'; 'contact' = 'Contact'
   'privacy' = 'Privacy policy'; 'terms' = 'Terms of use'
 }
 $services = [ordered]@{
@@ -161,6 +162,10 @@ $llms = @"
 ## Services
 
 $(($services.Keys | ForEach-Object { & $link $_ }) -join "`n")
+
+## Industries
+
+$(('steel-mining', 'power-utilities', 'food-beverage', 'hospitals-hotels' | ForEach-Object { & $link $_ }) -join "`n")
 
 ## Company
 

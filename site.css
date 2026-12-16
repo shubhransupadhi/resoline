@@ -764,3 +764,9 @@ html:not(.no-js):not(.motion-done) .hero__proof { animation-delay: .66s; }
 }
 @media (max-height: 560px) { .film__view { min-height: 0; } .film__text { padding-bottom: var(--s-300); } .film h2 { font-size: 28px; line-height: 36px; } .film__list { margin-top: var(--s-200); } .film__list span { display: none; } .film__btn { top: 80px; } }
 @media print { .film { display: none; } }
+/* Homepage industry cards open that industry's page; the whole card is the link. */
+.industry h3 a { color: inherit; text-decoration: none; }
+.industry h3 a::after { content: ''; position: absolute; inset: -420px -16px -16px; }
+.industry:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (min-width: 901px) { .industry-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 621px) and (max-width: 900px) { .industry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

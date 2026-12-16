@@ -18,6 +18,13 @@
 - [Water and environment](https://resoline.in/environmental-solutions): Water treatment plants (RO, DM, softener) and wastewater plants (ETP, STP, ZLD), designed, built and maintained, with resins, membranes and chemicals.
 - [Audits and AMC](https://resoline.in/consultation): Energy audits, calibration, testing and commissioning, retrofits and annual maintenance contracts (AMC) for plants in Odisha, Jharkhand and Chhattisgarh.
 
+## Industries
+
+- [Steel, mining and metals](https://resoline.in/steel-mining): Motor control panels, pump and furnace automation, flow metering and water treatment for steel, sponge iron, mining and metal plants in Odisha.
+- [Power and utilities](https://resoline.in/power-utilities): Boiler feed water treatment, steam and flow metering, motor panels, UPS and SCADA monitoring for captive power plants and utility teams in Odisha.
+- [Food, dairy and beverages](https://resoline.in/food-beverage): Dosing and temperature control, flow meters, process water and effluent treatment for dairies, breweries, rice, cashew, seafood and other food plants in Odisha.
+- [Hotels, hospitals and campuses](https://resoline.in/hospitals-hotels): Water softening, RO, sewage treatment, booster pumps, power panels and yearly maintenance for hospitals, hotels, colleges and campuses in Odisha.
+
 ## Company
 
 - [What we do](https://resoline.in/what-we-do): Six kinds of work from one team in Bhubaneswar: automation, instrumentation, electrical, utilities, water treatment, and audits with yearly maintenance.
