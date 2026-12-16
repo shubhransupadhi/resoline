@@ -107,6 +107,7 @@
   // Small photo frames: each photo is built from its own blueprint, then scanned every few seconds.
   if (!reduce && 'IntersectionObserver' in window) {
     var frames = document.querySelectorAll('.card__media > img, .split__media > img, .prod-card__img-wrap > img, .product-tile > img, .industry > img, .photo-strip figure > img');
+    var hand = window.matchMedia('(max-width: 800px) and (hover: none)').matches;
     var queue = [], busy = false;
     var work = function () {
       var job = queue.shift(); if (!job) { busy = false; return; }
@@ -115,6 +116,7 @@
     var seen = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         var f = e.target; f.classList.toggle('is-off', !e.isIntersecting);
+        if (hand) { if (e.isIntersecting && f.ready && !f.started) follow(f); return; }
         if (e.isIntersecting && e.intersectionRatio >= .3 && !f.started && f.ready) begin(f);
       });
     }, { threshold: [0, .3] });
@@ -125,6 +127,31 @@
         f.classList.remove('is-in'); f.classList.add('is-loop');
       }, { once: true });
     };
+    // Phones: the line follows the scroll, so the visitor's own thumb turns the drawing into the photo.
+    var held = [], ticking = false, rest = null;
+    var place = function (f, p) {
+      f.p = p;
+      f.box.style.transform = 'translateY(' + p * 101 + '%)'; f.box.firstChild.style.transform = 'translateY(' + -p * 101 + '%)';
+    };
+    var finish = function (f) {
+      held.splice(held.indexOf(f), 1); f.classList.add('is-glide'); place(f, 1);
+      setTimeout(function () {
+        f.classList.remove('is-glide'); f.box.style.transform = f.box.firstChild.style.transform = '';
+        f.style.setProperty('--d', (1 + Math.random() * 4).toFixed(1) + 's'); f.classList.add('is-loop');
+      }, 850);
+    };
+    var track = function () {
+      ticking = false; var vh = window.innerHeight;
+      held.slice().forEach(function (f) {
+        var r = f.getBoundingClientRect(), p = (vh * .88 - r.top) / (vh * .5);
+        if (p >= 1) finish(f); else if (p > f.p) place(f, p);
+      });
+      // When the thumb rests, any photo already on its way completes itself.
+      clearTimeout(rest);
+      rest = setTimeout(function () { held.slice().forEach(function (f) { if (f.p > .12) finish(f); }); }, 900);
+    };
+    var follow = function (f) { f.started = true; held.push(f); place(f, 0); track(); };
+    if (hand) window.addEventListener('scroll', function () { if (!ticking && held.length) { ticking = true; requestAnimationFrame(track); } }, { passive: true });
     var near = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
@@ -133,7 +160,7 @@
           queue.push(function () {
             var c = window.rtBlueprint(img, 420); if (!c) return;
             var box = document.createElement('div'); box.className = 'fx__scan'; box.setAttribute('aria-hidden', 'true');
-            box.appendChild(c); f.appendChild(box); f.ready = true;
+            box.appendChild(c); f.appendChild(box); f.box = box; f.ready = true; if (hand) f.classList.add('fx--hand');
             f.style.setProperty('--d', ((f.order % 3) * .18).toFixed(2) + 's');
             seen.observe(f);
           });

@@ -279,8 +279,30 @@
 @keyframes pl-rip { 0% { transform: scale(.12); opacity: 0; } 20% { opacity: .75; } 100% { transform: scale(1); opacity: 0; } }
 @keyframes pl-flow { to { stroke-dashoffset: -12; } }
 @keyframes pl-level { to { transform: translateY(var(--h)); } }
-/* Phones keep the outlines, turning arms and level bands, and drop the rest to save battery. */
-@media (max-width: 800px) { .plant :is(.rip, .flow, .pipe) { display: none; } }
+/* Phones held sideways keep the outlines, turning arms and level bands, and drop the rest to save battery. */
+@media (max-width: 800px) and (orientation: landscape) { .plant :is(.rip, .flow, .pipe) { display: none; } }
+
+/* Upright phones: the live scene sits clear at the top and melts into navy, with the text underneath.
+   The line of light falls from top to bottom, like a drawing unrolled in the hand. */
+@media (max-width: 800px) and (orientation: portrait) {
+  .hero--home { --scene: clamp(250px, 46vh, 520px); background: #0B2550; padding-top: calc(var(--scene) + 4px); }
+  .hero--home .stage, .hero--home .hero__shade { height: var(--scene); bottom: auto; }
+  .hero--home .hero__shade { background: linear-gradient(180deg, rgba(9,26,56,.62) 0, rgba(9,26,56,.12) 34%, transparent 62%, rgba(11,37,80,.75) 90%, #0B2550 100%); }
+  .hero--home .hero__sub { margin-top: 14px; font-size: 16px; line-height: 25px; }
+  .hero--home .hero__cta { margin-top: 22px; }
+  .hero--home .hero__ctl { position: absolute; top: -44px; right: 12px; margin: 0; gap: 4px; }
+  .hero--home #heroCaption { display: none; }
+  .hero--home .hero__dots button { width: 26px; }
+  .hero--home .hero__dots button::before { width: 16px; }
+  .rh:not(.is-solid) :is(.rh__login, .rh__burger) { background: rgba(9,26,56,.6); }
+  .plant .ring { stroke-width: 4; } .plant .flow { stroke-width: 5; } .plant .pipe { stroke-width: 4; } .plant .band { stroke-width: 3.5; } .plant .rip { stroke-width: 3; }
+  .hs.is-wipe .hs__draft, :is(.hs.is-wipe, .hs.is-build) .hs__photo { animation-name: bp-y-in; }
+  .hs.is-wipe .hs__draft .hs__in, :is(.hs.is-wipe, .hs.is-build) .hs__photo .hs__in { animation-name: bp-y-hold; }
+  :is(.hs.is-wipe, .hs.is-build) .hs__line { animation-name: bp-y-in, bp-fade; }
+  .hs__line::after { top: auto; left: 0; width: auto; height: 90px; border-right: 0; border-bottom: 2px solid #C9F08A; background: linear-gradient(180deg, transparent, rgba(154,213,74,.4)); }
+}
+@keyframes bp-y-in { from { transform: translateY(-100%); } to { transform: none; } }
+@keyframes bp-y-hold { from { transform: translateY(100%); } to { transform: none; } }
 .stage.is-still *, .stage.is-off * { animation-play-state: paused !important; }
 
 /* Small photo frames: blueprint to photo on arrival, then a scan band passes over now and then */
@@ -298,6 +320,15 @@
 .fx.is-loop canvas { width: 400%; transform: translateX(26.25%); animation: fx-band-in 9s var(--d, 0s) linear infinite backwards; }
 @keyframes fx-band { 0% { transform: translateX(-105%); } 36%, 100% { transform: translateX(405%); } }
 @keyframes fx-band-in { 0% { transform: translateX(26.25%); } 36%, 100% { transform: translateX(-101.25%); } }
+/* Phones: scrolling itself draws the photo. motion.js moves the line with the thumb. */
+.fx--hand .fx__scan::before { left: 0; right: 0; width: auto; height: 2px; bottom: auto; }
+.fx--hand .fx__scan::after { display: none; }
+.fx--hand.is-glide :is(.fx__scan, canvas) { transition: transform .8s cubic-bezier(.22,1,.36,1); }
+.fx--hand.is-loop .fx__scan { width: 100%; height: 26%; bottom: auto; transform: translateY(-105%); animation-name: fx-drop; }
+.fx--hand.is-loop .fx__scan::after { display: block; left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 2px; }
+.fx--hand.is-loop canvas { width: 100%; height: 384.6%; transform: translateY(27.3%); animation-name: fx-drop-in; }
+@keyframes fx-drop { 0% { transform: translateY(-105%); } 30%, 100% { transform: translateY(390%); } }
+@keyframes fx-drop-in { 0% { transform: translateY(27.3%); } 30%, 100% { transform: translateY(-101.4%); } }
 .fx.is-off .fx__scan, .fx.is-off canvas { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .hs.is-on { animation: none; } .fx__scan { display: none; } }
 @media print { .fx__scan, .hs__draft, .plant { display: none; } }
