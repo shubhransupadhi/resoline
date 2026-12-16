@@ -22,7 +22,7 @@
 
 - [Steel, mining and metals](https://resoline.in/steel-mining): Motor control panels, pump and furnace automation, flow metering and water treatment for steel, sponge iron, mining and metal plants across India.
 - [Power and utilities](https://resoline.in/power-utilities): Boiler feed water treatment, steam and flow metering, motor panels, UPS and SCADA monitoring for captive power plants and utility teams across India.
-- [Food, dairy and beverages](https://resoline.in/food-beverage): Dosing and temperature control, flow meters, process water and effluent treatment for dairies, breweries, rice, cashew, seafood and other food plants across India.
+- [Food, dairy and beverages](https://resoline.in/food-beverage): Dosing and temperature control, flow meters, process water and effluent treatment for dairies, breweries, rice, cashew, seafood and other food units in India.
 - [Hotels, hospitals and campuses](https://resoline.in/hospitals-hotels): Water softening, RO, sewage treatment, booster pumps, power panels and yearly maintenance for hospitals, hotels, colleges and campuses across India.
 
 ## Company
