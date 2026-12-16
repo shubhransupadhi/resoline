@@ -124,3 +124,17 @@
     spans.forEach(function (s) { wio.observe(s); });
   });
 })();
+
+// Keep the whole header on screen: drop the catalogue, then the menu bar, then Contact us. Employee login always stays.
+(function () {
+  'use strict';
+  var bar = document.querySelector('.rh'); if (!bar) return;
+  var last = bar.querySelector('.rh__burger'), steps = ['rh--fit1', 'rh--fit2', 'rh--fit3'];
+  var fit = function () {
+    steps.forEach(function (c) { bar.classList.remove(c); });
+    for (var i = 0; i < steps.length && last.getBoundingClientRect().right > document.documentElement.clientWidth - 4; i++) bar.classList.add(steps[i]);
+  };
+  fit(); window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(bar.querySelector('.rh__login span'));
+})();
