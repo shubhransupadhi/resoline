@@ -120,7 +120,6 @@ function ensureInstModalInDOM() {
       <div class="auto-modal__panel">
         <div class="auto-modal__header">
           <div class="auto-modal__head-left">
-            <span class="auto-modal__eyebrow" id="instModalTag">Division 02 • Custody Transfer</span>
             <h2 class="auto-modal__title" id="instModalTitle">Coriolis Mass Flow Meter</h2>
           </div>
           <button class="auto-modal__close" id="instModalClose" aria-label="Close Showcase Modal">

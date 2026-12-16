@@ -121,7 +121,6 @@ function ensureAutoModalInDOM() {
       <div class="auto-modal__panel">
         <div class="auto-modal__header">
           <div class="auto-modal__head-left">
-            <span class="auto-modal__eyebrow" id="autoModalTag">Division 01 • Turnkey Control</span>
             <h2 class="auto-modal__title" id="autoModalTitle">PLC — Programmable Logic Controller &amp; Control Panels</h2>
           </div>
           <button class="auto-modal__close" id="autoModalClose" aria-label="Close Showcase Modal">

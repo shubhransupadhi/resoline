@@ -130,25 +130,6 @@
   background: #f8fafc;
   flex-shrink: 0;
 }
-.auto-modal__eyebrow {
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-weight: 700;
-  color: var(--brand);
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-bottom: 0.25rem;
-}
-.auto-modal__eyebrow::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--brand-green);
-  box-shadow: 0 0 8px var(--brand-green);
-}
 .auto-modal__title {
   font-size: clamp(1.15rem, 2.2vw, 1.45rem);
   font-weight: 700;
@@ -519,9 +500,6 @@
 .auto-modal__header {
   background: #f8fafc !important;
   border-bottom: 1px solid #e2e8f0 !important;
-}
-.auto-modal__eyebrow {
-  color: #0080bc !important;
 }
 .auto-modal__title {
   color: #071124 !important;
