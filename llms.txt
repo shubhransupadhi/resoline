@@ -1,6 +1,6 @@
 # Resoline Techbis
 
-> Engineering company in Bhubaneswar that supplies, installs and maintains industrial automation, instrumentation, electrical, utility and water treatment systems. Started in 2018. Works across Odisha, Jharkhand and Chhattisgarh.
+> Engineering company in Bhubaneswar that supplies, installs and maintains industrial automation, instrumentation, electrical, utility and water treatment systems. Started in 2018. Based in Odisha, works across India.
 
 - Legal name: Resoline Techbis Private Limited
 - Address: 1582, Bhaktamadu Nagar, Gandamunda, Bhubaneswar, Odisha 751030, India
@@ -12,22 +12,22 @@
 ## Services
 
 - [Automation](https://resoline.in/automation): PLC control panels, HMI touch screens, SCADA monitoring, VFD drives and servo control, supplied, programmed, installed and maintained by Resoline Techbis.
-- [Instrumentation](https://resoline.in/instrumentation): Meters and sensors for flow, level, pressure and temperature, supplied, installed and calibrated across Odisha, Jharkhand and Chhattisgarh.
+- [Instrumentation](https://resoline.in/instrumentation): Meters and sensors for flow, level, pressure and temperature, supplied, installed and calibrated across India by a team based in Odisha.
 - [Electrical](https://resoline.in/electrical-utilities): Industrial motors, VFD speed controllers, soft starters, MCC and PCC panels, online UPS and power quality equipment, supplied and wired by Resoline Techbis.
-- [Utilities](https://resoline.in/utility-systems): Pumps, fans, blowers, compressed air, cooling water and valves for plants in Odisha, supplied, automated and maintained to use less power.
+- [Utilities](https://resoline.in/utility-systems): Pumps, fans, blowers, compressed air, cooling water and valves for plants across India, supplied, automated and maintained to use less power.
 - [Water and environment](https://resoline.in/environmental-solutions): Water treatment plants (RO, DM, softener) and wastewater plants (ETP, STP, ZLD), designed, built and maintained, with resins, membranes and chemicals.
-- [Audits and AMC](https://resoline.in/consultation): Energy audits, calibration, testing and commissioning, retrofits and annual maintenance contracts (AMC) for plants in Odisha, Jharkhand and Chhattisgarh.
+- [Audits and AMC](https://resoline.in/consultation): Energy audits, calibration, testing and commissioning, retrofits and annual maintenance contracts (AMC) for plants across India, from a team based in Odisha.
 
 ## Industries
 
-- [Steel, mining and metals](https://resoline.in/steel-mining): Motor control panels, pump and furnace automation, flow metering and water treatment for steel, sponge iron, mining and metal plants in Odisha.
-- [Power and utilities](https://resoline.in/power-utilities): Boiler feed water treatment, steam and flow metering, motor panels, UPS and SCADA monitoring for captive power plants and utility teams in Odisha.
-- [Food, dairy and beverages](https://resoline.in/food-beverage): Dosing and temperature control, flow meters, process water and effluent treatment for dairies, breweries, rice, cashew, seafood and other food plants in Odisha.
-- [Hotels, hospitals and campuses](https://resoline.in/hospitals-hotels): Water softening, RO, sewage treatment, booster pumps, power panels and yearly maintenance for hospitals, hotels, colleges and campuses in Odisha.
+- [Steel, mining and metals](https://resoline.in/steel-mining): Motor control panels, pump and furnace automation, flow metering and water treatment for steel, sponge iron, mining and metal plants across India.
+- [Power and utilities](https://resoline.in/power-utilities): Boiler feed water treatment, steam and flow metering, motor panels, UPS and SCADA monitoring for captive power plants and utility teams across India.
+- [Food, dairy and beverages](https://resoline.in/food-beverage): Dosing and temperature control, flow meters, process water and effluent treatment for dairies, breweries, rice, cashew, seafood and other food plants across India.
+- [Hotels, hospitals and campuses](https://resoline.in/hospitals-hotels): Water softening, RO, sewage treatment, booster pumps, power panels and yearly maintenance for hospitals, hotels, colleges and campuses across India.
 
 ## Company
 
 - [What we do](https://resoline.in/what-we-do): Six kinds of work from one team in Bhubaneswar: automation, instrumentation, electrical, utilities, water treatment, and audits with yearly maintenance.
 - [Products](https://resoline.in/products): PLC, HMI, SCADA, VFD, servo, flow meters, level and pressure instruments, motors, SMPS and UPS, supplied, installed and serviced from Bhubaneswar.
-- [About us](https://resoline.in/about): Resoline Techbis is a Bhubaneswar engineering company, started in 2018, serving plants across Odisha, Jharkhand and Chhattisgarh.
+- [About us](https://resoline.in/about): Resoline Techbis is a Bhubaneswar engineering company, started in 2018, based in Odisha and serving plants across India.
 - [Contact](https://resoline.in/contact): Call or WhatsApp +91 6370953100 or email Resoline Techbis in Bhubaneswar for quotes on automation, instruments, motors, water treatment, audits and AMC.

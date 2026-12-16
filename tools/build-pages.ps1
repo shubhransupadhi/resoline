@@ -50,7 +50,7 @@ $year = (Get-Date).Year
 
 # Facts for search engines and AI assistants. Only put confirmed details here.
 $site = 'https://resoline.in'
-$areas = @('Odisha', 'Jharkhand', 'Chhattisgarh')
+$areas = @('India')
 $labels = [ordered]@{
   'index' = 'Home'; 'what-we-do' = 'What we do'; 'automation' = 'Automation'; 'instrumentation' = 'Instrumentation'
   'electrical-utilities' = 'Electrical'; 'utility-systems' = 'Utilities'; 'environmental-solutions' = 'Water and environment'
@@ -69,7 +69,7 @@ $company = [ordered]@{
   description = 'Engineering company in Bhubaneswar that supplies, installs and maintains industrial automation, instrumentation, electrical, utility and water treatment systems.'
   email = 'info@resoline.in'; telephone = '+916370953100'
   address = [ordered]@{ '@type' = 'PostalAddress'; streetAddress = '1582, Bhaktamadu Nagar, Gandamunda'; addressLocality = 'Bhubaneswar'; addressRegion = 'Odisha'; postalCode = '751030'; addressCountry = 'IN' }
-  areaServed = @($areas | ForEach-Object { [ordered]@{ '@type' = 'State'; name = $_ } })
+  areaServed = @($areas | ForEach-Object { [ordered]@{ '@type' = 'Country'; name = $_ } })
   knowsAbout = @($services.Values)
 }
 function Get-PlainText($html) { [Net.WebUtility]::HtmlDecode(([regex]::Replace($html, '<[^>]+>', ''))).Trim() }
@@ -150,7 +150,7 @@ $link = { param($n) "- [$($labels[$n])]($site/$n): $($pages[$n]['description'])"
 $llms = @"
 # Resoline Techbis
 
-> $($company.description) Started in 2018. Works across Odisha, Jharkhand and Chhattisgarh.
+> $($company.description) Started in 2018. Based in Odisha, works across India.
 
 - Legal name: $($company.legalName)
 - Address: 1582, Bhaktamadu Nagar, Gandamunda, Bhubaneswar, Odisha 751030, India
