@@ -20,6 +20,7 @@ $mimeTypes = @{
     ".webp" = "image/webp"
     ".svg"  = "image/svg+xml"
     ".pdf"  = "application/pdf"
+    ".mp4"  = "video/mp4"
 }
 
 try {
@@ -70,8 +71,23 @@ try {
                 $contentType = if ($mimeTypes.ContainsKey($ext)) { $mimeTypes[$ext] } else { "application/octet-stream" }
                 $bytes = [System.IO.File]::ReadAllBytes($filePath)
                 $response.ContentType = $contentType
-                $response.ContentLength64 = $bytes.Length
                 $response.StatusCode = 200
+                # Videos ask for part of the file, so they can loop and skip.
+                if ($ext -eq ".mp4") {
+                    $response.AddHeader("Accept-Ranges", "bytes")
+                    if ($request.Headers["Range"] -match '^bytes=(\d+)-(\d*)$' -and [long]$Matches[1] -lt $bytes.Length) {
+                        $total = $bytes.Length; $from = [int]$Matches[1]
+                        $to = if ($Matches[2]) { [Math]::Min([int]$Matches[2], $total - 1) } else { $total - 1 }
+                        if ($to -ge $from) {
+                            $part = New-Object byte[] ($to - $from + 1)
+                            [Array]::Copy($bytes, $from, $part, 0, $part.Length)
+                            $bytes = $part
+                            $response.StatusCode = 206
+                            $response.AddHeader("Content-Range", "bytes $from-$to/$total")
+                        }
+                    }
+                }
+                $response.ContentLength64 = $bytes.Length
                 if ($request.HttpMethod -ne "HEAD") {
                     $response.OutputStream.Write($bytes, 0, $bytes.Length)
                 }
