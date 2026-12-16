@@ -318,14 +318,14 @@ button { font: inherit; }
   transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .3s var(--ease);
 }
 a.card { text-decoration: none; }
-a.card:hover, .card--hover:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #CDD5E1; }
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #CDD5E1; }
 .card__icon {
   width: 48px; height: 48px; border-radius: var(--r-xl); display: flex; align-items: center; justify-content: center;
   background: var(--surface-3); color: var(--navy);
 }
 .card__media { margin: calc(var(--s-300) * -1) calc(var(--s-300) * -1) var(--s-100); aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r-2xl) var(--r-2xl) 0 0; background: var(--surface-3); }
 .card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
-a.card:hover .card__media img { transform: scale(1.04); }
+.card:hover .card__media img { transform: scale(1.04); }
 .card h3 { font-size: 20px; line-height: 28px; font-weight: 600; }
 .card p { font-size: 14px; line-height: 20px; color: var(--ink-3); }
 .card .link-arrow { margin-top: auto; padding-top: var(--s-75); }
@@ -689,22 +689,22 @@ html:not(.no-js):not(.motion-done) .hero__proof { animation-delay: .66s; }
 @media (max-width: 900px) { .product-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-200); } .industry-grid { grid-template-columns: 1fr; } .industry { height: 320px; } }
 @media (prefers-reduced-motion: reduce) { .hero__slides img, .industry img { transition: none !important; } }
 
-/* Old homepage frame: a dark page with the hero and every section as a rounded panel. */
-#main:has(> .hero--home) { background: #071124; padding: 12px 12px 1px; }
-#main:has(> .hero--home) > :is(section, div.section) { border-radius: 32px; margin-bottom: 12px; overflow: hidden; }
-#main:has(> .hero--home) > :is(.section, .tagline):not(.section--alt, .section--navy) { background: var(--surface); }
+/* One frame for every page: a dark page with the banner and every section as a rounded panel. */
+#main { background: #071124; padding: 12px 12px 1px; }
+#main > :is(section, div.section) { border-radius: 32px; margin-bottom: 12px; overflow: hidden; }
+#main > :is(.section, .tagline):not(.section--alt, .section--navy) { background: var(--surface); }
 .hero--home { min-height: calc(100vh - 24px); border: 1px solid rgba(255,255,255,.1); }
 /* Old section heading: title on the left, explanation on the right. */
 @media (min-width: 900px) {
-  #main:has(> .hero--home) .section-head:not(.section-head--center) { max-width: none; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: var(--s-600); align-items: end; }
-  #main:has(> .hero--home) .section-head:not(.section-head--center) :is(.eyebrow, h2) { grid-column: 1; }
-  #main:has(> .hero--home) .section-head:not(.section-head--center) p { grid-column: 2; margin: 0; }
+  #main .section-head:not(.section-head--center) { max-width: none; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: var(--s-600); align-items: end; }
+  #main .section-head:not(.section-head--center) :is(.eyebrow, h2) { grid-column: 1; }
+  #main .section-head:not(.section-head--center) p { grid-column: 2; margin: 0; }
 }
 .tag b { color: #4B7A14; margin-right: 4px; font-variant-numeric: tabular-nums; }
 .product-tile[hidden] { display: none; }
 @media (max-width: 640px) {
-  #main:has(> .hero--home) { padding: 8px 8px 1px; }
-  #main:has(> .hero--home) > :is(section, div.section) { border-radius: 24px; margin-bottom: 8px; }
+  #main { padding: 8px 8px 1px; }
+  #main > :is(section, div.section) { border-radius: 24px; margin-bottom: 8px; }
   #homeFilters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   #homeFilters .cat-tab { flex: none; min-height: 44px; }
   .product-row { display: flex; overflow-x: auto; scroll-snap-type: x proximity; }
@@ -712,3 +712,18 @@ html:not(.no-js):not(.motion-done) .hero__proof { animation-delay: .66s; }
 }
 .section--navy .form-card h3 { color: var(--ink); }
 @media (min-width: 769px) { .hero--home { padding-top: 112px; padding-bottom: 24px; } .hero--home .hero__proof { margin-top: var(--s-400); } }
+
+/* ---------- Inner pages: the same building blocks everywhere ---------- */
+#main > .page-banner { border: 1px solid rgba(255,255,255,.1); padding-bottom: var(--s-800); }
+.eyebrow + :is(h1, h2) { margin-top: 12px; }
+#main > [id] { scroll-margin-top: 72px; }
+.section:not(.section--navy) .cta-split h2 { color: var(--ink); }
+.card__media--art { display: flex; align-items: center; justify-content: center; background: var(--navy); }
+.card__media--art svg { width: 108px; height: 108px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.card__media--art .g { stroke: #9AD54A; }
+.prod-card__img-wrap { margin: calc(var(--s-300) * -1) calc(var(--s-300) * -1) var(--s-100); border-radius: var(--r-2xl) var(--r-2xl) 0 0; }
+.prod-card__img { width: 100%; height: 100%; object-fit: cover; }
+.prod-card > div:not([class]) { flex: 1; }
+.legal { max-width: 808px; display: grid; gap: var(--s-400); }
+.legal p { margin-top: var(--s-75); color: var(--ink-3); }
+@media (max-width: 640px) { #main .container { padding-left: 16px; padding-right: 16px; } #main > .page-banner { padding-bottom: var(--s-600); } .page-banner__actions .btn { flex: 1 1 100%; } }

@@ -36,8 +36,8 @@
           <div class="rh__title">What We Do</div>
           <a href="automation.html" class="rh__link">Automation <small>PLC, HMI, VFD, SCADA</small></a>
           <a href="instrumentation.html" class="rh__link">Instrumentation <small>Flow, level, pressure</small></a>
-          <a href="electrical-utilities.html" class="rh__link">Electrical and Utilities <small>Motors, drives, panels</small></a>
-          <a href="utility-systems.html" class="rh__link">Utility Systems <small>Pumps, fans, air</small></a>
+          <a href="electrical-utilities.html" class="rh__link">Electrical <small>Motors, drives, panels</small></a>
+          <a href="utility-systems.html" class="rh__link">Utilities <small>Pumps, fans, air</small></a>
           <a href="environmental-solutions.html" class="rh__link">Water and Environment <small>RO, DM, ETP, STP</small></a>
           <a href="consultation.html" class="rh__link">Audits and AMC <small>Checkups, maintenance</small></a>
           <a href="what-we-do.html" class="rh__foot"><span class="rh__dot"></span>See all our work</a>
@@ -109,16 +109,85 @@
 </div>
 
 <main id="main">
-<section class="notfound">
+<section class="page-banner">
+    <img class="page-banner__img" src="assets/photos/storage-tanks-aerial.jpg" alt="" fetchpriority="high"/>
     <div class="container">
-      <div class="notfound__code" aria-hidden="true">404</div>
-      <h1 class="heading-3" style="margin-top:16px">This page does not exist</h1>
-      <p class="muted" style="margin-top:16px;max-width:560px;font-size:18px;line-height:28px">The link may be old or mistyped. Here are the places most people are looking for.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px">
-        <a href="index.html" class="btn btn-primary">Go to the home page</a>
-        <a href="what-we-do.html" class="btn btn-secondary">What we do</a>
-        <a href="products.html" class="btn btn-secondary">Products</a>
-        <a href="contact.html" class="btn btn-secondary">Contact us</a>
+      <nav class="page-banner__crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Page not found</span></nav>
+      <div class="eyebrow">Page not found</div>
+      <h1 class="heading-2">This page does not exist</h1>
+      <p>The link may be old or mistyped. Start again from the home page, or pick the area you were looking for below.</p>
+      <div class="page-banner__actions">
+        <a href="index.html" class="btn btn-green">Go to the home page</a>
+        <a href="contact.html" class="btn btn-ghost-light">Contact us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">What we do</div>
+        <h2 class="heading-3">Were you looking for one of these?</h2>
+        <p>These are the six areas we work in.</p>
+      </div>
+      <div class="grid grid-3">
+        <a href="automation.html" class="card reveal">
+          <div class="card__media"><img src="assets/photos/io-modules-sm.jpg" loading="lazy" decoding="async" alt="PLC modules in a control panel"/></div>
+          <span class="tag"><b>01</b> Automation</span>
+          <h3>Control systems that run your machines</h3>
+          <p>Control panels and the small industrial computers inside them (PLC), touch screens for operators (HMI) and central monitoring (SCADA), so machines run on their own and alert you when something is wrong.</p>
+          <span class="link-arrow">Explore automation <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a href="instrumentation.html" class="card reveal">
+          <div class="card__media"><img src="assets/photos/process-structure-sm.jpg" loading="lazy" decoding="async" alt="Process pipelines with measuring instruments"/></div>
+          <span class="tag"><b>02</b> Instrumentation</span>
+          <h3>Meters that measure what flows in your pipes</h3>
+          <p>Flow meters, level sensors, pressure and temperature instruments that tell you exactly how much liquid, steam or gas is moving and how full every tank is.</p>
+          <span class="link-arrow">Explore instruments <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a href="electrical-utilities.html" class="card reveal">
+          <div class="card__media"><img src="assets/photos/mcc-lineup-sm.jpg" loading="lazy" decoding="async" alt="Motor control centre switchgear"/></div>
+          <span class="tag"><b>03</b> Electrical</span>
+          <h3>Motors, drives and power panels</h3>
+          <p>Motors, speed controllers (VFD) that cut electricity bills on pumps and fans, starter panels and power distribution, supplied and wired by our team.</p>
+          <span class="link-arrow">Explore electrical <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a href="environmental-solutions.html" class="card reveal">
+          <div class="card__media"><img src="assets/photos/stp-green-aerial-sm.jpg" loading="lazy" decoding="async" alt="Aerial view of a wastewater treatment plant"/></div>
+          <span class="tag"><b>04</b> Water and environment</span>
+          <h3>Clean water in, safe water out</h3>
+          <p>Plants that purify water for boilers and production (RO, DM, softener) and plants that clean used water before it leaves your site (ETP, STP), plus the chemicals and resins they need.</p>
+          <span class="link-arrow">Explore water treatment <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a href="utility-systems.html" class="card reveal">
+          <div class="card__media"><img src="assets/photos/evaporator-plant-sm.jpg" loading="lazy" decoding="async" alt="Process plant with pipework and vessels"/></div>
+          <span class="tag"><b>05</b> Utilities</span>
+          <h3>Pumps, fans, air and valves</h3>
+          <p>The background equipment every plant needs: pumps and booster sets, fans and blowers, compressed air, cooling water and valves, set up to use less energy.</p>
+          <span class="link-arrow">Explore utilities <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a href="consultation.html" class="card reveal">
+          <div class="card__media"><img src="assets/photos/water-testing-sm.jpg" loading="lazy" decoding="async" alt="Engineer testing water samples"/></div>
+          <span class="tag"><b>06</b> Audits and AMC</span>
+          <h3>Checkups, repairs and yearly maintenance</h3>
+          <p>Energy audits that show where power is wasted, instrument calibration, testing new installations, and annual maintenance contracts so breakdowns are handled fast.</p>
+          <span class="link-arrow">Explore services <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h2 class="heading-4">Not sure what you need?</h2>
+          <p>Tell us what is happening at your plant. An engineer will call you back, visit if needed, and suggest the simplest fix.</p>
+        </div>
+        <div class="cta-band__actions">
+          <a href="contact.html#quote" class="btn btn-green btn-lg">Request a quote</a>
+          <a href="tel:+916370953100" class="btn btn-ghost-light btn-lg">Call +91 6370953100</a>
+        </div>
       </div>
     </div>
   </section>
@@ -137,8 +206,8 @@
         <ul>
           <li><a href="automation.html">Automation</a></li>
           <li><a href="instrumentation.html">Instrumentation</a></li>
-          <li><a href="electrical-utilities.html">Electrical and utilities</a></li>
-          <li><a href="utility-systems.html">Utility systems</a></li>
+          <li><a href="electrical-utilities.html">Electrical</a></li>
+          <li><a href="utility-systems.html">Utilities</a></li>
           <li><a href="environmental-solutions.html">Water and environment</a></li>
           <li><a href="consultation.html">Audits and AMC</a></li>
         </ul>

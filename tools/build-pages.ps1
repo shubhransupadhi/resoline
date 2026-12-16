@@ -12,6 +12,9 @@
     -->
   followed by the page's <main> content.
 
+  Every inner page follows the same order: banner, why it matters, the cards,
+  {{how_we_work}}, good to know, questions, {{cta_band}}. Keep new pages to it.
+
   Run from the repo root:   powershell -ExecutionPolicy Bypass -File tools\build-pages.ps1
   The generated <name>.html files in the repo root are what gets deployed.
 #>
@@ -25,6 +28,8 @@ $nav = Read-Text "$Root\src\partials\nav.html"
 $footer = Read-Text "$Root\src\partials\footer.html"
 $quoteForm = (Read-Text "$Root\src\partials\quote-form.html").TrimEnd()
 $ctaBand = (Read-Text "$Root\src\partials\cta-band.html").TrimEnd()
+$serviceCards = (Read-Text "$Root\src\partials\service-cards.html").TrimEnd()
+$howWeWork = (Read-Text "$Root\src\partials\how-we-work.html").TrimEnd()
 $year = (Get-Date).Year
 
 Get-ChildItem "$Root\src\pages\*.html" | ForEach-Object {
@@ -35,7 +40,7 @@ Get-ChildItem "$Root\src\pages\*.html" | ForEach-Object {
   foreach ($line in $m.Groups[1].Value -split "`n") {
     if ($line -match '^\s*(\w+)\s*:\s*(.*?)\s*$') { $meta[$Matches[1]] = $Matches[2] }
   }
-  $body = $raw.Substring($m.Length).TrimEnd().Replace('{{quote_form}}', $quoteForm).Replace('{{cta_band}}', $ctaBand)
+  $body = $raw.Substring($m.Length).TrimEnd().Replace('{{quote_form}}', $quoteForm).Replace('{{cta_band}}', $ctaBand).Replace('{{service_cards}}', $serviceCards).Replace('{{how_we_work}}', $howWeWork)
   $name = $_.BaseName
   $slug = if ($name -eq 'index') { '' } else { $name }
   $scripts = @($meta['scripts'] -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })

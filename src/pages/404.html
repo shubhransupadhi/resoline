@@ -5,16 +5,29 @@ nav: none
 robots: noindex
 scripts:
 -->
-  <section class="notfound">
+  <section class="page-banner">
+    <img class="page-banner__img" src="assets/photos/storage-tanks-aerial.jpg" alt="" fetchpriority="high"/>
     <div class="container">
-      <div class="notfound__code" aria-hidden="true">404</div>
-      <h1 class="heading-3" style="margin-top:16px">This page does not exist</h1>
-      <p class="muted" style="margin-top:16px;max-width:560px;font-size:18px;line-height:28px">The link may be old or mistyped. Here are the places most people are looking for.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px">
-        <a href="index.html" class="btn btn-primary">Go to the home page</a>
-        <a href="what-we-do.html" class="btn btn-secondary">What we do</a>
-        <a href="products.html" class="btn btn-secondary">Products</a>
-        <a href="contact.html" class="btn btn-secondary">Contact us</a>
+      <nav class="page-banner__crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Page not found</span></nav>
+      <div class="eyebrow">Page not found</div>
+      <h1 class="heading-2">This page does not exist</h1>
+      <p>The link may be old or mistyped. Start again from the home page, or pick the area you were looking for below.</p>
+      <div class="page-banner__actions">
+        <a href="index.html" class="btn btn-green">Go to the home page</a>
+        <a href="contact.html" class="btn btn-ghost-light">Contact us</a>
       </div>
     </div>
   </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">What we do</div>
+        <h2 class="heading-3">Were you looking for one of these?</h2>
+        <p>These are the six areas we work in.</p>
+      </div>
+      {{service_cards}}
+    </div>
+  </section>
+
+  {{cta_band}}

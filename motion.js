@@ -28,7 +28,7 @@
 
   // Glowing Effect: cards track the pointer so a coloured edge follows it.
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.querySelectorAll('.grid > .card, .product-tile').forEach(function (c) {
+    document.querySelectorAll('.grid > .card, .prod-card, .product-tile').forEach(function (c) {
       c.classList.add('glow');
       c.addEventListener('pointermove', function (e) {
         var r = c.getBoundingClientRect();
