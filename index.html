@@ -109,22 +109,41 @@
 </div>
 
 <main id="main">
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero hero--home" aria-labelledby="hero-title">
     <img class="hero__bg" src="assets/photos/water-treatment-aerial.jpg" srcset="assets/photos/water-treatment-aerial-sm.jpg 800w, assets/photos/water-treatment-aerial.jpg 1440w" sizes="100vw" alt="" fetchpriority="high"/>
+    <div class="hero__slides" id="heroSlides" aria-hidden="true"></div>
     <div class="hero__shade"></div>
     <div class="container">
-      <div class="hero__badge"><i></i>Bhubaneswar, serving Eastern India since 2018</div>
+      <div class="hero__cols"><div>
+      <div class="hero__badge"><i></i>Precision in every solution, since 2018</div>
       <h1 id="hero-title" class="heading-1">We keep factories running,<br/>measured and supplied with clean water</h1>
       <p class="hero__sub">Resoline Techbis supplies, installs and maintains the control panels, measuring instruments, motors and water treatment plants your plant depends on. One team, from first visit to yearly maintenance.</p>
       <div class="hero__cta">
         <a href="#quote" class="btn btn-primary btn-lg">Request a quote</a>
         <a href="#services" class="btn btn-ghost-light btn-lg">See what we do</a>
       </div>
+      </div>
+      <aside class="work-card" aria-label="What we do">
+        <div class="work-card__head">What we do</div>
+        <div class="work-card__list">
+          <details name="work" open><summary><span>01</span>Automation</summary><p>Control panels, operator touch screens and central monitoring that run your machines (PLC, HMI, SCADA).</p><a class="link-arrow" href="automation.html">Explore automation <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></details>
+          <details name="work"><summary><span>02</span>Instrumentation</summary><p>Meters and sensors for flow, level, pressure and temperature.</p><a class="link-arrow" href="instrumentation.html">Explore instruments <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></details>
+          <details name="work"><summary><span>03</span>Electrical</summary><p>Motors, speed controllers (VFD), starter panels and power distribution.</p><a class="link-arrow" href="electrical-utilities.html">Explore electrical <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></details>
+          <details name="work"><summary><span>04</span>Utilities</summary><p>Pumps, fans, compressed air, cooling water and valves.</p><a class="link-arrow" href="utility-systems.html">Explore utilities <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></details>
+          <details name="work"><summary><span>05</span>Water and environment</summary><p>Plants that purify water (RO, DM) and plants that clean used water (ETP, STP).</p><a class="link-arrow" href="environmental-solutions.html">Explore water treatment <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></details>
+          <details name="work"><summary><span>06</span>Audits and AMC</summary><p>Energy audits, calibration, testing and yearly maintenance contracts.</p><a class="link-arrow" href="consultation.html">Explore services <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></details>
+        </div>
+      </aside></div>
       <div class="hero__proof">
         <div><strong>2018</strong><span>Serving industry since</span></div>
         <div><strong class="counter" data-to="3" data-suffix=" states">3 states</strong><span>Odisha, Jharkhand, Chhattisgarh</span></div>
         <div><strong class="counter" data-to="20" data-suffix="+ years">20+ years</strong><span>Team experience</span></div>
         <div><strong>Mitsubishi · Delta · Ion Exchange</strong><span>Brands we work with</span></div>
+      </div>
+      <div class="hero__ctl" id="heroCtl" hidden>
+        <span id="heroCaption">Water treatment plants</span>
+        <div class="hero__dots" id="heroDots"></div>
+        <button type="button" id="heroPause" aria-label="Pause slideshow"></button>
       </div>
     </div>
   </section>
@@ -205,7 +224,7 @@
           <span class="link-arrow">Explore water treatment <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a href="utility-systems.html" class="card reveal">
-          <div class="card__media"><img src="assets/photos/pump-motor-sm.jpg" loading="lazy" decoding="async" alt="Industrial pump and motor set"/></div>
+          <div class="card__media"><img src="assets/photos/evaporator-plant-sm.jpg" loading="lazy" decoding="async" alt="Process plant with pipework and vessels"/></div>
           <span class="tag">Utilities</span>
           <h3>Pumps, fans, air and valves</h3>
           <p>The background equipment every plant needs: pumps and booster sets, fans and blowers, compressed air, cooling water and valves, set up to use less energy.</p>
@@ -222,18 +241,64 @@
     </div>
   </section>
 
-  <section class="section--tight" aria-label="Our work in pictures" style="padding-bottom:0">
-    <div class="photo-strip">
-      <div class="photo-strip__track">
-        <figure><img src="assets/photos/mcc-lineup-sm.jpg" loading="lazy" alt="Motor control panels"/><figcaption>Motor control panels</figcaption></figure>
-        <figure><img src="assets/photos/clarifier-closeup-sm.jpg" loading="lazy" alt="Clarifier in a treatment plant"/><figcaption>Wastewater treatment</figcaption></figure>
-        <figure><img src="assets/photos/io-modules-sm.jpg" loading="lazy" alt="PLC modules"/><figcaption>PLC automation</figcaption></figure>
-        <figure><img src="assets/photos/evaporator-plant-sm.jpg" loading="lazy" alt="Evaporator plant"/><figcaption>Process plants</figcaption></figure>
-        <figure><img src="assets/photos/pump-hose-sm.jpg" loading="lazy" alt="Pump set"/><figcaption>Pumps and utilities</figcaption></figure>
-        <figure><img src="assets/photos/stp-green-aerial-sm.jpg" loading="lazy" alt="Sewage treatment plant"/><figcaption>Sewage treatment</figcaption></figure>
-        <figure><img src="assets/photos/drive-repair-sm.jpg" loading="lazy" alt="Drive repair"/><figcaption>Repairs and service</figcaption></figure>
-        <figure><img src="assets/photos/chemical-barrels-sm.jpg" loading="lazy" alt="Treatment chemicals"/><figcaption>Treatment chemicals</figcaption></figure>
+  <section class="section section--navy" aria-labelledby="viewer-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Look inside a plant</div>
+        <h2 id="viewer-title" class="heading-3" style="margin-top:12px">Pick a system and see what it does</h2>
       </div>
+      <div class="viewer reveal" id="plantViewer">
+        <div class="viewer__tabs" role="tablist" aria-label="Plant systems">
+          <button type="button" role="tab" id="pv-tab-0" aria-controls="pv-0" aria-selected="true" tabindex="0"><strong>Control panels</strong><span>The brain of the plant</span></button>
+          <button type="button" role="tab" id="pv-tab-1" aria-controls="pv-1" aria-selected="false" tabindex="-1"><strong>Monitoring room</strong><span>See everything in one place</span></button>
+          <button type="button" role="tab" id="pv-tab-2" aria-controls="pv-2" aria-selected="false" tabindex="-1"><strong>Power and motor panels</strong><span>Safe power to every motor</span></button>
+          <button type="button" role="tab" id="pv-tab-3" aria-controls="pv-3" aria-selected="false" tabindex="-1"><strong>Pumps and utilities</strong><span>Keeps water and air moving</span></button>
+          <button type="button" role="tab" id="pv-tab-4" aria-controls="pv-4" aria-selected="false" tabindex="-1"><strong>Water treatment</strong><span>Clean in, safe out</span></button>
+        </div>
+        <div class="viewer__stage">
+          <div class="viewer__panel is-active" role="tabpanel" id="pv-0" aria-labelledby="pv-tab-0">
+            <img src="assets/photos/io-modules-sm.jpg" loading="lazy" decoding="async" alt="PLC modules wired inside a control panel"/>
+            <div class="viewer__info"><h3>Control panels and PLCs</h3><p>Small industrial computers read the sensors, decide what should happen next and switch machines on and off. Operators see it all on a touch screen.</p><ul><li>PLC</li><li>HMI</li><li>Wiring and testing</li></ul><a class="btn btn-primary" href="automation.html">See how it works</a></div>
+          </div>
+          <div class="viewer__panel" role="tabpanel" id="pv-1" aria-labelledby="pv-tab-1">
+            <img src="assets/scada.jpg" loading="lazy" decoding="async" alt="Control room with monitoring screens"/>
+            <div class="viewer__info"><h3>Central monitoring (SCADA)</h3><p>Every tank level, motor and alarm appears on one screen, with past readings saved, so problems are noticed early.</p><ul><li>SCADA</li><li>Alarms</li><li>Reports</li></ul><a class="btn btn-primary" href="automation.html">See how it works</a></div>
+          </div>
+          <div class="viewer__panel" role="tabpanel" id="pv-2" aria-labelledby="pv-tab-2">
+            <img src="assets/photos/mcc-lineup-sm.jpg" loading="lazy" decoding="async" alt="Row of blue motor control panels"/>
+            <div class="viewer__info"><h3>Motor control centres</h3><p>Panels that start, protect and control motors from one place. Adding speed controllers helps pumps and fans use less electricity.</p><ul><li>MCC</li><li>VFD</li><li>Starters</li></ul><a class="btn btn-primary" href="electrical-utilities.html">See how it works</a></div>
+          </div>
+          <div class="viewer__panel" role="tabpanel" id="pv-3" aria-labelledby="pv-tab-3">
+            <img src="assets/photos/evaporator-plant-sm.jpg" loading="lazy" decoding="async" alt="Process plant with pipework and vessels"/>
+            <div class="viewer__info"><h3>Pumps, fans and compressed air</h3><p>The background equipment that moves water and air around your site, matched to the load so it does not waste power.</p><ul><li>Pumps</li><li>Fans and blowers</li><li>Valves</li></ul><a class="btn btn-primary" href="utility-systems.html">See how it works</a></div>
+          </div>
+          <div class="viewer__panel" role="tabpanel" id="pv-4" aria-labelledby="pv-tab-4">
+            <img src="assets/photos/clarifier-closeup-sm.jpg" loading="lazy" decoding="async" alt="Clarifier at a water treatment plant"/>
+            <div class="viewer__info"><h3>Water and wastewater plants</h3><p>We purify water for boilers and production, and clean used water before it is reused or leaves your site.</p><ul><li>RO and DM</li><li>ETP</li><li>STP</li></ul><a class="btn btn-primary" href="environmental-solutions.html">See how it works</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="products-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Products</div>
+        <h2 id="products-title" class="heading-3" style="margin-top:12px">Equipment we supply</h2>
+        <p>A few of the 22 products in our catalogue.</p>
+      </div>
+      <div class="product-row reveal">
+        <a class="product-tile" href="products.html"><img src="plc.jpg" loading="lazy" decoding="async" alt=""/><span>PLC</span></a>
+        <a class="product-tile" href="products.html"><img src="plc%20pannel.jpg" loading="lazy" decoding="async" alt=""/><span>Control panel</span></a>
+        <a class="product-tile" href="products.html"><img src="variable%20frequency%20drive.jpg" loading="lazy" decoding="async" alt=""/><span>Speed controller (VFD)</span></a>
+        <a class="product-tile" href="products.html"><img src="servo%20motor.jpg" loading="lazy" decoding="async" alt=""/><span>Servo motor</span></a>
+        <a class="product-tile" href="products.html"><img src="e.m%20flow%20meter.jpg" loading="lazy" decoding="async" alt=""/><span>Flow meter</span></a>
+        <a class="product-tile" href="products.html"><img src="ultrasonic%20level%20transmitter.jpg" loading="lazy" decoding="async" alt=""/><span>Level sensor</span></a>
+        <a class="product-tile" href="products.html"><img src="pressure%20transmitter.jpg" loading="lazy" decoding="async" alt=""/><span>Pressure transmitter</span></a>
+        <a class="product-tile" href="products.html"><img src="hmi.jpg" loading="lazy" decoding="async" alt=""/><span>Operator screen (HMI)</span></a>
+      </div>
+      <a href="products.html" class="btn btn-primary" style="margin-top:32px">See all products</a>
     </div>
   </section>
 
@@ -268,6 +333,11 @@
         <div class="pill-cloud">
           <span>Steel and sponge iron</span><span>Power</span><span>Mining and metals</span><span>Food processing</span><span>Rice and cashew</span><span>Shrimp and seafood</span><span>Dairy</span><span>Beverages, breweries and distilleries</span><span>Edible oil refineries</span><span>Animal feed</span><span>Paper</span><span>Plastics and packaging</span><span>Hotels</span><span>Hospitals</span><span>Colleges and institutions</span>
         </div>
+      </div>
+      <div class="industry-grid reveal">
+        <figure class="industry"><img src="assets/photos/mcc-switchgear-sm.jpg" loading="lazy" decoding="async" alt=""/><figcaption><h3>Steel, power and mining</h3><p>Motor panels, furnace and pump automation, and water treatment for round-the-clock plants.</p></figcaption></figure>
+        <figure class="industry"><img src="assets/photos/process-silos-sm.jpg" loading="lazy" decoding="async" alt=""/><figcaption><h3>Food, dairy and beverages</h3><p>Accurate flow and temperature control, clean process water and wastewater treatment.</p></figcaption></figure>
+        <figure class="industry"><img src="assets/photos/stp-green-aerial-sm.jpg" loading="lazy" decoding="async" alt=""/><figcaption><h3>Hospitals, hotels and campuses</h3><p>Water softening, sewage treatment, pumps and power panels that run quietly in the background.</p></figcaption></figure>
       </div>
       <div style="margin-top:64px" class="reveal">
         <p class="caption-3 muted" style="margin-bottom:16px">Brands we supply and service</p>
@@ -562,5 +632,6 @@
 <script src="api-service.js" defer></script>
 <script src="contact-form.js" defer></script>
 <script src="reviews.js" defer></script>
+<script src="home.js" defer></script>
 </body>
 </html>

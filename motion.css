@@ -5,7 +5,10 @@
 /* ---------- Blur Text: headline words sharpen in one after another ---------- */
 .blur-in { animation: none !important; }
 .blur-in .bw { display: inline-block; animation: mo-blur .9s cubic-bezier(0.22,1,0.36,1) backwards; }
-@keyframes mo-blur { from { opacity: 0; filter: blur(10px); transform: translateY(14px); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes mo-blur { from { opacity: .35; filter: blur(6px); transform: translateY(14px); } to { opacity: 1; filter: none; transform: none; } }
+/* The headline must never be invisible: solid colour (clipped gradients vanish on animated words), and a hard stop at 1.8 s. */
+.hero h1.blur-in { background: none; color: #fff; }
+.motion-done .blur-in .bw { animation: none; }
 
 /* ---------- Glowing Effect: a brand-colour edge follows the pointer around each card ---------- */
 @media (hover: hover) and (pointer: fine) {
