@@ -260,9 +260,7 @@ button { font: inherit; }
 @media (max-width: 768px) { .hero__shade { background: rgba(9,26,56,.62); } }
 .hero .container { position: relative; }
 .hero h1 {
-  max-width: 680px;
-  background: linear-gradient(90deg, #FFFFFF 0%, #9B9B9B 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  max-width: 680px; color: #fff;
 }
 .hero__sub { max-width: 680px; margin-top: var(--s-300); font-size: 18px; line-height: 28px; color: rgba(255,255,255,.82); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: var(--s-100); margin-top: var(--s-500); }
