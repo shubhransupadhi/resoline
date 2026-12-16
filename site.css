@@ -663,7 +663,7 @@ html:not(.no-js):not(.motion-done) .hero__proof { animation-delay: .66s; }
 .hero__slides, .hero__slides img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero__slides img { object-fit: cover; opacity: 0; transform: scale(1.02); transition: opacity 1.6s ease, transform 8s linear; }
 .hero__slides img.is-on { opacity: 1; transform: scale(1.08); }
-.hero--home { padding-top: 128px; padding-bottom: var(--s-400); }
+.hero--home { padding-top: 128px; padding-bottom: calc(var(--s-400) + var(--lap)); }
 .hero__ctl { display: flex; align-items: center; gap: var(--s-200); margin-top: var(--s-300); font-size: 14px; line-height: 20px; color: rgba(255,255,255,.82); }
 .hero__ctl[hidden] { display: none; }
 .hero__dots { display: flex; }
@@ -689,11 +689,12 @@ html:not(.no-js):not(.motion-done) .hero__proof { animation-delay: .66s; }
 @media (max-width: 900px) { .product-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-200); } .industry-grid { grid-template-columns: 1fr; } .industry { height: 320px; } }
 @media (prefers-reduced-motion: reduce) { .hero__slides img, .industry img { transition: none !important; } }
 
-/* One frame for every page: a dark page with the banner and every section as a rounded panel. */
-#main { background: #071124; padding: 12px 12px 1px; }
-#main > :is(section, div.section) { border-radius: 32px; margin-bottom: 12px; overflow: hidden; }
+/* One flow for every page: the photo runs to the screen edges and the first section slides up over it. */
+#main { background: var(--surface); --lap: 40px; }
+#main > :is(section, div.section) { overflow: hidden; }
+#main > :is(.hero, .page-banner) + * { position: relative; z-index: 1; margin-top: calc(var(--lap) * -1); border-radius: var(--lap) var(--lap) 0 0; }
 #main > :is(.section, .tagline):not(.section--alt, .section--navy) { background: var(--surface); }
-.hero--home { min-height: calc(100vh - 24px); border: 1px solid rgba(255,255,255,.1); }
+.hero--home { min-height: calc(100vh + var(--lap)); min-height: calc(100svh + var(--lap)); }
 /* Old section heading: title on the left, explanation on the right. */
 @media (min-width: 900px) {
   #main .section-head:not(.section-head--center) { max-width: none; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: var(--s-600); align-items: end; }
@@ -703,18 +704,17 @@ html:not(.no-js):not(.motion-done) .hero__proof { animation-delay: .66s; }
 .tag b { color: #4B7A14; margin-right: 4px; font-variant-numeric: tabular-nums; }
 .product-tile[hidden] { display: none; }
 @media (max-width: 640px) {
-  #main { padding: 8px 8px 1px; }
-  #main > :is(section, div.section) { border-radius: 24px; margin-bottom: 8px; }
+  #main { --lap: 28px; }
   #homeFilters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   #homeFilters .cat-tab { flex: none; min-height: 44px; }
   .product-row { display: flex; overflow-x: auto; scroll-snap-type: x proximity; }
   .product-tile { flex: 0 0 64%; scroll-snap-align: start; }
 }
 .section--navy .form-card h3 { color: var(--ink); }
-@media (min-width: 769px) { .hero--home { padding-top: 112px; padding-bottom: 24px; } .hero--home .hero__proof { margin-top: var(--s-400); } }
+@media (min-width: 769px) { .hero--home { padding-top: 112px; padding-bottom: calc(24px + var(--lap)); } .hero--home .hero__proof { margin-top: var(--s-400); } }
 
 /* ---------- Inner pages: the same building blocks everywhere ---------- */
-#main > .page-banner { border: 1px solid rgba(255,255,255,.1); padding-bottom: var(--s-800); }
+#main > .page-banner { padding-bottom: calc(var(--s-800) + var(--lap)); }
 .eyebrow + :is(h1, h2) { margin-top: 12px; }
 #main > [id] { scroll-margin-top: 72px; }
 .section:not(.section--navy) .cta-split h2 { color: var(--ink); }
@@ -726,4 +726,4 @@ html:not(.no-js):not(.motion-done) .hero__proof { animation-delay: .66s; }
 .prod-card > div:not([class]) { flex: 1; }
 .legal { max-width: 808px; display: grid; gap: var(--s-400); }
 .legal p { margin-top: var(--s-75); color: var(--ink-3); }
-@media (max-width: 640px) { #main .container { padding-left: 16px; padding-right: 16px; } #main > .page-banner { padding-bottom: var(--s-600); } .page-banner__actions .btn { flex: 1 1 100%; } }
+@media (max-width: 640px) { #main .container { padding-left: 16px; padding-right: 16px; } #main > .page-banner { padding-bottom: calc(var(--s-600) + var(--lap)); } .page-banner__actions .btn { flex: 1 1 100%; } }
