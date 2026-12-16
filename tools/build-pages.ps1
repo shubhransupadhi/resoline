@@ -26,8 +26,9 @@ $utf8 = New-Object Text.UTF8Encoding($false)
 function Read-Text($p) { [IO.File]::ReadAllText($p, [Text.Encoding]::UTF8) }
 
 $head = Read-Text "$Root\src\partials\head.html"
-$nav = Read-Text "$Root\src\partials\nav.html"
+$nav = (Read-Text "$Root\src\partials\nav.html") + (Read-Text "$Root\src\partials\phone-bar.html")
 $footer = Read-Text "$Root\src\partials\footer.html"
+$quick = (Read-Text "$Root\src\partials\quick-contact.html").TrimEnd()
 $quoteForm = (Read-Text "$Root\src\partials\quote-form.html").TrimEnd()
 $ctaBand = (Read-Text "$Root\src\partials\cta-band.html").TrimEnd()
 $serviceCards = (Read-Text "$Root\src\partials\service-cards.html").TrimEnd()
@@ -107,7 +108,7 @@ Get-ChildItem "$Root\src\pages\*.html" | ForEach-Object {
   foreach ($line in $m.Groups[1].Value -split "`n") {
     if ($line -match '^\s*(\w+)\s*:\s*(.*?)\s*$') { $meta[$Matches[1]] = $Matches[2] }
   }
-  $body = $raw.Substring($m.Length).TrimEnd().Replace('{{quote_form}}', $quoteForm).Replace('{{cta_band}}', $ctaBand).Replace('{{service_cards}}', $serviceCards).Replace('{{how_we_work}}', $howWeWork)
+  $body = $raw.Substring($m.Length).TrimEnd().Replace('{{quote_form}}', $quoteForm).Replace('{{cta_band}}', $ctaBand).Replace('{{service_cards}}', $serviceCards).Replace('{{how_we_work}}', $howWeWork).Replace('{{quick_contact}}', $quick)
   $body = [regex]::Replace($body, '\{\{(machine|art):([\w-]+)\}\}', $drawing)
   $name = $_.BaseName
   $slug = if ($name -eq 'index') { '' } else { $name }
@@ -120,8 +121,8 @@ Get-ChildItem "$Root\src\pages\*.html" | ForEach-Object {
   $pages[$name] = $meta
 
   $h = $head.Replace('{{title}}', $meta['title']).Replace('{{description}}', $meta['description']).Replace('{{slug}}', $slug).Replace('{{extra_css}}', $extraCss + $data).Replace('{{robots}}', $robots)
-  $n = $nav
-  foreach ($k in 'what', 'water', 'products', 'about', 'contact') {
+  $n = $nav.Replace('{{quick_contact}}', $quick)
+  foreach ($k in 'home', 'what', 'water', 'products', 'about', 'contact') {
     $n = $n.Replace("{{cur_$k}}", $(if ($meta['nav'] -eq $k) { ' aria-current="page"' } else { '' }))
   }
   $quote = if ($name -in 'index', 'contact') { '#quote' } else { 'contact.html#quote' }
