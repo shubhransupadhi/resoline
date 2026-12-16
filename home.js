@@ -4,9 +4,9 @@
   var box = document.getElementById('heroSlides'), ctl = document.getElementById('heroCtl');
   if (box && ctl) {
     var small = window.innerWidth <= 800 ? '-sm' : '';
-    // Slide 0 is the photo already in the page; the rest load one at a time, just before they are needed.
-    var slides = [['', 'Water treatment plants'], ['photos/io-modules' + small, 'PLC control panels'], ['scada', 'Central monitoring (SCADA)'],
-      ['photos/mcc-lineup' + small, 'Motor control panels'], ['photos/evaporator-plant' + small, 'Pumps, pipework and utilities'], ['photos/water-testing' + small, 'Testing and maintenance']];
+    // Only wide, zoomed-out photos here: close-ups look unnatural stretched behind the headline. Slide 0 is the photo already in the page; the rest load one at a time, just before they are needed.
+    var slides = [['', 'Water treatment plants'], ['photos/evaporator-plant' + small, 'Process plants and pipework'],
+      ['photos/storage-tanks-aerial' + small, 'Storage tanks and level measurement'], ['photos/treatment-tanks-aerial' + small, 'Effluent treatment'], ['photos/stp-green-aerial' + small, 'Sewage treatment']];
     var caption = document.getElementById('heroCaption'), dots = document.getElementById('heroDots'), pause = document.getElementById('heroPause');
     var imgs = [], now = 0, timer = null;
     var paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
