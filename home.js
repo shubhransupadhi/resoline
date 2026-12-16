@@ -1,4 +1,4 @@
-/* Resoline Techbis homepage: hero slideshow and plant viewer, carried over from the original site. */
+/* Resoline Techbis homepage: hero slideshow and product filters, carried over from the original site. */
 (function () {
   'use strict';
   var box = document.getElementById('heroSlides'), ctl = document.getElementById('heroCtl');
@@ -40,22 +40,17 @@
     ctl.hidden = false; run();
   }
 
-  var viewer = document.getElementById('plantViewer');
-  if (viewer) {
-    var tabs = Array.prototype.slice.call(viewer.querySelectorAll('[role="tab"]'));
-    var pick = function (i, focus) {
-      tabs.forEach(function (t, k) {
-        t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).classList.toggle('is-active', k === i);
+  // Product filters: show one category at a time.
+  var filters = document.getElementById('homeFilters'), row = document.getElementById('homeProducts');
+  if (filters && row) {
+    filters.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      filters.querySelectorAll('button').forEach(function (x) {
+        x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', String(x === b));
       });
-      if (focus) tabs[i].focus();
-    };
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { pick(i); });
-      t.addEventListener('keydown', function (e) {
-        var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-        if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); }
-      });
+      var f = b.getAttribute('data-filter');
+      row.querySelectorAll('.product-tile').forEach(function (t) { t.hidden = f !== 'all' && t.getAttribute('data-cat') !== f; });
+      row.scrollLeft = 0;
     });
   }
 })();

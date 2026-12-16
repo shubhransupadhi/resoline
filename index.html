@@ -17,7 +17,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;display=swap"/>
 <link rel="stylesheet" href="site.css"/>
 <link rel="stylesheet" href="motion.css"/>
 <link rel="stylesheet" href="reviews.css"/>
@@ -184,86 +184,46 @@
       <div class="grid grid-3">
         <a href="automation.html" class="card reveal">
           <div class="card__media"><img src="assets/photos/io-modules-sm.jpg" loading="lazy" decoding="async" alt="PLC modules in a control panel"/></div>
-          <span class="tag">Automation</span>
+          <span class="tag"><b>01</b> Automation</span>
           <h3>Control systems that run your machines</h3>
           <p>Control panels and the small industrial computers inside them (PLC), touch screens for operators (HMI) and central monitoring (SCADA), so machines run on their own and alert you when something is wrong.</p>
           <span class="link-arrow">Explore automation <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a href="instrumentation.html" class="card reveal">
           <div class="card__media"><img src="assets/photos/process-structure-sm.jpg" loading="lazy" decoding="async" alt="Process pipelines with measuring instruments"/></div>
-          <span class="tag">Instrumentation</span>
+          <span class="tag"><b>02</b> Instrumentation</span>
           <h3>Meters that measure what flows in your pipes</h3>
           <p>Flow meters, level sensors, pressure and temperature instruments that tell you exactly how much liquid, steam or gas is moving and how full every tank is.</p>
           <span class="link-arrow">Explore instruments <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a href="electrical-utilities.html" class="card reveal">
           <div class="card__media"><img src="assets/photos/mcc-lineup-sm.jpg" loading="lazy" decoding="async" alt="Motor control centre switchgear"/></div>
-          <span class="tag">Electrical</span>
+          <span class="tag"><b>03</b> Electrical</span>
           <h3>Motors, drives and power panels</h3>
           <p>Motors, speed controllers (VFD) that cut electricity bills on pumps and fans, starter panels and power distribution, supplied and wired by our team.</p>
           <span class="link-arrow">Explore electrical <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a href="environmental-solutions.html" class="card reveal">
           <div class="card__media"><img src="assets/photos/stp-green-aerial-sm.jpg" loading="lazy" decoding="async" alt="Aerial view of a wastewater treatment plant"/></div>
-          <span class="tag">Water and environment</span>
+          <span class="tag"><b>04</b> Water and environment</span>
           <h3>Clean water in, safe water out</h3>
           <p>Plants that purify water for boilers and production (RO, DM, softener) and plants that clean used water before it leaves your site (ETP, STP), plus the chemicals and resins they need.</p>
           <span class="link-arrow">Explore water treatment <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a href="utility-systems.html" class="card reveal">
           <div class="card__media"><img src="assets/photos/evaporator-plant-sm.jpg" loading="lazy" decoding="async" alt="Process plant with pipework and vessels"/></div>
-          <span class="tag">Utilities</span>
+          <span class="tag"><b>05</b> Utilities</span>
           <h3>Pumps, fans, air and valves</h3>
           <p>The background equipment every plant needs: pumps and booster sets, fans and blowers, compressed air, cooling water and valves, set up to use less energy.</p>
           <span class="link-arrow">Explore utilities <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a href="consultation.html" class="card reveal">
           <div class="card__media"><img src="assets/photos/water-testing-sm.jpg" loading="lazy" decoding="async" alt="Engineer testing water samples"/></div>
-          <span class="tag">Audits and AMC</span>
+          <span class="tag"><b>06</b> Audits and AMC</span>
           <h3>Checkups, repairs and yearly maintenance</h3>
           <p>Energy audits that show where power is wasted, instrument calibration, testing new installations, and annual maintenance contracts so breakdowns are handled fast.</p>
           <span class="link-arrow">Explore services <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--navy" aria-labelledby="viewer-title">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="eyebrow">Look inside a plant</div>
-        <h2 id="viewer-title" class="heading-3" style="margin-top:12px">Pick a system and see what it does</h2>
-      </div>
-      <div class="viewer reveal" id="plantViewer">
-        <div class="viewer__tabs" role="tablist" aria-label="Plant systems">
-          <button type="button" role="tab" id="pv-tab-0" aria-controls="pv-0" aria-selected="true" tabindex="0"><strong>Control panels</strong><span>The brain of the plant</span></button>
-          <button type="button" role="tab" id="pv-tab-1" aria-controls="pv-1" aria-selected="false" tabindex="-1"><strong>Monitoring room</strong><span>See everything in one place</span></button>
-          <button type="button" role="tab" id="pv-tab-2" aria-controls="pv-2" aria-selected="false" tabindex="-1"><strong>Power and motor panels</strong><span>Safe power to every motor</span></button>
-          <button type="button" role="tab" id="pv-tab-3" aria-controls="pv-3" aria-selected="false" tabindex="-1"><strong>Pumps and utilities</strong><span>Keeps water and air moving</span></button>
-          <button type="button" role="tab" id="pv-tab-4" aria-controls="pv-4" aria-selected="false" tabindex="-1"><strong>Water treatment</strong><span>Clean in, safe out</span></button>
-        </div>
-        <div class="viewer__stage">
-          <div class="viewer__panel is-active" role="tabpanel" id="pv-0" aria-labelledby="pv-tab-0">
-            <img src="assets/photos/io-modules-sm.jpg" loading="lazy" decoding="async" alt="PLC modules wired inside a control panel"/>
-            <div class="viewer__info"><h3>Control panels and PLCs</h3><p>Small industrial computers read the sensors, decide what should happen next and switch machines on and off. Operators see it all on a touch screen.</p><ul><li>PLC</li><li>HMI</li><li>Wiring and testing</li></ul><a class="btn btn-primary" href="automation.html">See how it works</a></div>
-          </div>
-          <div class="viewer__panel" role="tabpanel" id="pv-1" aria-labelledby="pv-tab-1">
-            <img src="assets/scada.jpg" loading="lazy" decoding="async" alt="Control room with monitoring screens"/>
-            <div class="viewer__info"><h3>Central monitoring (SCADA)</h3><p>Every tank level, motor and alarm appears on one screen, with past readings saved, so problems are noticed early.</p><ul><li>SCADA</li><li>Alarms</li><li>Reports</li></ul><a class="btn btn-primary" href="automation.html">See how it works</a></div>
-          </div>
-          <div class="viewer__panel" role="tabpanel" id="pv-2" aria-labelledby="pv-tab-2">
-            <img src="assets/photos/mcc-lineup-sm.jpg" loading="lazy" decoding="async" alt="Row of blue motor control panels"/>
-            <div class="viewer__info"><h3>Motor control centres</h3><p>Panels that start, protect and control motors from one place. Adding speed controllers helps pumps and fans use less electricity.</p><ul><li>MCC</li><li>VFD</li><li>Starters</li></ul><a class="btn btn-primary" href="electrical-utilities.html">See how it works</a></div>
-          </div>
-          <div class="viewer__panel" role="tabpanel" id="pv-3" aria-labelledby="pv-tab-3">
-            <img src="assets/photos/evaporator-plant-sm.jpg" loading="lazy" decoding="async" alt="Process plant with pipework and vessels"/>
-            <div class="viewer__info"><h3>Pumps, fans and compressed air</h3><p>The background equipment that moves water and air around your site, matched to the load so it does not waste power.</p><ul><li>Pumps</li><li>Fans and blowers</li><li>Valves</li></ul><a class="btn btn-primary" href="utility-systems.html">See how it works</a></div>
-          </div>
-          <div class="viewer__panel" role="tabpanel" id="pv-4" aria-labelledby="pv-tab-4">
-            <img src="assets/photos/clarifier-closeup-sm.jpg" loading="lazy" decoding="async" alt="Clarifier at a water treatment plant"/>
-            <div class="viewer__info"><h3>Water and wastewater plants</h3><p>We purify water for boilers and production, and clean used water before it is reused or leaves your site.</p><ul><li>RO and DM</li><li>ETP</li><li>STP</li></ul><a class="btn btn-primary" href="environmental-solutions.html">See how it works</a></div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -275,15 +235,26 @@
         <h2 id="products-title" class="heading-3" style="margin-top:12px">Equipment we supply</h2>
         <p>A few of the 22 products in our catalogue.</p>
       </div>
-      <div class="product-row reveal">
-        <a class="product-tile" href="products.html"><img src="plc.jpg" loading="lazy" decoding="async" alt=""/><span>PLC</span></a>
-        <a class="product-tile" href="products.html"><img src="plc%20pannel.jpg" loading="lazy" decoding="async" alt=""/><span>Control panel</span></a>
-        <a class="product-tile" href="products.html"><img src="variable%20frequency%20drive.jpg" loading="lazy" decoding="async" alt=""/><span>Speed controller (VFD)</span></a>
-        <a class="product-tile" href="products.html"><img src="servo%20motor.jpg" loading="lazy" decoding="async" alt=""/><span>Servo motor</span></a>
-        <a class="product-tile" href="products.html"><img src="e.m%20flow%20meter.jpg" loading="lazy" decoding="async" alt=""/><span>Flow meter</span></a>
-        <a class="product-tile" href="products.html"><img src="ultrasonic%20level%20transmitter.jpg" loading="lazy" decoding="async" alt=""/><span>Level sensor</span></a>
-        <a class="product-tile" href="products.html"><img src="pressure%20transmitter.jpg" loading="lazy" decoding="async" alt=""/><span>Pressure transmitter</span></a>
-        <a class="product-tile" href="products.html"><img src="hmi.jpg" loading="lazy" decoding="async" alt=""/><span>Operator screen (HMI)</span></a>
+      <div class="catalog-tabs" id="homeFilters" role="group" aria-label="Filter products">
+        <button type="button" class="cat-tab active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="cat-tab" data-filter="automation" aria-pressed="false">Automation and panels</button>
+        <button type="button" class="cat-tab" data-filter="flow" aria-pressed="false">Flow and level</button>
+        <button type="button" class="cat-tab" data-filter="pressure" aria-pressed="false">Pressure and temperature</button>
+        <button type="button" class="cat-tab" data-filter="power" aria-pressed="false">Drives and motors</button>
+      </div>
+      <div class="product-row reveal" id="homeProducts">
+        <a class="product-tile" data-cat="automation" href="products.html"><img src="plc.jpg" loading="lazy" decoding="async" alt=""/><span>PLC</span></a>
+        <a class="product-tile" data-cat="automation" href="products.html"><img src="plc%20pannel.jpg" loading="lazy" decoding="async" alt=""/><span>Control panel</span></a>
+        <a class="product-tile" data-cat="automation" href="products.html"><img src="hmi.jpg" loading="lazy" decoding="async" alt=""/><span>Operator screen (HMI)</span></a>
+        <a class="product-tile" data-cat="flow" href="products.html"><img src="e.m%20flow%20meter.jpg" loading="lazy" decoding="async" alt=""/><span>Flow meter</span></a>
+        <a class="product-tile" data-cat="flow" href="products.html"><img src="coriolis%20mass%20flow%20meter.jpg" loading="lazy" decoding="async" alt=""/><span>Mass flow meter</span></a>
+        <a class="product-tile" data-cat="flow" href="products.html"><img src="ultrasonic%20level%20transmitter.jpg" loading="lazy" decoding="async" alt=""/><span>Level sensor</span></a>
+        <a class="product-tile" data-cat="pressure" href="products.html"><img src="pressure%20transmitter.jpg" loading="lazy" decoding="async" alt=""/><span>Pressure transmitter</span></a>
+        <a class="product-tile" data-cat="pressure" href="products.html"><img src="pressure%20gauge.jpg" loading="lazy" decoding="async" alt=""/><span>Pressure gauge</span></a>
+        <a class="product-tile" data-cat="pressure" href="products.html"><img src="rtdthermocouple.jpg" loading="lazy" decoding="async" alt=""/><span>Temperature sensor</span></a>
+        <a class="product-tile" data-cat="power" href="products.html"><img src="variable%20frequency%20drive.jpg" loading="lazy" decoding="async" alt=""/><span>Speed controller (VFD)</span></a>
+        <a class="product-tile" data-cat="power" href="products.html"><img src="vfd%20pannel.jpg" loading="lazy" decoding="async" alt=""/><span>VFD panel</span></a>
+        <a class="product-tile" data-cat="power" href="products.html"><img src="servo%20motor.jpg" loading="lazy" decoding="async" alt=""/><span>Servo motor</span></a>
       </div>
       <a href="products.html" class="btn btn-primary" style="margin-top:32px">See all products</a>
     </div>
