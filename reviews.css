@@ -85,7 +85,7 @@
 .rrh-left { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 .rrh-sub { font-size: 0.74rem; color: var(--ink-soft); font-weight: 500; }
 .rrh-controls { display: flex; align-items: center; gap: 0.45rem; }
-.river-arrow-btn { width: 1.8rem; height: 1.8rem; border-radius: 50%; background: #ffffff; border: 1px solid var(--hairline); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem; font-weight: 700; cursor: pointer; transition: all 0.2s; line-height: 1; padding: 0; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); }
+.river-arrow-btn { width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #ffffff; border: 1px solid var(--hairline); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem; font-weight: 700; cursor: pointer; transition: all 0.2s; line-height: 1; padding: 0; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); }
 .river-arrow-btn:hover { background: var(--brand); color: #ffffff; border-color: var(--brand); transform: scale(1.1); }
 .reviews-river-container { position: relative; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; mask-image: linear-gradient(to right, transparent 0%, black 3%, black 97%, transparent 100%); -webkit-mask-image: linear-gradient(to right, transparent 0%, black 3%, black 97%, transparent 100%); padding: 0.5rem 0.2rem; cursor: grab; }
 .reviews-river-container::-webkit-scrollbar { display: none; }

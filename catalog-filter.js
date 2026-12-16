@@ -20,7 +20,7 @@
     tabs.forEach(function (t) { var on = t.getAttribute('data-cat') === cat; t.classList.toggle('active', on); t.setAttribute('aria-pressed', String(on)); });
     cards.forEach(function (c) { var on = !g || c.getAttribute('data-cat') === cat; c.style.display = on ? '' : 'none'; if (on) n++; });
     h1.textContent = g ? g.h : first.h; intro.textContent = g ? g.p : first.p;
-    img.src = g ? 'assets/photos/' + g.img + '.jpg' : first.img;
+    img.srcset = ''; img.src = g ? 'assets/photos/' + g.img + '.jpg' : first.img;
     h2.textContent = g ? n + ' products to choose from' : first.h2; sub.textContent = g ? g.sub : first.sub;
     document.title = g ? g.h + ' | Resoline Techbis' : first.title;
     crumb.innerHTML = first.crumb;

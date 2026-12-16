@@ -21,7 +21,7 @@
     var match = Array.prototype.find.call(productSel.options, function (o) { return o.value === wanted; });
     if (!match) {
       match = new Option(wanted, wanted);
-      productSel.insertBefore(match, productSel.options[1] || null);
+      productSel.insertBefore(match, productSel.firstElementChild); // options sit inside groups, so add it at the top
     }
     productSel.value = wanted;
   }

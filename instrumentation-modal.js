@@ -268,15 +268,18 @@ function openInstModal(instKey) {
   renderInstShowcase(instKey || 'coriolis');
   const instModal = document.getElementById('instModal');
   if (instModal) {
+    instModal.returnTo = document.activeElement;
     instModal.classList.add('open');
+    setTimeout(() => document.getElementById('instModalClose').focus({ preventScroll: true }), 120); // once visible
     document.body.style.overflow = 'hidden';
   }
 }
 
 function closeInstModal() {
   const instModal = document.getElementById('instModal');
-  if (instModal) {
+  if (instModal && instModal.classList.contains('open')) {
     instModal.classList.remove('open');
+    if (instModal.returnTo) instModal.returnTo.focus({ preventScroll: true });
     document.body.style.overflow = '';
   }
 }
@@ -321,7 +324,7 @@ document.addEventListener('DOMContentLoaded', () => {
           scopeArea.value = `Technical inquiry regarding: ${m.name}.\n\nPlease provide operational datasheet, sizing consultation, and price quotation for project deployment.`;
         }
       } else {
-        window.location.href = `contact.html?equipment=${encodeURIComponent(m.quoteKey)}&scope=${encodeURIComponent('Inquiry regarding: ' + m.name)}`;
+        window.location.href = `contact.html?product=${encodeURIComponent(m.quoteKey)}#quote`;
       }
     });
   }

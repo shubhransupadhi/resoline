@@ -7,13 +7,12 @@
 const automationMachines = {
   plc: {
     id: "plc",
-    name: "Programmable Logic Controller (PLC) & Automation Panels",
+    name: "Programmable Logic Controller (PLC)",
     shortName: "PLC",
     tag: "Division 01 • Turnkey Control",
     desc: "A small, tough computer that runs a machine. It reads sensors, follows the program we write, and switches motors, valves and alarms on or off.",
     images: [
-      { src: "assets/plc.jpg?v=2", label: "PLC Controller CPU Rack & Modular I/O" },
-      { src: "assets/plc-panel.jpg?v=2", label: "Custom IP65 Control Panel Enclosure" }
+      { src: "assets/plc.jpg?v=2", label: "PLC Controller CPU Rack & Modular I/O" }
     ],
     specs: [
       { k: "Architecture", v: "Modular Hot-Swappable Rack" },
@@ -24,6 +23,24 @@ const automationMachines = {
       { k: "Power Supply", v: "24V DC Failsafe Dual Redundant" }
     ],
     apps: "Water & wastewater treatment plants, continuous chemical batching, automotive assembly lines, conveyor sorting skids, and boiler automation.",
+    quoteKey: "PLC Automation & Control Panels"
+  },
+  panel: {
+    id: "panel",
+    name: "Control Panels",
+    shortName: "PANEL",
+    tag: "Control panels",
+    desc: "The cabinet that holds the PLC, fuses and wiring, safe from dust and damp. We design, wire, label and test each one, so faults are easy to trace.",
+    images: [
+      { src: "assets/plc-panel.jpg?v=2", label: "Control panel with PLC and wiring" }
+    ],
+    specs: [
+      { k: "Enclosure", v: "IP54 / IP55 / IP65 Sheet Steel" },
+      { k: "Holds", v: "PLC, fuses, terminals and wiring" },
+      { k: "Wiring", v: "Every wire labelled" },
+      { k: "Before delivery", v: "Tested by our team" }
+    ],
+    apps: "Pumps, furnaces, boilers, water treatment plants and conveyor lines.",
     quoteKey: "PLC Automation & Control Panels"
   },
   hmi: {
@@ -132,6 +149,7 @@ function ensureAutoModalInDOM() {
           <span class="auto-nav-label">Select Machine:</span>
           <div class="auto-modal__tabs" id="autoModalTabs" role="tablist">
             <button type="button" class="auto-tab-btn active" data-machine="plc" role="tab" aria-selected="true"><span class="tab-name">PLC</span></button>
+            <button type="button" class="auto-tab-btn" data-machine="panel" role="tab" aria-selected="false"><span class="tab-name">PANEL</span></button>
             <button type="button" class="auto-tab-btn" data-machine="hmi" role="tab" aria-selected="false"><span class="tab-name">HMI</span></button>
             <button type="button" class="auto-tab-btn" data-machine="vfd" role="tab" aria-selected="false"><span class="tab-name">VFD</span></button>
             <button type="button" class="auto-tab-btn" data-machine="scada" role="tab" aria-selected="false"><span class="tab-name">SCADA</span></button>
@@ -268,15 +286,18 @@ function openAutoModal(machineKey) {
   renderMachineShowcase(machineKey || 'plc');
   const autoModal = document.getElementById('autoModal');
   if (autoModal) {
+    autoModal.returnTo = document.activeElement;
     autoModal.classList.add('open');
+    setTimeout(() => document.getElementById('autoModalClose').focus({ preventScroll: true }), 120); // once visible
     document.body.style.overflow = 'hidden';
   }
 }
 
 function closeAutoModal() {
   const autoModal = document.getElementById('autoModal');
-  if (autoModal) {
+  if (autoModal && autoModal.classList.contains('open')) {
     autoModal.classList.remove('open');
+    if (autoModal.returnTo) autoModal.returnTo.focus({ preventScroll: true });
     document.body.style.overflow = '';
   }
 }
@@ -335,7 +356,7 @@ document.addEventListener('DOMContentLoaded', () => {
           scopeArea.value = `Technical inquiry regarding: ${m.name}.\n\nPlease provide operational datasheet, sizing consultation, and price quotation for project deployment.`;
         }
       } else {
-        window.location.href = `contact.html?equipment=${encodeURIComponent(m.quoteKey)}&scope=${encodeURIComponent('Inquiry regarding: ' + m.name)}`;
+        window.location.href = `contact.html?product=${encodeURIComponent(m.quoteKey)}#quote`;
       }
     });
   }

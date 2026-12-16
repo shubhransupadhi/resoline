@@ -17,3 +17,9 @@
 # Heavy originals: the pages use the .jpg versions
 /*.png
 /WhatsApp Image*
+
+# Unused picture originals (the pages use the .jpg versions)
+/assets/original_with_watermark
+/assets/*.png
+!/assets/logo-resoline.png
+!/assets/partner-*.png
