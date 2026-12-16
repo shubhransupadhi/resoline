@@ -1,0 +1,19 @@
+# Working files: not part of the public website
+/src
+/tools
+/tests
+/docs
+/infra
+/integrations
+/mcp-server
+/scripts
+/.github
+/*.ps1
+/Dockerfile
+/docker-compose.yml
+/nginx.conf
+/preloader-preview.html
+/ai-sizing-agent.js
+# Heavy originals: the pages use the .jpg versions
+/*.png
+/WhatsApp Image*

@@ -48,6 +48,56 @@ $stamp = [Text.RegularExpressions.MatchEvaluator] { param($x)
 }
 $year = (Get-Date).Year
 
+# Facts for search engines and AI assistants. Only put confirmed details here.
+$site = 'https://resoline.in'
+$areas = @('Odisha', 'Jharkhand', 'Chhattisgarh')
+$labels = [ordered]@{
+  'index' = 'Home'; 'what-we-do' = 'What we do'; 'automation' = 'Automation'; 'instrumentation' = 'Instrumentation'
+  'electrical-utilities' = 'Electrical'; 'utility-systems' = 'Utilities'; 'environmental-solutions' = 'Water and environment'
+  'consultation' = 'Audits and AMC'; 'products' = 'Products'; 'about' = 'About us'; 'contact' = 'Contact'
+  'privacy' = 'Privacy policy'; 'terms' = 'Terms of use'
+}
+$services = [ordered]@{
+  'automation' = 'Industrial automation and control panels'; 'instrumentation' = 'Instrumentation supply, installation and calibration'
+  'electrical-utilities' = 'Industrial electrical systems, motors and drives'; 'utility-systems' = 'Plant utility systems'
+  'environmental-solutions' = 'Water and wastewater treatment plants'; 'consultation' = 'Plant audits, calibration and annual maintenance'
+}
+$company = [ordered]@{
+  '@type' = 'LocalBusiness'; '@id' = "$site/#organization"; name = 'Resoline Techbis'; legalName = 'Resoline Techbis Private Limited'
+  url = "$site/"; logo = "$site/assets/logo-resoline.png"; image = "$site/assets/og-image.jpg"; foundingDate = '2018'
+  description = 'Engineering company in Bhubaneswar that supplies, installs and maintains industrial automation, instrumentation, electrical, utility and water treatment systems.'
+  email = 'info@resoline.in'; telephone = '+916370953100'
+  address = [ordered]@{ '@type' = 'PostalAddress'; streetAddress = '1582, Bhaktamadu Nagar, Gandamunda'; addressLocality = 'Bhubaneswar'; addressRegion = 'Odisha'; postalCode = '751030'; addressCountry = 'IN' }
+  areaServed = @($areas | ForEach-Object { [ordered]@{ '@type' = 'State'; name = $_ } })
+  knowsAbout = @($services.Values)
+}
+function Get-PlainText($html) { [Net.WebUtility]::HtmlDecode(([regex]::Replace($html, '<[^>]+>', ''))).Trim() }
+
+# Structured data for one page. Questions are read from the page itself, so they always match what visitors see.
+function Get-PageData($name, $meta, $body) {
+  $url = if ($name -eq 'index') { "$site/" } else { "$site/$name" }
+  $type = switch ($name) { 'about' { 'AboutPage' } 'contact' { 'ContactPage' } 'products' { 'CollectionPage' } default { 'WebPage' } }
+  $graph = @($company)
+  $graph += [ordered]@{ '@type' = 'WebSite'; '@id' = "$site/#website"; url = "$site/"; name = 'Resoline Techbis'; inLanguage = 'en-IN'; publisher = @{ '@id' = "$site/#organization" } }
+  $graph += [ordered]@{ '@type' = $type; '@id' = "$url#webpage"; url = $url; name = $meta['title']; description = $meta['description']; inLanguage = 'en-IN'; isPartOf = @{ '@id' = "$site/#website" }; about = @{ '@id' = "$site/#organization" } }
+  if ($services.Contains($name)) {
+    $graph += [ordered]@{ '@type' = 'Service'; '@id' = "$url#service"; name = $services[$name]; description = $meta['description']; url = $url; provider = @{ '@id' = "$site/#organization" }; areaServed = $areas }
+  }
+  if ($name -ne 'index') {
+    $trail = @(@('Home', "$site/"))
+    if ($services.Contains($name)) { $trail = @(@('Home', "$site/"), @('What we do', "$site/what-we-do"), @($labels[$name], $url)) } else { $trail = @(@('Home', "$site/"), @($labels[$name], $url)) }
+    $n = 0
+    $graph += [ordered]@{ '@type' = 'BreadcrumbList'; itemListElement = @($trail | ForEach-Object { $n++; [ordered]@{ '@type' = 'ListItem'; position = $n; name = $_[0]; item = $_[1] } }) }
+  }
+  $faq = @([regex]::Matches($body, '(?s)<details><summary>(.*?)</summary>(.*?)</details>') | ForEach-Object {
+    [ordered]@{ '@type' = 'Question'; name = (Get-PlainText $_.Groups[1].Value); acceptedAnswer = [ordered]@{ '@type' = 'Answer'; text = (Get-PlainText $_.Groups[2].Value) } }
+  })
+  if ($faq.Count) { $graph += [ordered]@{ '@type' = 'FAQPage'; '@id' = "$url#faq"; mainEntity = $faq } }
+  $json = [ordered]@{ '@context' = 'https://schema.org'; '@graph' = $graph } | ConvertTo-Json -Depth 10 -Compress
+  "`n<script type=`"application/ld+json`">$json</script>"
+}
+$pages = @{}
+
 Get-ChildItem "$Root\src\pages\*.html" | ForEach-Object {
   $raw = Read-Text $_.FullName
   $m = [regex]::Match($raw, '(?s)^\s*<!--(.*?)-->\s*')
@@ -64,9 +114,11 @@ Get-ChildItem "$Root\src\pages\*.html" | ForEach-Object {
   $needsModal = $scripts | Where-Object { $_ -match 'modal' }
   $extraCss = if ($needsModal) { "`n<link rel=`"stylesheet`" href=`"modal.css`"/>" } else { '' }
   if ($scripts -contains 'reviews.js') { $extraCss += "`n<link rel=`"stylesheet`" href=`"reviews.css`"/>" }
-  $robots = if ($meta['robots']) { "`n<meta name=`"robots`" content=`"$($meta['robots'])`"/>" } else { '' }
+  $robots = "<meta name=`"robots`" content=`"$(if ($meta['robots']) { $meta['robots'] } else { 'index,follow,max-image-preview:large' })`"/>`n"
+  $data = if ($labels.Contains($name)) { Get-PageData $name $meta $body } else { '' }
+  $pages[$name] = $meta
 
-  $h = $head.Replace('{{title}}', $meta['title']).Replace('{{description}}', $meta['description']).Replace('{{slug}}', $slug).Replace('{{extra_css}}', $extraCss + $robots)
+  $h = $head.Replace('{{title}}', $meta['title']).Replace('{{description}}', $meta['description']).Replace('{{slug}}', $slug).Replace('{{extra_css}}', $extraCss + $data).Replace('{{robots}}', $robots)
   $n = $nav
   foreach ($k in 'what', 'water', 'products', 'about', 'contact') {
     $n = $n.Replace("{{cur_$k}}", $(if ($meta['nav'] -eq $k) { ' aria-current="page"' } else { '' }))
@@ -81,3 +133,38 @@ Get-ChildItem "$Root\src\pages\*.html" | ForEach-Object {
   [IO.File]::WriteAllText("$Root\$name.html", $html, $utf8)
   "built $name.html ($([int]($html.Length / 1KB)) KB)"
 }
+
+# sitemap.xml: the date is when that page's own source last changed.
+$today = Get-Date -Format 'yyyy-MM-dd'
+$urls = foreach ($name in $labels.Keys) {
+  $src = "src/pages/$name.html"
+  $date = if (git -C $Root status --porcelain -- $src) { $today } else { git -C $Root log -1 --format=%cs -- $src }
+  if (-not $date) { $date = $today }
+  "  <url>`n    <loc>$site/$(if ($name -ne 'index') { $name })</loc>`n    <lastmod>$date</lastmod>`n  </url>"
+}
+[IO.File]::WriteAllText("$Root\sitemap.xml", "<?xml version=`"1.0`" encoding=`"UTF-8`"?>`n<urlset xmlns=`"http://www.sitemaps.org/schemas/sitemap/0.9`">`n$($urls -join "`n")`n</urlset>`n", $utf8)
+
+# llms.txt: a plain summary that AI assistants can read in one go.
+$link = { param($n) "- [$($labels[$n])]($site/$n): $($pages[$n]['description'])" }
+$llms = @"
+# Resoline Techbis
+
+> $($company.description) Started in 2018. Works across Odisha, Jharkhand and Chhattisgarh.
+
+- Legal name: $($company.legalName)
+- Address: 1582, Bhaktamadu Nagar, Gandamunda, Bhubaneswar, Odisha 751030, India
+- Phone and WhatsApp: +91 6370953100
+- Email: info@resoline.in
+- Works with: factories, hospitals, hotels, schools and other large buildings
+- Brands supplied include: Mitsubishi Electric, Delta, Ion Exchange
+
+## Services
+
+$(($services.Keys | ForEach-Object { & $link $_ }) -join "`n")
+
+## Company
+
+$(('what-we-do', 'products', 'about', 'contact' | ForEach-Object { & $link $_ }) -join "`n")
+"@
+[IO.File]::WriteAllText("$Root\llms.txt", $llms.Replace("`r`n", "`n") + "`n", $utf8)
+'built sitemap.xml and llms.txt'
