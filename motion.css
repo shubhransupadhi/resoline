@@ -23,6 +23,16 @@
   .glow:hover::after { opacity: 1; }
 }
 
+/* ---------- Shine Button: a light sweep crosses Contact us and the main buttons every few seconds ---------- */
+.btn-primary, .btn-green, .rh__cta { position: relative; overflow: hidden; isolation: isolate; }
+:is(.btn-primary, .btn-green, .rh__cta)::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.5), transparent);
+  transform: translateX(-160%) skewX(-20deg); animation: mo-shine 4.5s cubic-bezier(0.22,1,0.36,1) 1.6s infinite backwards;
+}
+@keyframes mo-shine { 0% { transform: translateX(-160%) skewX(-20deg); } 35%, 100% { transform: translateX(330%) skewX(-20deg); } }
+@media (prefers-reduced-motion: reduce) { :is(.btn-primary, .btn-green, .rh__cta)::after { display: none; } }
+
 /* ---------- Animated Beam: one Resoline hub wired to every kind of work ---------- */
 .beam { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s-300) var(--s-400);
   padding: var(--s-400) var(--s-300); border-radius: var(--r-3xl); background: var(--navy); overflow: hidden; }

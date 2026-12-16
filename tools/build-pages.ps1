@@ -38,6 +38,14 @@ $drawing = [Text.RegularExpressions.MatchEvaluator] { param($x)
   $folder = if ($x.Groups[1].Value -eq 'art') { 'art' } else { 'machines' }
   (Read-Text "$Root\src\partials\$folder\$($x.Groups[2].Value).svg").TrimEnd()
 }
+# Adds ?v=<content hash> to each css/js link, so browsers never pair an old style file with a new page.
+# Rebuild the pages after editing any css or js file.
+$stamp = [Text.RegularExpressions.MatchEvaluator] { param($x)
+  $md5 = [Security.Cryptography.MD5]::Create()
+  $text = (Read-Text "$Root\$($x.Value)").Replace("`r`n", "`n")
+  $hash = [BitConverter]::ToString($md5.ComputeHash($utf8.GetBytes($text))).Replace("-", "").Substring(0, 8).ToLower()
+  "$($x.Value)?v=$hash"
+}
 $year = (Get-Date).Year
 
 Get-ChildItem "$Root\src\pages\*.html" | ForEach-Object {
@@ -69,6 +77,7 @@ Get-ChildItem "$Root\src\pages\*.html" | ForEach-Object {
   $tags = ($scripts | ForEach-Object { "<script src=`"$_`" defer></script>" }) -join "`n"
 
   $html = $h + $intro + $n + "`n<main id=`"main`">`n" + $body + "`n</main>`n`n" + $f + $(if ($tags) { $tags + "`n" } else { '' }) + "</body>`n</html>`n"
+  $html = [regex]::Replace($html, '(?<=(?:href|src)=")([\w-]+\.(?:css|js))(?=")', $stamp)
   [IO.File]::WriteAllText("$Root\$name.html", $html, $utf8)
   "built $name.html ($([int]($html.Length / 1KB)) KB)"
 }

@@ -18,13 +18,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap"/>
-<link rel="stylesheet" href="site.css"/>
-<link rel="stylesheet" href="motion.css"/>
+<link rel="stylesheet" href="site.css?v=2ebba560"/>
+<link rel="stylesheet" href="motion.css?v=16406ee3"/>
 <script>document.documentElement.classList.remove('no-js')</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<!-- Opening animation: plays once per visit, on the first page opened. Add ?intro to the address to play it again. -->
+<!-- Opening animation: plays on the first page of a visit, and every time the homepage is opened or refreshed. Moving between pages never replays it. Add ?intro to the address to force it. -->
 <div class="intro" id="intro" aria-hidden="true">
   <div class="intro__sheet intro__sheet--green"></div>
   <div class="intro__sheet intro__sheet--blue"></div>
@@ -46,6 +46,10 @@
 (function () {
   var d = document.documentElement, seen = false, again = /[?&]intro\b/.test(location.search);
   try { seen = !!sessionStorage.getItem('rt-intro'); sessionStorage.setItem('rt-intro', '1'); } catch (e) { seen = true; }
+  var nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+  var home = /\/(index(\.html)?)?$/.test(location.pathname);
+  var inside = document.referrer.indexOf(location.origin + '/') === 0;
+  if (home && (nav === 'reload' || (nav === 'navigate' && !inside))) again = true;
   if ((seen && !again) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var done = false, events = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
   var out = function () {
@@ -235,7 +239,7 @@
   <span>WhatsApp</span>
 </a>
 
-<script src="site.js" defer></script>
-<script src="motion.js" defer></script>
+<script src="site.js?v=6f5a2e6e" defer></script>
+<script src="motion.js?v=f04968c1" defer></script>
 </body>
 </html>
