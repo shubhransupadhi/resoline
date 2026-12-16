@@ -51,9 +51,13 @@
     [/./, 'gear', '<g class="a"><circle cx="12" cy="12" r="6.800"/><circle class="teeth" cx="12" cy="12" r="8.600" pathLength="80"/>' + '</g><circle cx="12" cy="12" r="1.800"/>']
   ];
   document.querySelectorAll('.faq').forEach(function (faq) {
+    var used = [];
     faq.classList.add('faq--live');
     faq.querySelectorAll('summary').forEach(function (s) {
-      var t = topics.find(function (x) { return x[0].test(s.textContent); });
+      // Best match first; a picture already used in this list is skipped, so none repeats.
+      var free = topics.filter(function (x) { return used.indexOf(x[1]) < 0; });
+      var t = free.find(function (x) { return x[0].test(s.textContent); }) || free[0] || topics[0];
+      used.push(t[1]);
       s.insertAdjacentHTML('afterbegin', '<span class="fq fq--' + t[1] + '" aria-hidden="true"><svg viewBox="0 0 24 24">' + t[2] + '</svg></span>');
       s.insertAdjacentHTML('beforeend', '<span class="fsw" aria-hidden="true"><i></i></span>');
     });
