@@ -60,7 +60,7 @@
     // Add the blueprint, the light line and the moving drawing to a slide whose photo has loaded.
     var dress = function (s) {
       if (s.dressed || still) return; s.dressed = true;
-      var img = s.el.querySelector('img'), c = window.rtBlueprint && window.rtBlueprint(img, small ? 900 : 1100);
+      var img = s.el.querySelector('img'), c = s === slides[0] && window.rtBlueprint && window.rtBlueprint(img, small ? 900 : 1100);
       if (c) s.el.insertBefore(layer('hs__draft', c), s.el.firstChild);
       s.drawn = !!c;
       img.insertAdjacentHTML('afterend', '<svg class="plant" viewBox="0 0 1440 ' + s.h + '" preserveAspectRatio="xMidYMid slice">' + s.art() + '</svg>');
@@ -96,9 +96,9 @@
       var go = function () {
         if (slides[now] !== s) return;
         slides.forEach(function (x) { if (x.el && x !== s) x.el.className = 'hs' + (x === old ? ' is-under' + (x.el.classList.contains('is-live') ? ' is-live' : '') : ''); });
-        s.el.className = 'hs is-on' + (s.drawn ? ' is-wipe' : '');
-        wake2(s, s.drawn ? 2700 : 200);
-        setTimeout(function () { if (slides[now] === s && old.el) old.el.className = 'hs'; }, 3100);
+        s.el.className = 'hs is-on is-melt';
+        wake2(s, 1300);
+        setTimeout(function () { if (slides[now] === s && old.el) old.el.className = 'hs'; }, 1700);
       };
       load(s).then(go, go);
     };

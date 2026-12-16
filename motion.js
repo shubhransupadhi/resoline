@@ -27,7 +27,15 @@
   }
 
   // Machines only run while they are on screen, so they cost nothing the rest of the time.
-  var machines = document.querySelectorAll('.mc, .mc-art');
+  if (!reduce) document.documentElement.classList.add('mo');
+  // Rising water behind the quote form.
+  if (!reduce) document.querySelectorAll('.cta-split').forEach(function (c) {
+    var d = document.createElement('div'), w = 'M0 30q60-28 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V400H0z';
+    d.className = 'waves'; d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = '<svg viewBox="0 0 2880 400" preserveAspectRatio="none"><path d="' + w + '"/></svg><svg viewBox="0 0 2880 400" preserveAspectRatio="none"><path d="' + w + '"/></svg>';
+    var s = c.closest('section'); s.classList.add('has-waves'); s.insertBefore(d, s.firstChild);
+  });
+  var machines = document.querySelectorAll('.mc, .mc-art, .waves, .skyline, .cta-pipes, .contact-lines');
   if ('IntersectionObserver' in window) {
     var mio = new IntersectionObserver(function (es) {
       es.forEach(function (e) { e.target.classList.toggle('is-live', e.isIntersecting); });
@@ -104,73 +112,71 @@
     } catch (e) { return null; }
   };
 
-  // Small photo frames: each photo is built from its own blueprint, then scanned every few seconds.
-  if (!reduce && 'IntersectionObserver' in window) {
-    var frames = document.querySelectorAll('.card__media > img, .split__media > img, .prod-card__img-wrap > img, .product-tile > img, .industry > img, .photo-strip figure > img');
-    var hand = window.matchMedia('(max-width: 800px) and (hover: none)').matches;
-    var queue = [], busy = false;
-    var work = function () {
-      var job = queue.shift(); if (!job) { busy = false; return; }
-      busy = true; job(); setTimeout(work, 16);
+  if (reduce || !('IntersectionObserver' in window)) { document.documentElement.classList.remove('mo'); return; }
+  var all = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
+  var clamp = function (n) { return Math.max(0, Math.min(1, n)); };
+
+  // Water-meter digits: the figures on the About page roll into place.
+  all('.stat strong').forEach(function (el) {
+    var text = el.textContent.trim(); if (!/^\d+\+?$/.test(text)) return;
+    el.setAttribute('role', 'img'); el.setAttribute('aria-label', text);
+    el.innerHTML = text.split('').map(function (ch, k) {
+      if (ch === '+') return '<span aria-hidden="true">+</span>';
+      var out = ''; for (var d = 0; d <= 10 + +ch; d++) out += '<b>' + d % 10 + '</b>';
+      return '<span class="reel" aria-hidden="true"><span class="reel__in" style="--n:' + (10 + +ch) + ';--k:' + k + '">' + out + '</span></span>';
+    }).join('');
+  });
+
+  // Play once on arrival. Each kind of section has its own entrance in motion.css.
+  var arrive = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('go'); arrive.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  all('.industry, .card__media, .pill-cloud:not(.marquee), .logo-row, .stats, .faq, .skyline').forEach(function (el) { arrive.observe(el); });
+  all('.pill-cloud:not(.marquee) > span, .logo-row > img, .faq > details, .product-tile').forEach(function (el) {
+    el.style.setProperty('--i', Math.min(Array.prototype.indexOf.call(el.parentNode.children, el), 18));
+  });
+
+  // Scroll-driven motion: one shared loop, only for what is on screen.
+  var pipe = document.createElement('div'); pipe.className = 'scroll-pipe'; pipe.setAttribute('aria-hidden', 'true');
+  var header = document.getElementById('siteHeader'); if (header) header.appendChild(pipe);
+  var items = [], queued = false;
+  var add = function (q, fn) { all(q).forEach(function (el, k) { items.push({ el: el, fn: fn, k: k, img: el.querySelector(':scope > img') }); }); };
+  // Photos drift slightly slower than the page, so they feel like windows.
+  var drift = function (depth) { return function (it, r, vh) { if (it.img) it.img.style.translate = '0 ' + (((r.top + r.height / 2) / vh - .5) * -depth).toFixed(2) + '%'; }; };
+  add('.card__media', drift(5));
+  add('.industry', function (it, r, vh) { drift(it.k % 2 ? 6 : 12)(it, r, vh); });
+  // Large photos open up from a smaller window as they come up the page.
+  add('.split__media', function (it, r, vh) { it.el.style.setProperty('--open', clamp((vh * .95 - r.top) / (vh * .5)).toFixed(3)); });
+  // The three steps: water runs along the pipe and lights each number it reaches.
+  add('.steps', function (it, r, vh) {
+    var p = clamp((vh * .8 - r.top) / (r.height * .7 + vh * .25)), s = it.el.querySelectorAll('.step');
+    it.el.style.setProperty('--p', p.toFixed(3));
+    s.forEach(function (x, k) { x.classList.toggle('is-lit', p > (k + .25) / s.length); });
+  });
+  add('.has-waves', function (it, r, vh) { it.el.style.setProperty('--w', clamp((vh - r.top) / Math.min(r.height, vh * 1.3)).toFixed(3)); });
+  var paint = function () {
+    queued = false;
+    var vh = window.innerHeight, run = document.documentElement.scrollHeight - vh;
+    var live = items.filter(function (it) { return it.on; }), rects = live.map(function (it) { return it.el.getBoundingClientRect(); });
+    pipe.style.transform = 'scaleX(' + (run > 0 ? clamp(window.scrollY / run) : 0).toFixed(4) + ')';
+    live.forEach(function (it, k) { it.fn(it, rects[k], vh); });
+  };
+  var ask = function () { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+  var onScreen = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { items.forEach(function (it) { if (it.el === e.target) it.on = e.isIntersecting; }); }); ask();
+  }, { rootMargin: '120px' });
+  items.forEach(function (it) { onScreen.observe(it.el); });
+  window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask); ask();
+
+  // Quote form: a pipe along the top fills as the needed answers are completed.
+  all('.form-card').forEach(function (card) {
+    var need = card.querySelectorAll('[required]'); if (!need.length) return;
+    var bar = document.createElement('div'); bar.className = 'form-pipe'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<i></i>';
+    card.insertBefore(bar, card.firstChild);
+    var fill = function () {
+      var n = 0; need.forEach(function (f) { if (f.value.trim() && f.checkValidity()) n++; });
+      bar.style.setProperty('--f', (n / need.length).toFixed(3)); bar.classList.toggle('is-full', n === need.length);
     };
-    var seen = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        var f = e.target; f.classList.toggle('is-off', !e.isIntersecting);
-        if (hand) { if (e.isIntersecting && f.ready && !f.started) follow(f); return; }
-        if (e.isIntersecting && e.intersectionRatio >= .3 && !f.started && f.ready) begin(f);
-      });
-    }, { threshold: [0, .3] });
-    var begin = function (f) {
-      f.started = true; f.classList.add('is-in');
-      f.querySelector('.fx__scan').addEventListener('animationend', function () {
-        f.style.setProperty('--d', (2 + Math.random() * 5).toFixed(1) + 's');
-        f.classList.remove('is-in'); f.classList.add('is-loop');
-      }, { once: true });
-    };
-    // Phones: the line follows the scroll, so the visitor's own thumb turns the drawing into the photo.
-    var held = [], ticking = false, rest = null;
-    var place = function (f, p) {
-      f.p = p;
-      f.box.style.transform = 'translateY(' + p * 101 + '%)'; f.box.firstChild.style.transform = 'translateY(' + -p * 101 + '%)';
-    };
-    var finish = function (f) {
-      held.splice(held.indexOf(f), 1); f.classList.add('is-glide'); place(f, 1);
-      setTimeout(function () {
-        f.classList.remove('is-glide'); f.box.style.transform = f.box.firstChild.style.transform = '';
-        f.style.setProperty('--d', (1 + Math.random() * 4).toFixed(1) + 's'); f.classList.add('is-loop');
-      }, 850);
-    };
-    var track = function () {
-      ticking = false; var vh = window.innerHeight;
-      held.slice().forEach(function (f) {
-        var r = f.getBoundingClientRect(), p = (vh * .88 - r.top) / (vh * .5);
-        if (p >= 1) finish(f); else if (p > f.p) place(f, p);
-      });
-      // When the thumb rests, any photo already on its way completes itself.
-      clearTimeout(rest);
-      rest = setTimeout(function () { held.slice().forEach(function (f) { if (f.p > .12) finish(f); }); }, 900);
-    };
-    var follow = function (f) { f.started = true; held.push(f); place(f, 0); track(); };
-    if (hand) window.addEventListener('scroll', function () { if (!ticking && held.length) { ticking = true; requestAnimationFrame(track); } }, { passive: true });
-    var near = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var f = e.target, img = f.querySelector('img'); near.unobserve(f);
-        var make = function () {
-          queue.push(function () {
-            var c = window.rtBlueprint(img, 420); if (!c) return;
-            var box = document.createElement('div'); box.className = 'fx__scan'; box.setAttribute('aria-hidden', 'true');
-            box.appendChild(c); f.appendChild(box); f.box = box; f.ready = true; if (hand) f.classList.add('fx--hand');
-            f.style.setProperty('--d', ((f.order % 3) * .18).toFixed(2) + 's');
-            seen.observe(f);
-          });
-          if (!busy) work();
-        };
-        if (img.complete && img.naturalWidth) make(); else img.addEventListener('load', make, { once: true });
-      });
-    }, { rootMargin: '500px' });
-    frames.forEach(function (img, i) {
-      var f = document.createElement('div'); f.className = 'fx is-off'; f.order = i;
-      img.parentNode.insertBefore(f, img); f.appendChild(img); near.observe(f);
-    });
-  }})();
+    card.addEventListener('input', fill); card.addEventListener('change', fill); fill();
+  });
+})();
