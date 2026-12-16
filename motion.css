@@ -441,3 +441,90 @@
 
 @media (prefers-reduced-motion: reduce) { .hs.is-on { animation: none; } }
 @media print { .hs__draft, .plant, .waves, .scroll-pipe { display: none; } }
+
+/* ========== Questions: flip the switch, current runs along the wire, the picture lights up and moves ========== */
+.faq--live summary { justify-content: flex-start; }
+.faq--live summary::after { display: none; }
+.faq--live details { position: relative; }
+.faq--live details[open] { border-color: rgba(118, 184, 42, .6); box-shadow: 0 14px 34px rgba(15, 47, 99, .09); }
+.faq--live details { transition: border-color .4s var(--ease), box-shadow .4s var(--ease); }
+.fq { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: #E6EEFA; color: #2563C9; transition: background .35s var(--ease), color .35s var(--ease), box-shadow .35s var(--ease); }
+.fq svg { width: 26px; height: 26px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.fq svg * { transform-box: fill-box; transform-origin: center; }
+.fq .teeth { stroke-width: 3; stroke-dasharray: 5 5; stroke-linecap: butt; }
+.faq--live details[open] .fq { background: #0F2F63; color: #A9DC62; box-shadow: 0 0 0 5px rgba(118, 184, 42, .2); transition-delay: .4s; }
+.fsw { flex: none; margin-left: auto; width: 48px; height: 28px; padding: 3px; border-radius: 99px; background: #DCE5F2; transition: background .3s var(--ease); }
+.fsw i { position: relative; display: block; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(15, 47, 99, .28); transition: transform .4s cubic-bezier(.3, 1.5, .5, 1); }
+.fsw i::before, .fsw i::after { content: ""; position: absolute; left: 6px; top: 10px; width: 10px; height: 2px; border-radius: 2px; background: #0F2F63; }
+.fsw i::after { transform: rotate(90deg); transition: transform .4s var(--ease); }
+.faq--live details[open] .fsw { background: #76B82A; }
+.faq--live details[open] .fsw i { transform: translateX(20px); }
+.faq--live details[open] .fsw i::after { transform: rotate(0deg); }
+/* The wire under the question: current runs from the switch to the picture */
+.faq--live summary { position: relative; }
+.faq--live summary::before { content: ""; position: absolute; left: 22px; right: 24px; bottom: 12px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #76B82A, #F59E0B 60%, #76B82A); transform: scaleX(0); transform-origin: 100% 50%; transition: transform .45s var(--ease); }
+.faq--live details[open] summary::before { transform: none; }
+.faq--live details p { padding-left: 60px; padding-right: 60px; }
+@media (max-width: 600px) {
+  .faq--live details { padding: 0 var(--s-200); }
+  .faq--live summary { gap: 12px; font-size: 17px; line-height: 25px; }
+  .fq { width: 40px; height: 40px; }
+  .faq--live details p { padding-left: 0; padding-right: 0; }
+}
+/* The little scene above the heading */
+.ask { width: 252px; max-width: 80%; margin: 0 auto var(--s-200); }
+.ask svg { display: block; width: 100%; overflow: visible; fill: none; stroke: #0F2F63; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ask svg * { transform-box: fill-box; }
+.ask__bub { fill: #fff; } .ask__bub--a { fill: #EFF6E6; stroke: #76B82A; }
+.ask__mark { stroke: #2563C9; stroke-width: 4; } .ask__q .ask__dot { fill: #2563C9; stroke: none; } .ask__head .ask__dot { fill: #0F2F63; stroke: none; }
+.ask__wire { stroke: rgba(15, 47, 99, .28); stroke-dasharray: 1 6; } .ask__spark { stroke: #F59E0B; stroke-width: 4; stroke-dasharray: 14 200; stroke-dashoffset: 20; opacity: 0; }
+.ask__body { fill: #2563C9; } .ask__vest { stroke: #F59E0B; stroke-width: 4; } .ask__face { fill: #F3C9A0; } .ask__smile { stroke-width: 1.8; }
+.ask__hat { fill: #F59E0B; } .ask__brim { stroke-width: 3.4; }
+.ask__type { fill: #0F2F63; stroke: none; opacity: 0; } .ask__tick { stroke: #4F8A12; stroke-width: 5; stroke-dasharray: 100; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq--live details[open] p { animation: an-up .5s .18s var(--ease) backwards; }
+  .mo .faq--live.go .fq { animation: an-pop .55s calc(var(--dl, 0ms) + .3s) cubic-bezier(.3, 1.5, .5, 1) backwards; }
+  .ask.is-live .ask__q { transform-origin: 20% 100%; animation: ask-q 7s infinite; }
+  .ask.is-live .ask__spark { animation: ask-spark 7s linear infinite; }
+  .ask.is-live .ask__head { transform-origin: 50% 100%; animation: ask-nod 7s var(--ease) infinite; }
+  .ask.is-live .ask__a { transform-origin: 0 100%; animation: ask-a 7s infinite; }
+  .ask.is-live .ask__type { animation: ask-type 7s infinite; }
+  .ask.is-live .ask__type circle { animation: ask-dot .7s ease-in-out infinite alternate; }
+  .ask.is-live .ask__type circle:nth-child(2) { animation-delay: .18s; } .ask.is-live .ask__type circle:nth-child(3) { animation-delay: .36s; }
+  .ask.is-live .ask__tick { animation: ask-tick 7s var(--ease) infinite; }
+  /* Each picture has its own movement, on hover and while its answer is open */
+  :is(summary:hover, details[open] > summary) .fq--pin .b { animation: fq-hop 1.5s var(--ease) infinite; }
+  :is(summary:hover, details[open] > summary) .fq--pin .a { animation: fq-ring 1.5s ease-out infinite; }
+  :is(summary:hover, details[open] > summary) .fq--plant :is(.a, .b) { animation: fq-smoke 1.8s ease-out infinite; }
+  :is(summary:hover, details[open] > summary) .fq--plant .b { animation-delay: .6s; }
+  :is(summary:hover, details[open] > summary) :is(.fq--cal, .fq--paper, .fq--air) .a { stroke-dasharray: 26; animation: fq-write 2.6s var(--ease) infinite; }
+  :is(summary:hover, details[open] > summary) .fq .a2 { animation-delay: .25s !important; }
+  :is(summary:hover, details[open] > summary) .fq .a3 { animation-delay: .5s !important; }
+  :is(summary:hover, details[open] > summary) .fq--drop .a { animation: fq-slosh 1.5s ease-in-out infinite alternate; }
+  :is(summary:hover, details[open] > summary) .fq--gauge .a { transform-origin: 50% 100%; animation: fq-needle 2.2s var(--ease) infinite alternate; }
+  :is(summary:hover, details[open] > summary) .fq--bolt .a { animation: fq-flash 1.7s infinite; }
+  :is(summary:hover, details[open] > summary) .fq--chip .a { animation: fq-blink .8s steps(2, jump-none) infinite alternate; }
+  :is(summary:hover, details[open] > summary) .fq--wrench .a { animation: fq-crank 1.6s var(--ease) infinite; }
+  :is(summary:hover, details[open] > summary) .fq--gear .a { animation: fq-turn 5s linear infinite; }
+}
+@keyframes an-up { from { opacity: 0; transform: translateY(12px); } }
+@keyframes an-pop { from { opacity: 0; transform: scale(0) rotate(-40deg); } }
+@keyframes ask-q { 0% { transform: scale(0); } 6% { transform: scale(1.08); } 9%, 93% { transform: none; opacity: 1; } 97%, 100% { transform: none; opacity: 0; } }
+@keyframes ask-spark { 0%, 13% { opacity: 0; stroke-dashoffset: 14; } 14% { opacity: 1; } 27% { opacity: 1; stroke-dashoffset: -100; } 28%, 100% { opacity: 0; stroke-dashoffset: -100; } }
+@keyframes ask-nod { 0%, 27%, 60%, 74%, 100% { transform: none; } 32%, 46% { transform: rotate(-9deg); } 63%, 69% { transform: translateY(2.5px); } 66%, 72% { transform: translateY(-1px); } }
+@keyframes ask-a { 0%, 33% { transform: scale(0); } 38% { transform: scale(1.08); } 41%, 93% { transform: none; opacity: 1; } 97%, 100% { transform: none; opacity: 0; } }
+@keyframes ask-type { 0%, 37% { opacity: 0; } 40%, 57% { opacity: 1; } 59%, 100% { opacity: 0; } }
+@keyframes ask-dot { to { transform: translateY(-5px); } }
+@keyframes ask-tick { 0%, 59% { stroke-dashoffset: 100; opacity: 0; } 60% { stroke-dashoffset: 100; opacity: 1; } 67%, 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes fq-hop { 0%, 60%, 100% { transform: none; } 25% { transform: translateY(-4px); } 45% { transform: scaleY(.92); } }
+@keyframes fq-ring { 0%, 40% { transform: scale(.4); opacity: 0; } 50% { opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes fq-smoke { 0% { transform: translateY(3px) scale(.4); opacity: 0; } 40% { opacity: 1; } 100% { transform: translate(3px, -5px) scale(1.5); opacity: 0; } }
+@keyframes fq-write { 0% { stroke-dashoffset: 26; } 40%, 100% { stroke-dashoffset: 0; } }
+@keyframes fq-slosh { from { transform: translateY(2.5px) rotate(-9deg); } to { transform: translateY(-2px) rotate(9deg); } }
+@keyframes fq-needle { from { transform: rotate(-65deg); } 60% { transform: rotate(50deg); } to { transform: rotate(38deg); } }
+@keyframes fq-flash { 0%, 100% { fill: transparent; transform: none; } 12% { fill: #F59E0B; transform: scale(1.12); } 20% { fill: transparent; } 28%, 60% { fill: #F59E0B; transform: none; } }
+@keyframes fq-blink { from { fill: transparent; } to { fill: #F59E0B; } }
+@keyframes fq-crank { 0%, 100% { transform: none; } 40%, 55% { transform: rotate(-32deg); } }
+@keyframes fq-turn { to { transform: rotate(360deg); } }
+@media print { .ask, .fsw { display: none; } }

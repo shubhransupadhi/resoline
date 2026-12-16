@@ -35,7 +35,37 @@
     d.innerHTML = '<svg viewBox="0 0 2880 400" preserveAspectRatio="none"><path d="' + w + '"/></svg><svg viewBox="0 0 2880 400" preserveAspectRatio="none"><path d="' + w + '"/></svg>';
     var s = c.closest('section'); s.classList.add('has-waves'); s.insertBefore(d, s.firstChild);
   });
-  var machines = document.querySelectorAll('.mc, .mc-art, .waves, .skyline, .cta-pipes, .contact-lines');
+  // Questions: each one gets a small moving picture that matches its topic, and a switch that powers it.
+  var P = function (d, cls) { return '<path' + (cls ? ' class="' + cls + '"' : '') + ' d="' + d + '"/>'; };
+  var topics = [
+    [/areas/i, 'pin', '<ellipse class="a" cx="12" cy="20" rx="6" ry="2"/><g class="b">' + P('M12 18s5.5-5 5.5-9.500a5.500 5.500 0 1 0-11 0C6.500 13 12 18 12 18z') + '<circle cx="12" cy="8.500" r="1.800"/></g>'],
+    [/one line/i, 'plant', P('M3 21V11l5 3v-3l5 3V5h4v16z') + P('M7 18h2M12 18h2') + '<circle class="a" cx="15" cy="3" r="1"/><circle class="b" cx="18.500" cy="2.500" r="1.300"/>'],
+    [/AMC/, 'cal', P('M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7') + P('M8.500 15l2.500 2.500 4.500-4.500', 'a')],
+    [/quote|send you|which model|not listed/i, 'paper', '<g class="b">' + P('M6 3h9l4 4v14H6z') + P('M9 10h7', 'a') + P('M9 13.500h7', 'a a2') + P('M9 17h4', 'a a3') + '</g>'],
+    [/air pollution/i, 'air', P('M3 9h10a3 3 0 1 0-3-3', 'a') + P('M3 13h15a3 3 0 1 1-3 3', 'a a2') + P('M3 17h7', 'a a3')],
+    [/water|effluent|ETP|STP|sewage|DM plant/i, 'drop', P('M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3z') + P('M7.500 15q2.250-1.800 4.500 0t4.500 0', 'a')],
+    [/meter|calibrat|instrument/i, 'gauge', P('M4.500 18a9 9 0 1 1 15 0') + P('M12 13V7', 'a') + '<circle cx="12" cy="13" r="1.300"/>'],
+    [/electricity|power|VFD/i, 'bolt', P('M13 2.500L5 13.500h6l-1 8 8-11h-6z', 'a')],
+    [/PLC|automat|controls|panel|program/i, 'chip', P('M7 7h10v10H7zM10 3.500V7M14 3.500V7M10 17v3.500M14 17v3.500M3.500 10H7M3.500 14H7M17 10h3.500M17 14h3.500') + '<circle class="a" cx="12" cy="12" r="1.800"/>'],
+    [/install|fitted|running|stop|disturb|pump/i, 'wrench', '<g class="a">' + P('M14.700 6.300a4 4 0 0 0-5.400 5.400L3 18l3 3 6.300-6.300a4 4 0 0 0 5.400-5.400l-2.500 2.500-2.500-2.500z') + '</g>'],
+    [/./, 'gear', '<g class="a"><circle cx="12" cy="12" r="6.800"/><circle class="teeth" cx="12" cy="12" r="8.600" pathLength="80"/>' + '</g><circle cx="12" cy="12" r="1.800"/>']
+  ];
+  document.querySelectorAll('.faq').forEach(function (faq) {
+    faq.classList.add('faq--live');
+    faq.querySelectorAll('summary').forEach(function (s) {
+      var t = topics.find(function (x) { return x[0].test(s.textContent); });
+      s.insertAdjacentHTML('afterbegin', '<span class="fq fq--' + t[1] + '" aria-hidden="true"><svg viewBox="0 0 24 24">' + t[2] + '</svg></span>');
+      s.insertAdjacentHTML('beforeend', '<span class="fsw" aria-hidden="true"><i></i></span>');
+    });
+    // Above the heading: a question travels down the wire to an engineer and comes back answered.
+    var head = faq.parentNode.querySelector('.section-head');
+    if (head) head.insertAdjacentHTML('afterbegin', '<div class="ask" aria-hidden="true"><svg viewBox="0 0 280 104">' +
+      '<path class="ask__wire" d="M84 46C112 46 112 78 140 78"/><path class="ask__spark" pathLength="100" d="M84 46C112 46 112 78 140 78"/>' +
+      '<g class="ask__q"><path class="ask__bub" d="M22 14h48a10 10 0 0 1 10 10v28a10 10 0 0 1-10 10H40L28 73V62h-6a10 10 0 0 1-10-10V24a10 10 0 0 1 10-10z"/><path class="ask__mark" d="M39 32a7 7 0 1 1 10 6.500c-2.500 1.200-3 2.500-3 5"/><circle class="ask__dot" cx="46" cy="50" r="2"/></g>' +
+      '<g class="ask__man"><path class="ask__body" d="M140 102c0-15 9-22 22-22s22 7 22 22z"/><path class="ask__vest" d="M153 82l4 20M171 82l-4 20"/><g class="ask__head"><circle class="ask__face" cx="162" cy="62" r="13"/><circle class="ask__dot" cx="157.500" cy="63" r="1.400"/><circle class="ask__dot" cx="166.500" cy="63" r="1.400"/><path class="ask__smile" d="M157.500 68q4.500 3.500 9 0"/><path class="ask__hat" d="M147 57a15 15 0 0 1 30 0z"/><path class="ask__brim" d="M144 57h36"/></g></g>' +
+      '<g class="ask__a"><path class="ask__bub ask__bub--a" d="M206 10h48a10 10 0 0 1 10 10v24a10 10 0 0 1-10 10h-42l-14 10 2-14a10 10 0 0 1-4-6V20a10 10 0 0 1 10-10z"/><g class="ask__type"><circle cx="218" cy="32" r="3"/><circle cx="230" cy="32" r="3"/><circle cx="242" cy="32" r="3"/></g><path class="ask__tick" pathLength="100" d="M219 32l8 8 15-16"/></g></svg></div>');
+  });
+  var machines = document.querySelectorAll('.ask, .mc, .mc-art, .waves, .skyline, .cta-pipes, .contact-lines');
   if ('IntersectionObserver' in window) {
     var mio = new IntersectionObserver(function (es) {
       es.forEach(function (e) { e.target.classList.toggle('is-live', e.isIntersecting); });
