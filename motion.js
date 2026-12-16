@@ -76,4 +76,74 @@
     if ('ResizeObserver' in window) new ResizeObserver(draw).observe(beam);
     else window.addEventListener('resize', draw);
   });
-})();
+
+  // Blueprint: turn a photo into white-on-navy line work by finding its edges. Runs once per photo.
+  window.rtBlueprint = function (img, width) {
+    try {
+      var w = Math.min(width, img.naturalWidth), h = Math.round(w * img.naturalHeight / img.naturalWidth);
+      if (!w || !h) return null;
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      var x = c.getContext('2d', { willReadFrequently: true });
+      x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, w, h);
+      var s = x.getImageData(0, 0, w, h), p = s.data, n = w * h, g = new Float32Array(n), i, a, b;
+      for (i = 0; i < n; i++) g[i] = p[i * 4] * .3 + p[i * 4 + 1] * .59 + p[i * 4 + 2] * .11;
+      var step = Math.max(16, Math.round(w / 26));
+      for (b = 0; b < h; b++) for (a = 0; a < w; a++) {
+        i = b * w + a;
+        var m = 0;
+        if (a && b && a < w - 1 && b < h - 1) {
+          var dx = g[i - w + 1] + 2 * g[i + 1] + g[i + w + 1] - g[i - w - 1] - 2 * g[i - 1] - g[i + w - 1];
+          var dy = g[i + w - 1] + 2 * g[i + w] + g[i + w + 1] - g[i - w - 1] - 2 * g[i - w] - g[i - w + 1];
+          m = Math.min(1, Math.max(0, (Math.sqrt(dx * dx + dy * dy) - 70) / 330));
+        }
+        if (a % step === 0 || b % step === 0) m = Math.max(m, .13);
+        p[i * 4] = 11 + m * 190; p[i * 4 + 1] = 37 + m * 198; p[i * 4 + 2] = 84 + m * 171; p[i * 4 + 3] = 255;
+      }
+      x.putImageData(s, 0, 0);
+      return c;
+    } catch (e) { return null; }
+  };
+
+  // Small photo frames: each photo is built from its own blueprint, then scanned every few seconds.
+  if (!reduce && 'IntersectionObserver' in window) {
+    var frames = document.querySelectorAll('.card__media > img, .split__media > img, .prod-card__img-wrap > img, .product-tile > img, .industry > img, .photo-strip figure > img');
+    var queue = [], busy = false;
+    var work = function () {
+      var job = queue.shift(); if (!job) { busy = false; return; }
+      busy = true; job(); setTimeout(work, 16);
+    };
+    var seen = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var f = e.target; f.classList.toggle('is-off', !e.isIntersecting);
+        if (e.isIntersecting && e.intersectionRatio >= .3 && !f.started && f.ready) begin(f);
+      });
+    }, { threshold: [0, .3] });
+    var begin = function (f) {
+      f.started = true; f.classList.add('is-in');
+      f.querySelector('.fx__scan').addEventListener('animationend', function () {
+        f.style.setProperty('--d', (2 + Math.random() * 5).toFixed(1) + 's');
+        f.classList.remove('is-in'); f.classList.add('is-loop');
+      }, { once: true });
+    };
+    var near = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var f = e.target, img = f.querySelector('img'); near.unobserve(f);
+        var make = function () {
+          queue.push(function () {
+            var c = window.rtBlueprint(img, 420); if (!c) return;
+            var box = document.createElement('div'); box.className = 'fx__scan'; box.setAttribute('aria-hidden', 'true');
+            box.appendChild(c); f.appendChild(box); f.ready = true;
+            f.style.setProperty('--d', ((f.order % 3) * .18).toFixed(2) + 's');
+            seen.observe(f);
+          });
+          if (!busy) work();
+        };
+        if (img.complete && img.naturalWidth) make(); else img.addEventListener('load', make, { once: true });
+      });
+    }, { rootMargin: '500px' });
+    frames.forEach(function (img, i) {
+      var f = document.createElement('div'); f.className = 'fx is-off'; f.order = i;
+      img.parentNode.insertBefore(f, img); f.appendChild(img); near.observe(f);
+    });
+  }})();
