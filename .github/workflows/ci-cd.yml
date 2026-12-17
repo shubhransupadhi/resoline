@@ -1,3 +1,5 @@
+# Checks only. Vercel deploys resoline.in itself when main changes,
+# so this workflow no longer has a deploy job.
 name: Production CI/CD Pipeline
 
 on:
@@ -27,8 +29,8 @@ jobs:
           test -f .env.example || (echo "Missing .env.example" && exit 1)
           grep -q "NEXT_PUBLIC_SITE_URL" .env.example
 
-      - name: Lead API unit tests
-        run: node --test tests/lead-api.test.js
+      - name: API unit tests (lead + health)
+        run: node --test tests/lead-api.test.js tests/health-api.test.js
 
       - name: Every sitemap URL and internal link has a page
         run: |
@@ -70,19 +72,3 @@ jobs:
             Stop-Job $serverJob -ErrorAction SilentlyContinue
           }
 
-  deploy:
-    name: Deploy to Production (Vercel)
-    needs: audit-and-test
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout Source Code
-        uses: actions/checkout@v4
-
-      - name: Deploy to Vercel
-        uses: amondnet/vercel-action@v25
-        with:
-          vercel-token: ${{ secrets.VERCEL_TOKEN }}
-          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
-          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
-          vercel-args: '--prod'
