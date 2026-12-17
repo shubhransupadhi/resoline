@@ -13,6 +13,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const leadFn = require('../api/lead');
+const healthFn = require('../api/health');
 
 const ROOT = path.resolve(__dirname, '..');
 const PORT = Number(process.argv[2] || process.env.PORT || 8080);
@@ -37,10 +38,7 @@ const server = http.createServer(async (req, res) => {
   const url = req.url.split('?')[0];
   try {
     if (url === '/api/lead') return await leadFn(req, res);
-    if (url === '/api/health') {
-      res.writeHead(200, { 'Content-Type': 'application/json' });
-      return res.end(JSON.stringify({ status: 'ok', service: 'resoline-web-dev' }));
-    }
+    if (url === '/api/health') return healthFn(req, res);
     const file = resolveFile(url);
     if (!file) {
       res.writeHead(404, { 'Content-Type': 'text/plain' });

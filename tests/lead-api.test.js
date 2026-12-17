@@ -141,3 +141,20 @@ test('oversized fields are truncated, control characters removed', async () => {
   await call({ ...good, scope: 'x'.repeat(5000) + '\u0007' }, sheetEnv());
   assert.strictEqual(received.sheet[0].scope.length, 2000);
 });
+
+test('GET /api/health reports ok and whether leads have a sink, without secrets', () => {
+  const health = require('../api/health');
+  const run = env => {
+    const res = { statusCode: 0, headers: {}, setHeader(k, v) { this.headers[k] = v; }, end(b) { this.body = b; } };
+    health.handler({ method: 'GET' }, res, env);
+    return { res, json: JSON.parse(res.body) };
+  };
+  let { res, json } = run({});
+  assert.strictEqual(res.statusCode, 200);
+  assert.strictEqual(json.status, 'ok');
+  assert.strictEqual(json.service, 'resoline-web');
+  assert.strictEqual(json.leads.configured, false);
+  ({ res, json } = run({ LEAD_SHEET_WEBHOOK_URL: 'https://script.google.com/x/exec', LEAD_SHEET_SECRET: 'topsecret' }));
+  assert.deepStrictEqual(json.leads, { configured: true, sinks: ['google-sheet'], sheet_secret_set: true });
+  assert.ok(!res.body.includes('topsecret') && !res.body.includes('script.google.com'));
+});
