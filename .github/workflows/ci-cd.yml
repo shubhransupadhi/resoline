@@ -70,19 +70,4 @@ jobs:
             Stop-Job $serverJob -ErrorAction SilentlyContinue
           }
 
-  deploy:
-    name: Deploy to Production (Vercel)
-    needs: audit-and-test
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout Source Code
-        uses: actions/checkout@v4
-
-      - name: Deploy to Vercel
-        uses: amondnet/vercel-action@v25
-        with:
-          vercel-token: ${{ secrets.VERCEL_TOKEN }}
-          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
-          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
-          vercel-args: '--prod'
+  # No deploy job: Vercel publishes main by itself when a pull request is merged.

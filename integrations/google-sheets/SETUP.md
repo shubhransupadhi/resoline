@@ -33,7 +33,15 @@ Vercel project → **Settings → Environment Variables** (Production and Previe
 | `LEAD_SHEET_WEBHOOK_URL` | the Web app URL from step 2 |
 | `LEAD_SHEET_SECRET` | the same value as `LEAD_SECRET` |
 
-Redeploy. Then submit a test quote on the site; it should appear in the sheet and in Gmail.
+Redeploy (Deployments → latest → ⋯ → Redeploy). Settings only take effect after a redeploy.
+
+Check it: open `https://resoline.in/api/health`. It should show
+`"configured":true` and `"sheet_secret_set":true` (it never shows the values).
+Then submit a test quote on the site; it should appear in the sheet and in Gmail.
+
+If the form says it could not send: in Apps Script open **Executions** to see the
+error. `unauthorized` means the two secrets do not match exactly (watch for a
+space at the end).
 
 ## Adding a CRM later
 
